@@ -1,9 +1,5 @@
 # Database Project - Phase 2
 
-A code-first database project built with Java, Hibernate (JPA) and PostgreSQL. The database tables are generated from the Java entity classes, so the code is the source of truth and no database file is stored in this repository.
-
-> **TODO:** replace this line with a one or two sentence description of what your system models (for example, a university with students, courses and instructors).
-
 ## Tech stack
 
 - Java 17
@@ -11,11 +7,12 @@ A code-first database project built with Java, Hibernate (JPA) and PostgreSQL. T
 - Hibernate ORM 6.4 (Jakarta Persistence 3.1)
 - PostgreSQL (JDBC driver 42.6)
 
+
 ## Prerequisites
 
 1. **JDK 17** or newer. Check with `java -version`.
 2. **PostgreSQL** installed and running on the default port `5432`.
-3. **VS Code** with the Java extensions, or any other Java IDE.
+3. **JAVA IDE**.
 4. **Git**.
 
 ## Setup
