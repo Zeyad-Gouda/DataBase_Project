@@ -108,12 +108,12 @@ On the first run, Hibernate creates all the tables from the entity classes. Refr
 
 ## Team
 
-> Zeyad Mohamed Mahmoud Gouda
-> Mina Sami Kerlos AbdelMalak
-> Mathew Milad Tawfeek Shehata
-> Veronica Amir Refa'at Gad
-> Lydia Ekramy Adel Ayoub
-> Karen Milad Ibrahim Gabreal
-> Mikhael Youssef Labeeb Youssef
-> Mohrael Boles Kamal
+> Zeyad Mohamed Mahmoud Gouda\n
+> Mina Sami Kerlos AbdelMalak\n
+> Mathew Milad Tawfeek Shehata\n
+> Veronica Amir Refa'at Gad\n
+> Lydia Ekramy Adel Ayoub\n
+> Karen Milad Ibrahim Gabreal\n
+> Mikhael Youssef Labeeb Youssef\n
+> Mohrael Boles Kamal\n
 
