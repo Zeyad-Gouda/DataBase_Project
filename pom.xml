@@ -6,7 +6,7 @@
 
   <groupId>data_base_project_phase2</groupId>
   <artifactId>data_base_project_phase2</artifactId>
-  <version>data_base_project_phase2</version>
+  <version>1.0-SNAPSHOT</version>
 
   <name>data_base_project_phase2</name>
   <!-- FIXME change it to the project's website -->
@@ -14,8 +14,8 @@
 
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <maven.compiler.source>1.7</maven.compiler.source>
-    <maven.compiler.target>1.7</maven.compiler.target>
+    <maven.compiler.source>17</maven.compiler.source>
+    <maven.compiler.target>17</maven.compiler.target>
   </properties>
 
   <dependencies>
