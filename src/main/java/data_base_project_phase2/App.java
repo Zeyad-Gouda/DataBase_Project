@@ -9,6 +9,7 @@ public class App {
     public static void main(String[] args) {
 
         String password = System.getenv("DB_PASSWORD");
+
         if (password == null) {
             throw new IllegalStateException("Set the DB_PASSWORD environment variable first.");
         }
@@ -17,6 +18,6 @@ public class App {
         props.put("jakarta.persistence.jdbc.password", password);
 
         EntityManagerFactory emf = Persistence.createEntityManagerFactory("PU", props);
-
+        
     }
 }
