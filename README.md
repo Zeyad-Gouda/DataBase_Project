@@ -109,11 +109,18 @@ On the first run, Hibernate creates all the tables from the entity classes. Refr
 ## Team
 
 > Zeyad Mohamed Mahmoud Gouda
+> 
 > Mina Sami Kerlos AbdelMalak
+> 
 > Mathew Milad Tawfeek Shehata
+> 
 > Veronica Amir Refa'at Gad
+> 
 > Lydia Ekramy Adel Ayoub
+> 
 > Karen Milad Ibrahim Gabreal
+> 
 > Mikhael Youssef Labeeb Youssef
+> 
 > Mohrael Boles Kamal
 
