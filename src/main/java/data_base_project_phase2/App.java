@@ -18,6 +18,6 @@ public class App {
         props.put("jakarta.persistence.jdbc.password", password);
 
         EntityManagerFactory emf = Persistence.createEntityManagerFactory("PU", props);
-        
+
     }
 }
