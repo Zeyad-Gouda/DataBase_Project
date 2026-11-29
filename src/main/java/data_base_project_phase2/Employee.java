@@ -1,8 +1,11 @@
 package data_base_project_phase2;
 
-import java.util.Vector;
-
+import java.io.BufferedReader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.util.ArrayList;
 import jakarta.persistence.*;
+import java.nio.file.Path;
 
 @Entity
 @Table(name = "employees")
@@ -60,7 +63,8 @@ public class Employee {
 
     @OneToMany(mappedBy = "employee_id", cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "employee_phone", unique = true)
-    private Vector<EmployeePhone> EmployeePhoneNumbers = new Vector<>();
+    private ArrayList<EmployeePhone> EmployeePhoneNumbers = new ArrayList<>();
+
     public Long getEmployeeID() {
         return EmployeeID;
     }
@@ -174,4 +178,96 @@ public class Employee {
     public Long getEventID() {
         return EventID;
     }
+
+    public ArrayList<Employee> ReadEmployeesFromCSV(String CsvPath) {
+
+        ArrayList<Employee> employees = new ArrayList<>();
+
+        try (BufferedReader br = Files.newBufferedReader(Path.of(CsvPath), StandardCharsets.UTF_8)) {
+
+            br.readLine();
+            String line = br.readLine();
+
+            while (line != null) {
+
+                String[] f = line.split(",");
+
+                Employee employee = new Employee();
+
+                employee.setFirstName(f[1]);
+                employee.setLastName(f[2]);
+                employee.setName(f[1], f[2]);
+
+                Double base = Double.parseDouble(f[3]);
+                Double bonus = Double.parseDouble(f[4]);
+                employee.setBaseSalary(base);
+                employee.setBonus(bonus);
+                employee.setTotalSalary(base, bonus);
+
+                employee.setEmail(f[5]);
+
+                String[] d = f[6].split("-");
+                employee.setDateOfBirth(Integer.parseInt(d[2]), Integer.parseInt(d[1]), Integer.parseInt(d[0]));
+
+                employee.setNationalID(f[7]);
+
+                if (!f[8].isBlank()) {
+                    employee.setLicenseNumber(f[8]);
+                }
+
+                employees.add(employee);
+                line = br.readLine();
+            }
+
+        } catch (Exception ex) {
+
+            System.out.println("You're Stupid for not expecting this: " + ex.getMessage());
+        }
+
+        return employees;
+    }
+
+    public boolean insertEmployee(EntityManagerFactory emf, Employee employee) {
+
+        EntityManager em = emf.createEntityManager();
+        try {
+            em.getTransaction().begin();
+
+            em.persist(employee);
+            em.getTransaction().commit();
+            System.out.println("Employee inserted succesfully : " + employee.Name);
+            return true;
+
+        } catch (Exception ex) {
+
+            System.out.println("STUPID!! you didn't ecpect : " + ex.getMessage());
+
+            if (em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
+            }
+
+            return false;
+
+        } finally {
+            em.close();
+        }
+
+    }
+
+    public void InsertAllEmployees(EntityManagerFactory emf, String CSVPath) {
+
+        ArrayList<Employee> employees = ReadEmployeesFromCSV(CSVPath);
+
+        int failed = 0;
+        for (Employee e : employees) {
+            if (!e.insertEmployee(emf, e)) {
+                failed++;
+            }
+        }
+
+        System.out.println(employees.size() - failed + "have been Inserted Successfully\tBUT " + failed
+                + "Insertions have failed due to ur programming skills");
+
+    }
+
 }
