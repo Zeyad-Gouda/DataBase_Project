@@ -61,7 +61,6 @@ public class Employee {
     @OneToMany(mappedBy = "employee_id", cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "employee_phone", unique = true)
     private Vector<EmployeePhone> EmployeePhoneNumbers = new Vector<>();
-
     public Long getEmployeeID() {
         return EmployeeID;
     }
