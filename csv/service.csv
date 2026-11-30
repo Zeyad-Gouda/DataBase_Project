@@ -1,0 +1,13 @@
+service_id,service_name,category,delivery_speed,description,insurance_included
+1,Same-Day Express,Express,Same Day,Pickup and delivery within the same day inside the metropolitan area. Orders must be booked before 12:00.,FALSE
+2,Next-Day Delivery,Express,Next Day,Guaranteed delivery on the next working day for parcels and documents between major cities.,FALSE
+3,Standard Ground,Standard,3-5 Days,Reliable door-to-door ground delivery across all governorates at an affordable rate.,FALSE
+4,Economy Delivery,Economy,5-7 Days,"Low-cost delivery for non-urgent, lightweight parcels with consolidated routing.",FALSE
+5,Fragile Care,Specialty,2-3 Days,"Reinforced packing and handled-with-care delivery for glassware, devices and delicate items. Insurance included.",TRUE
+6,Cold Chain Delivery,Specialty,Next Day,"Temperature-controlled delivery for food, dairy and pharmaceutical products. Insurance included.",TRUE
+7,Document Courier,Express,Within 24 Hours,"Secure courier service for contracts, certificates and official documents with signature on delivery.",FALSE
+8,Heavy Cargo,Freight,3-5 Days,"Truck-based delivery for furniture, appliances and bulky goods, including loading assistance. Insurance included.",TRUE
+9,E-commerce COD,Standard,2-4 Days,"Cash-on-delivery fulfilment for online stores, with next-day settlement of collected amounts.",FALSE
+10,Overnight Inter-City,Express,Overnight,"Overnight line-haul between Cairo, Alexandria and the Delta cities, delivered by morning.",FALSE
+11,Premium Insured,Premium,Next Day,Priority handling with full declared-value insurance and live status updates for high-value shipments.,TRUE
+12,Scheduled Business Pickup,Business,2-3 Days,Recurring scheduled pickups from shops and companies with consolidated weekly invoicing.,FALSE

@@ -6,6 +6,7 @@ import java.nio.file.Files;
 import java.util.ArrayList;
 import jakarta.persistence.*;
 import java.nio.file.Path;
+import java.time.LocalDate;
 
 @Entity
 @Table(name = "employees")
@@ -38,7 +39,7 @@ public class Employee {
     private String LicenseNumber;
 
     @Column(name = "date_of_birth", nullable = false)
-    private int[] DateOfBirth = new int[3];
+    private LocalDate DateOfBirth;
 
     // ========= Passed From another Class =================
 
@@ -129,14 +130,12 @@ public class Employee {
         Email = email;
     }
 
-    public int[] getDateOfBirth() {
+    public LocalDate getDateOfBirth() {
         return DateOfBirth;
     }
 
     public void setDateOfBirth(int day, int month, int year) {
-        DateOfBirth[0] = day;
-        DateOfBirth[1] = month;
-        DateOfBirth[2] = year;
+        this.DateOfBirth = LocalDate.of(year, month, day);
     }
 
     public String getNationalID() {
@@ -190,9 +189,11 @@ public class Employee {
 
             while (line != null) {
 
-                String[] f = line.split(",");
+                String[] f = line.split(",", -1);
 
                 Employee employee = new Employee();
+
+                employee.setEmployeeID(Long.parseLong(f[0]));
 
                 employee.setFirstName(f[1]);
                 employee.setLastName(f[2]);
@@ -206,8 +207,11 @@ public class Employee {
 
                 employee.setEmail(f[5]);
 
-                String[] d = f[6].split("-");
-                employee.setDateOfBirth(Integer.parseInt(d[2]), Integer.parseInt(d[1]), Integer.parseInt(d[0]));
+                String[] d = f[6].split("/");
+                int month = Integer.parseInt(d[0]);
+                int day = Integer.parseInt(d[1]);
+                int year = Integer.parseInt(d[2]);
+                employee.setDateOfBirth(day, month, year);
 
                 employee.setNationalID(f[7]);
 
@@ -259,6 +263,7 @@ public class Employee {
         ArrayList<Employee> employees = ReadEmployeesFromCSV(CSVPath);
 
         int failed = 0;
+
         for (Employee e : employees) {
             if (!e.insertEmployee(emf, e)) {
                 failed++;

@@ -1,0 +1,201 @@
+vehicle_id,plate_number,vehicle_type,vehicle_model,vehicle_status,capacity_weight,branch_id,employee_id
+1,ACN-8702,Pickup Truck,Chevrolet N300 Pickup,Active,850,1,41
+2,CWM-696,Van,Renault Kangoo,Active,650,1,42
+3,MWE-402,Motorcycle,Suzuki GS 150,Active,30,1,43
+4,CTD-7145,Box Truck,Hino 500 Box,Active,6000,1,44
+5,SMY-2316,Motorcycle,Yamaha YBR 125,Active,25,1,45
+6,KGR-8233,Motorcycle,Yamaha YBR 125,Active,25,1,46
+7,ECR-641,Motorcycle,Bajaj Boxer 150,Active,30,1,47
+8,GDH-3006,Van,Hyundai H1 Cargo,Active,1100,1,48
+9,QWT-2789,Van,Renault Kangoo,Active,650,1,49
+10,GRW-1687,Light Truck,Mitsubishi Canter,Active,3000,1,50
+11,SRA-9773,Pickup Truck,Mitsubishi L200,Active,1000,1,51
+12,RST-8156,Van,Chevrolet N300 Van,Active,700,1,52
+13,GMW-9203,Van,Toyota Hiace,Active,1000,1,53
+14,WSR-5461,Motorcycle,Honda CG 125,Active,25,1,54
+15,SKR-383,Pickup Truck,Hyundai H100,Active,1200,1,55
+16,TWS-2252,Van,Chevrolet N300 Van,Active,700,1,56
+17,SYQ-8523,Van,Renault Kangoo,Active,650,1,57
+18,GRC-4326,Motorcycle,Suzuki GS 150,Active,30,1,58
+19,NBT-9139,Van,Chevrolet N300 Van,Active,700,1,59
+20,KRS-2142,Pickup Truck,Kia Bongo,Active,1000,1,60
+21,NKE-1881,Motorcycle,Yamaha YBR 125,Active,25,1,61
+22,YAB-9537,Van,Renault Kangoo,Active,650,1,62
+23,NDQ-6923,Motorcycle,Honda CG 125,Active,25,1,63
+24,GHK-814,Motorcycle,Yamaha YBR 125,Active,25,1,64
+25,CTA-9698,Motorcycle,Honda CG 125,Active,25,2,118
+26,QCR-4083,Van,Chevrolet N300 Van,Active,700,2,119
+27,DWG-8977,Pickup Truck,Kia Bongo,Active,1000,2,120
+28,TAS-7087,Van,Toyota Hiace,Active,1000,2,121
+29,DWN-8175,Van,Renault Kangoo,Active,650,2,122
+30,KCG-3838,Motorcycle,Bajaj Boxer 150,Active,30,2,123
+31,QGN-9625,Motorcycle,Bajaj Boxer 150,Active,30,2,124
+32,ASB-2537,Motorcycle,Honda CG 125,Active,25,2,125
+33,QNY-8948,Pickup Truck,Kia Bongo,Active,1000,2,126
+34,DTK-3513,Pickup Truck,Kia Bongo,Active,1000,2,127
+35,ARK-5625,Motorcycle,Honda CG 125,Active,25,2,128
+36,QHT-3778,Motorcycle,Suzuki GS 150,Active,30,2,129
+37,CHD-4160,Motorcycle,Yamaha YBR 125,Active,25,2,130
+38,SYR-9573,Motorcycle,Bajaj Boxer 150,Active,30,2,131
+39,BYG-7184,Van,Renault Kangoo,Active,650,2,132
+40,KDL-8459,Box Truck,Isuzu NQR Box,Active,5000,2,133
+41,AYR-5072,Van,Hyundai H1 Cargo,Active,1100,3,167
+42,ANC-4262,Box Truck,Hino 500 Box,Active,6000,3,168
+43,DQG-6093,Pickup Truck,Hyundai H100,Active,1200,3,169
+44,RCK-7133,Van,Chevrolet N300 Van,Active,700,3,170
+45,LGA-1375,Van,Renault Kangoo,Active,650,3,171
+46,KTC-3759,Van,Chevrolet N300 Van,Active,700,3,172
+47,TDC-3422,Light Truck,Isuzu NPR,Active,3000,3,173
+48,TLE-6066,Pickup Truck,Mitsubishi L200,Active,1000,3,174
+49,TGR-9512,Light Truck,Mitsubishi Canter,Active,3000,3,175
+50,ASY-4492,Pickup Truck,Hyundai H100,Active,1200,3,176
+51,CBD-1603,Motorcycle,Honda CG 125,Active,25,3,177
+52,BRC-373,Motorcycle,Honda CG 125,Active,25,3,178
+53,CAT-4657,Light Truck,Hino 300,Active,3500,3,179
+54,BKW-6999,Light Truck,Hino 300,Active,3500,3,180
+55,RGL-8178,Motorcycle,Suzuki GS 150,Active,30,3,181
+56,TYN-1333,Van,Toyota Hiace,Active,1000,3,182
+57,KCY-5730,Light Truck,Hino 300,Active,3500,3,183
+58,NBG-6290,Light Truck,Isuzu NPR,Active,3000,4,220
+59,LEM-5401,Motorcycle,Suzuki GS 150,Active,30,4,221
+60,MNB-3522,Van,Toyota Hiace,Active,1000,4,222
+61,EKY-5777,Pickup Truck,Mitsubishi L200,Active,1000,4,223
+62,WBK-778,Motorcycle,Yamaha YBR 125,Active,25,4,224
+63,WGA-2364,Van,Chevrolet N300 Van,Active,700,4,225
+64,RTY-8876,Van,Hyundai H1 Cargo,Active,1100,4,226
+65,KGH-1347,Van,Hyundai H1 Cargo,Active,1100,4,227
+66,QKS-3253,Motorcycle,Honda CG 125,Active,25,4,228
+67,EMC-7167,Box Truck,Isuzu NQR Box,Active,5000,4,229
+68,CBG-2480,Motorcycle,Suzuki GS 150,Active,30,4,230
+69,CKS-6965,Motorcycle,Yamaha YBR 125,Active,25,4,231
+70,SMH-2403,Light Truck,Isuzu NPR,Active,3000,4,232
+71,QTD-3259,Motorcycle,Bajaj Boxer 150,Active,30,4,233
+72,WHQ-3050,Box Truck,Isuzu NQR Box,Active,5000,5,263
+73,WDR-6052,Pickup Truck,Chevrolet N300 Pickup,Active,850,5,264
+74,KWB-2235,Motorcycle,Yamaha YBR 125,Active,25,5,265
+75,BKR-3450,Motorcycle,Bajaj Boxer 150,Active,30,5,266
+76,RQC-2413,Van,Toyota Hiace,Active,1000,5,267
+77,GAK-6847,Van,Chevrolet N300 Van,Active,700,5,268
+78,REG-2909,Motorcycle,Honda CG 125,Active,25,5,269
+79,CNS-1838,Light Truck,Mitsubishi Canter,Active,3000,5,270
+80,NQH-1402,Motorcycle,Suzuki GS 150,Active,30,5,271
+81,CDE-8705,Motorcycle,Honda CG 125,Active,25,5,272
+82,WEH-5751,Van,Chevrolet N300 Van,Active,700,5,273
+83,EWM-6477,Van,Hyundai H1 Cargo,Active,1100,5,274
+84,RQG-480,Van,Toyota Hiace,Active,1000,5,275
+85,BRC-8313,Van,Toyota Hiace,Active,1000,5,276
+86,BAQ-1849,Van,Toyota Hiace,Active,1000,5,277
+87,MCW-7364,Motorcycle,Yamaha YBR 125,Active,25,5,278
+88,TGW-6368,Motorcycle,Yamaha YBR 125,Active,25,5,279
+89,EQR-3123,Box Truck,Isuzu NQR Box,Active,5000,5,280
+90,GCD-7438,Box Truck,Isuzu NQR Box,Active,5000,5,281
+91,SYT-5535,Van,Renault Kangoo,Active,650,5,282
+92,LCS-6942,Van,Renault Kangoo,Active,650,5,283
+93,GNE-2647,Light Truck,Isuzu NPR,Active,3000,6,330
+94,AYN-3087,Motorcycle,Suzuki GS 150,Active,30,6,331
+95,LDR-8562,Motorcycle,Suzuki GS 150,Active,30,6,332
+96,CHA-6852,Van,Chevrolet N300 Van,Active,700,6,333
+97,TMY-2583,Box Truck,Hino 500 Box,Active,6000,6,334
+98,SAT-5127,Van,Renault Kangoo,Active,650,6,335
+99,CQG-7876,Van,Toyota Hiace,Active,1000,6,336
+100,BMR-4707,Light Truck,Mitsubishi Canter,Active,3000,6,337
+101,HTN-3770,Van,Toyota Hiace,Active,1000,6,338
+102,YSM-5816,Motorcycle,Suzuki GS 150,Active,30,6,339
+103,NMT-2906,Box Truck,Hino 500 Box,Active,6000,6,340
+104,SKT-5973,Motorcycle,Suzuki GS 150,Active,30,6,341
+105,KAG-3945,Motorcycle,Honda CG 125,Active,25,6,342
+106,TRC-9698,Light Truck,Isuzu NPR,Active,3000,6,343
+107,SHM-6856,Motorcycle,Yamaha YBR 125,Active,25,6,344
+108,YRC-590,Motorcycle,Honda CG 125,Active,25,6,345
+109,RGL-7917,Motorcycle,Suzuki GS 150,Active,30,6,346
+110,NDB-4851,Van,Renault Kangoo,Active,650,6,347
+111,KHN-9290,Light Truck,Isuzu NPR,Active,3000,6,348
+112,TKD-2698,Van,Renault Kangoo,Active,650,7,391
+113,ELR-2982,Motorcycle,Bajaj Boxer 150,Active,30,7,392
+114,DEK-7000,Pickup Truck,Hyundai H100,Active,1200,7,393
+115,QMY-7083,Van,Toyota Hiace,Active,1000,7,394
+116,TCH-7662,Motorcycle,Yamaha YBR 125,Active,25,7,395
+117,DNE-4873,Van,Toyota Hiace,Active,1000,7,396
+118,SWH-150,Motorcycle,Yamaha YBR 125,Active,25,7,397
+119,BEL-6723,Van,Chevrolet N300 Van,Active,700,7,398
+120,AGW-6010,Pickup Truck,Mitsubishi L200,Active,1000,7,399
+121,RKD-2552,Light Truck,Isuzu NPR,Active,3000,7,400
+122,STQ-7808,Motorcycle,Bajaj Boxer 150,Active,30,7,401
+123,NTH-262,Motorcycle,Honda CG 125,Active,25,7,402
+124,YLC-7058,Van,Hyundai H1 Cargo,Active,1100,7,403
+125,CQS-8264,Light Truck,Mitsubishi Canter,Active,3000,7,404
+126,SMB-6004,Box Truck,Hino 500 Box,Active,6000,7,405
+127,NHL-6890,Motorcycle,Yamaha YBR 125,Active,25,7,406
+128,NYT-7287,Van,Chevrolet N300 Van,Active,700,7,407
+129,MDQ-3723,Motorcycle,Yamaha YBR 125,Active,25,8,446
+130,GYE-7235,Motorcycle,Yamaha YBR 125,Active,25,8,447
+131,MSB-1941,Van,Toyota Hiace,Active,1000,8,448
+132,KTC-5733,Pickup Truck,Kia Bongo,Active,1000,8,449
+133,HKR-8810,Van,Renault Kangoo,Active,650,8,450
+134,NKA-8340,Van,Chevrolet N300 Van,Active,700,8,451
+135,GNR-9049,Van,Hyundai H1 Cargo,Active,1100,8,452
+136,NAB-8685,Van,Hyundai H1 Cargo,Active,1100,8,453
+137,HGW-3528,Van,Chevrolet N300 Van,Active,700,8,454
+138,BEY-4059,Motorcycle,Honda CG 125,Active,25,8,455
+139,KTN-8836,Motorcycle,Suzuki GS 150,Active,30,8,456
+140,GBE-5235,Light Truck,Hino 300,Active,3500,8,457
+141,MSW-6536,Pickup Truck,Kia Bongo,Active,1000,9,483
+142,BSE-9257,Motorcycle,Suzuki GS 150,Active,30,9,484
+143,BRY-9844,Van,Renault Kangoo,Active,650,9,485
+144,LTW-4390,Van,Toyota Hiace,Active,1000,9,486
+145,SRW-9363,Motorcycle,Suzuki GS 150,Active,30,9,487
+146,RBD-2396,Motorcycle,Yamaha YBR 125,Active,25,9,488
+147,EDC-1703,Van,Hyundai H1 Cargo,Active,1100,9,489
+148,SNC-8117,Motorcycle,Honda CG 125,Active,25,9,490
+149,HAB-3275,Motorcycle,Bajaj Boxer 150,Active,30,9,491
+150,WCT-8486,Pickup Truck,Hyundai H100,Active,1200,9,492
+151,RGD-6660,Light Truck,Isuzu NPR,Active,3000,10,514
+152,ARQ-7881,Pickup Truck,Mitsubishi L200,Active,1000,10,515
+153,BGS-8502,Motorcycle,Yamaha YBR 125,Active,25,10,516
+154,AYN-6547,Pickup Truck,Mitsubishi L200,Active,1000,10,517
+155,GAR-906,Motorcycle,Suzuki GS 150,Active,30,10,518
+156,SLW-335,Van,Chevrolet N300 Van,Active,700,10,519
+157,WYK-8867,Van,Renault Kangoo,Active,650,10,520
+158,WNQ-6569,Motorcycle,Yamaha YBR 125,Active,25,10,521
+159,KGD-1735,Motorcycle,Honda CG 125,Active,25,10,522
+160,CQR-5909,Motorcycle,Suzuki GS 150,Active,30,10,523
+161,TAC-7509,Motorcycle,Honda CG 125,Active,25,11,545
+162,CDR-3957,Motorcycle,Bajaj Boxer 150,Active,30,11,546
+163,EBC-4751,Motorcycle,Yamaha YBR 125,Active,25,11,547
+164,EKC-2602,Motorcycle,Suzuki GS 150,Active,30,11,548
+165,MNW-2625,Motorcycle,Yamaha YBR 125,Active,25,11,549
+166,GMK-8692,Van,Hyundai H1 Cargo,Active,1100,11,550
+167,RQW-7776,Motorcycle,Bajaj Boxer 150,Active,30,11,551
+168,TBH-7690,Pickup Truck,Mitsubishi L200,Active,1000,11,552
+169,RTW-4703,Pickup Truck,Kia Bongo,Active,1000,11,553
+170,LQK-8993,Pickup Truck,Mitsubishi L200,Active,1000,11,554
+171,GRS-4177,Pickup Truck,Kia Bongo,Active,1000,12,576
+172,EGC-7197,Van,Hyundai H1 Cargo,Active,1100,12,577
+173,YKE-6569,Pickup Truck,Mitsubishi L200,Active,1000,12,578
+174,MHY-1446,Light Truck,Hino 300,Active,3500,12,579
+175,TGD-8030,Pickup Truck,Chevrolet N300 Pickup,Active,850,12,580
+176,DBA-2802,Pickup Truck,Mitsubishi L200,Active,1000,12,581
+177,SLR-6719,Van,Renault Kangoo,Active,650,12,582
+178,SQL-4309,Van,Chevrolet N300 Van,Active,700,12,583
+179,YLE-3839,Pickup Truck,Chevrolet N300 Pickup,Under Maintenance,850,10,
+180,WDN-2346,Van,Hyundai H1 Cargo,Available,1100,4,
+181,MAW-7687,Van,Renault Kangoo,Under Maintenance,650,1,
+182,TDA-6768,Motorcycle,Yamaha YBR 125,Available,25,8,
+183,WCG-2614,Motorcycle,Honda CG 125,Under Maintenance,25,4,
+184,TCH-1778,Pickup Truck,Hyundai H100,Available,1200,7,
+185,YTM-1836,Pickup Truck,Kia Bongo,Under Maintenance,1000,1,
+186,YGQ-3484,Motorcycle,Suzuki GS 150,Available,30,7,
+187,CKS-6432,Motorcycle,Yamaha YBR 125,Under Maintenance,25,10,
+188,SKB-5209,Motorcycle,Yamaha YBR 125,Available,25,1,
+189,ECB-6767,Light Truck,Hino 300,Under Maintenance,3500,1,
+190,RKS-7685,Motorcycle,Yamaha YBR 125,Available,25,7,
+191,BMW-5449,Light Truck,Isuzu NPR,Under Maintenance,3000,1,
+192,MCK-4582,Pickup Truck,Kia Bongo,Available,1000,8,
+193,GLA-9742,Van,Chevrolet N300 Van,Under Maintenance,700,1,
+194,WLK-6299,Motorcycle,Bajaj Boxer 150,Available,30,1,
+195,WDM-8558,Light Truck,Mitsubishi Canter,Under Maintenance,3000,8,
+196,MQW-7248,Box Truck,Isuzu NQR Box,Available,5000,2,
+197,EGH-2232,Van,Renault Kangoo,Under Maintenance,650,8,
+198,RKQ-2754,Pickup Truck,Hyundai H100,Available,1200,9,
+199,EKQ-360,Pickup Truck,Kia Bongo,Under Maintenance,1000,9,
+200,DHC-6069,Van,Toyota Hiace,Available,1000,8,

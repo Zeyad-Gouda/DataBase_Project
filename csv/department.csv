@@ -1,0 +1,26 @@
+department_id,department_name,manager_id,branch_id
+1,Delivery & Fleet,14,1
+2,Operations & Customer Service,15,1
+3,Delivery & Fleet,16,2
+4,Operations & Customer Service,17,2
+5,Delivery & Fleet,18,3
+6,Operations & Customer Service,19,3
+7,Delivery & Fleet,20,4
+8,Operations & Customer Service,21,4
+9,Delivery & Fleet,22,5
+10,Operations & Customer Service,23,5
+11,Delivery & Fleet,24,6
+12,Operations & Customer Service,25,6
+13,Delivery & Fleet,26,7
+14,Operations & Customer Service,27,7
+15,Delivery & Fleet,28,8
+16,Operations & Customer Service,29,8
+17,Delivery & Fleet,30,9
+18,Operations & Customer Service,31,9
+19,Delivery & Fleet,32,10
+20,Operations & Customer Service,33,10
+21,Delivery & Fleet,34,11
+22,Operations & Customer Service,35,11
+23,Delivery & Fleet,36,12
+24,Operations & Customer Service,37,12
+25,Head Office Administration,1,1
