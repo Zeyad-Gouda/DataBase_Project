@@ -19,7 +19,7 @@ public class Main {
         Employee a = employees.get(0);
 
         System.out.print(a.getEmployeeID() + ",");
-        System.out.print(a.getName() + ",");
+        System.out.print(a.getName() + "\t");
         System.out.print(a.getTotalSalary() + ",");
         System.out.print(a.getEmail() + ",");
         System.out.print(a.getDateOfBirth() + ",");
@@ -28,6 +28,5 @@ public class Main {
         System.out.print(a.getBranchID() + ",");
         System.out.print(a.getDepartement());
         System.out.println();
-
     }
 }

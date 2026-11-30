@@ -5,6 +5,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.nio.file.Path;
+import java.util.Map;
 import jakarta.persistence.*;
 
 @Entity
@@ -14,10 +15,16 @@ import jakarta.persistence.*;
 
 public class EmployeePhone {
 
-    @Column(name = "employee_id", nullable = false)
-    private Long EmployeeID;
+    @Id
+    @Column(name = "ID")
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long phoneID;
 
-    @Column(name = "employee_phone", unique = true)
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "employee_id", nullable = false)
+    private Employee employee;
+
+    @Column(name = "employee_phone")
     private String employeePhone;
 
     public String getEmployeePhone() {
@@ -28,15 +35,19 @@ public class EmployeePhone {
         this.employeePhone = employeePhone;
     }
 
-    public Long getEmployeeID() {
-        return EmployeeID;
+    public Employee getEmployee() {
+        return employee;
     }
 
-    public void setEmployeeID(Long EmpID) {
-        this.EmployeeID = EmpID;
+    public void setEmployee(Employee e) {
+        this.employee = e;
     }
 
-    public ArrayList<EmployeePhone> ReadEmployeesPhonesFromCSV(String CSVPath) {
+    public ArrayList<EmployeePhone> ReadEmployeesPhonesFromCSV(String CSVPath, Map<Long, Employee> employees) {
+
+        // The Map<Long,Employee> maps the ID to it's Employee
+        // Because we have the ID and wanna access the whole employee not the other way
+        // around
 
         ArrayList<EmployeePhone> Phones = new ArrayList<>();
 
@@ -50,9 +61,13 @@ public class EmployeePhone {
 
                 String[] l = line.split(",");
 
+                Employee e = employees.get(Long.parseLong(l[0]));
                 EmployeePhone ep = new EmployeePhone();
-                ep.setEmployeeID(Long.parseLong(l[0]));
+                e.addPhone(ep);
                 ep.setEmployeePhone(l[1]);
+                Phones.add(ep);
+
+                line = br.readLine();
 
             }
 
@@ -73,7 +88,7 @@ public class EmployeePhone {
             em.persist(ep);
             em.getTransaction().commit();
 
-            System.out.println("Employee : " + ep.EmployeeID + " Has thier Phone Inserted");
+            System.out.println("Employee : " + ep.getEmployee().getEmployeeID() + " Has thier Phone Inserted");
 
             return true;
         } catch (Exception exception) {
@@ -88,11 +103,11 @@ public class EmployeePhone {
         }
     }
 
-    public void InsertAllEmployeesPhones(EntityManagerFactory emf, String PathCsv) {
+    public void InsertAllEmployeesPhones(EntityManagerFactory emf, String PathCsv, Map<Long, Employee> employees) {
 
         int fail = 0;
 
-        ArrayList<EmployeePhone> employeesPhones = ReadEmployeesPhonesFromCSV(PathCsv);
+        ArrayList<EmployeePhone> employeesPhones = ReadEmployeesPhonesFromCSV(PathCsv, employees);
 
         for (EmployeePhone ep : employeesPhones)
             if (!InsertEmployeePhone(emf, ep))

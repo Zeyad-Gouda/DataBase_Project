@@ -4,6 +4,7 @@ import java.io.BufferedReader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
+import java.util.List;
 import jakarta.persistence.*;
 import java.nio.file.Path;
 import java.time.LocalDate;
@@ -15,7 +16,6 @@ public class Employee {
 
     // ======================= Generated Here =====================
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "employee_id", nullable = false)
     private Long EmployeeID;
 
@@ -49,10 +49,6 @@ public class Employee {
     @Column(name = "branch_id")
     private Long BranchID;
 
-    @ManyToOne
-    @JoinColumn(name = "department_id")
-    private Departement Department;
-
     @Column(name = "payment_id", unique = true)
     private Long PaymentID;
 
@@ -62,9 +58,33 @@ public class Employee {
     @Column(name = "event_id", unique = true)
     private Long EventID;
 
-    @OneToMany(mappedBy = "employee_id", cascade = CascadeType.ALL, orphanRemoval = true)
-    @JoinColumn(name = "employee_phone", unique = true)
-    private ArrayList<EmployeePhone> EmployeePhoneNumbers = new ArrayList<>();
+    @ManyToOne
+    @JoinColumn(name = "department_id")
+    private Departement Department;
+
+    @ManyToOne
+    @JoinColumn(name = "supervisor_id")
+    private Employee Supervisor;
+
+    @OneToMany(mappedBy = "employee", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<EmployeePhone> EmployeePhoneNumbers = new ArrayList<>();
+
+    public void setDepartment(Departement d) {
+        this.Department = d;
+    }
+
+    public void setSupervisor(Employee s) {
+        this.Supervisor = s;
+    }
+
+    public List<EmployeePhone> getPhones() {
+        return EmployeePhoneNumbers;
+    }
+
+    public void addPhone(EmployeePhone p) {
+        EmployeePhoneNumbers.add(p);
+        p.setEmployee(this);
+    }
 
     public Long getEmployeeID() {
         return EmployeeID;
@@ -189,7 +209,7 @@ public class Employee {
 
             while (line != null) {
 
-                String[] f = line.split(",", -1);
+                String[] f = line.split(",");
 
                 Employee employee = new Employee();
 
@@ -258,7 +278,7 @@ public class Employee {
 
     }
 
-    public void InsertAllEmployees(EntityManagerFactory emf, String CSVPath) {
+    public ArrayList<Employee> InsertAllEmployees(EntityManagerFactory emf, String CSVPath) {
 
         ArrayList<Employee> employees = ReadEmployeesFromCSV(CSVPath);
 
@@ -272,6 +292,9 @@ public class Employee {
 
         System.out.println(employees.size() - failed + "have been Inserted Successfully\tBUT " + failed
                 + "Insertions have failed due to ur programming skills");
+
+        return employees;
+        // using it to map the ID to it's employee
 
     }
 

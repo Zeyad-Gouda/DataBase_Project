@@ -1,7 +1,11 @@
 package data_base_project_phase2;
 
-import java.util.Vector;
-
+import java.util.ArrayList;
+import java.util.List;
+import java.io.BufferedReader;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import jakarta.persistence.*;
 
 @Entity
@@ -28,7 +32,7 @@ public class Departement {
     private Long BranchID;
 
     @OneToMany(mappedBy = "Department", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Vector<Employee> Employees = new Vector<>();
+    private List<Employee> Employees = new ArrayList<>();
 
     public Employee getManager() {
         return Manager;
