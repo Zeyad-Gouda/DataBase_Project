@@ -1,9 +1,9 @@
 package data_base_project_phase2;
 
 import java.util.List;
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.EntityManagerFactory;
-import jakarta.persistence.Persistence;
+// import jakarta.persistence.EntityManager;
+// import jakarta.persistence.EntityManagerFactory;
+// import jakarta.persistence.Persistence;
 
 public class Main {
     public static void main(String[] args) {

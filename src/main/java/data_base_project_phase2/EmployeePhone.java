@@ -3,6 +3,9 @@ package data_base_project_phase2;
 import java.io.BufferedReader;
 import java.nio.file.Files;
 import java.util.List;
+import org.hibernate.Session;
+import org.hibernate.SessionFactory;
+import org.hibernate.Transaction;
 import java.util.ArrayList;
 import java.nio.file.Path;
 import jakarta.persistence.*;
@@ -112,4 +115,30 @@ public class EmployeePhone {
 
         System.out.println(fail + " Insertions Failed Succesfully ");
     }
+
+    public void UpdateEmployeePhone(SessionFactory sessionFactory, Long id) {
+
+        Session session = sessionFactory.openSession();
+
+        try {
+
+            Transaction transaction = session.beginTransaction();
+            EmployeePhone e = session.get(EmployeePhone.class, id);
+
+            System.out.println("Deleting Employee " + e.getEmployee().getName() + "Phone");
+            session.remove(e);
+            transaction.commit();
+
+        } catch (Exception e) {
+
+            System.out.println(e.getMessage());
+
+            if (session.getTransaction().isActive())
+                session.getTransaction().rollback();
+
+        } finally {
+            session.close();
+        }
+    }
+
 }
