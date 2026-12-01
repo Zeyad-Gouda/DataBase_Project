@@ -116,7 +116,7 @@ public class EmployeePhone {
         System.out.println(fail + " Insertions Failed Succesfully ");
     }
 
-    public void UpdateEmployeePhone(SessionFactory sessionFactory, Long id) {
+    public void DeleteEmployeePhone(SessionFactory sessionFactory, Long id) {
 
         Session session = sessionFactory.openSession();
 
