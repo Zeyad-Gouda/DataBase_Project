@@ -199,6 +199,10 @@ public class Employee {
         return EventID;
     }
 
+    public Employee getSupervisor() {
+        return Supervisor;
+    }
+
     public static ArrayList<Employee> ReadEmployeesFromCSV(String CsvPath, List<Department> departments) {
 
         ArrayList<Employee> employees = new ArrayList<>();
@@ -258,6 +262,32 @@ public class Employee {
         }
 
         return employees;
+    }
+
+    public static void AssignSupervisor(String PathCsv, List<Employee> employees) {
+
+        try (BufferedReader br = Files.newBufferedReader(Path.of(PathCsv))) {
+
+            br.readLine();
+            String line = br.readLine();
+
+            while (line != null) {
+
+                String arr[] = line.split(",");
+
+                if (!arr[9].isBlank()) {
+
+                    int employeeId = Integer.parseInt(arr[0]);
+                    int supervisorId = Integer.parseInt(arr[9]);
+
+                    employees.get(employeeId - 1).setSupervisor(employees.get(supervisorId - 1));
+                }
+                line = br.readLine();
+            }
+
+        } catch (Exception e) {
+            System.out.println(e.getMessage());
+        }
     }
 
     // boolean insertEmployee(EntityManagerFactory emf, Employee employee) {

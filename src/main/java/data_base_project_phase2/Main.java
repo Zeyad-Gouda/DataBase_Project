@@ -17,24 +17,23 @@ public class Main {
         String EmployeePhonePath = "csv\\employee_phone.csv";
 
         List<Department> departments = Department.ReadAllDepartments(DepartmentPath);
-
         System.out.println("dep");
 
         List<Employee> employees = Employee.ReadEmployeesFromCSV(EmplyeePath, departments);
-
         System.out.println("emp");
 
         List<EmployeePhone> employeePhones = EmployeePhone.ReadEmployeesPhonesFromCSV(EmployeePhonePath, employees);
-
         System.out.println("ephone");
 
         Department.AssignManager(DepartmentPath, departments, employees);
-
         System.out.println("maneg");
 
-        Employee a = employees.get(0);
+        Employee.AssignSupervisor(EmplyeePath, employees);
+        System.out.println("superv");
+
+        Employee a = employees.get(100);
         System.out.print(a.getEmployeeID() + ",");
-        System.out.print(a.getName() + "\t");
+        System.out.print(a.getName() + ",");
         System.out.print(a.getTotalSalary() + ",");
         System.out.print(a.getEmail() + ",");
         System.out.print(a.getDateOfBirth() + ",");
@@ -42,11 +41,12 @@ public class Main {
         System.out.print(a.getLicenseNumber() + ",");
         System.out.print(a.getBranchID() + ",");
         System.out.println(a.getDepartement().getDepartmentName());
-        System.out.println(a.getDepartement().getManager().getFirstName());
+
         for (EmployeePhone s : a.getPhones()) {
             System.out.print(s.getEmployeePhone() + ",");
         }
-        System.out.println();
+
+        System.out.println(a.getSupervisor().getName());
 
         // EntityManager em = emf.createEntityManager();
 
