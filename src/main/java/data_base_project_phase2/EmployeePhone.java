@@ -1,11 +1,10 @@
 package data_base_project_phase2;
 
 import java.io.BufferedReader;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
+import java.util.List;
 import java.util.ArrayList;
 import java.nio.file.Path;
-import java.util.Map;
 import jakarta.persistence.*;
 
 @Entity
@@ -43,15 +42,11 @@ public class EmployeePhone {
         this.employee = e;
     }
 
-    public ArrayList<EmployeePhone> ReadEmployeesPhonesFromCSV(String CSVPath, Map<Long, Employee> employees) {
+    public static List<EmployeePhone> ReadEmployeesPhonesFromCSV(String CSVPath, List<Employee> employees) {
 
-        // The Map<Long,Employee> maps the ID to it's Employee
-        // Because we have the ID and wanna access the whole employee not the other way
-        // around
+        List<EmployeePhone> Phones = new ArrayList<>();
 
-        ArrayList<EmployeePhone> Phones = new ArrayList<>();
-
-        try (BufferedReader br = Files.newBufferedReader(Path.of(CSVPath), StandardCharsets.UTF_8)) {
+        try (BufferedReader br = Files.newBufferedReader(Path.of(CSVPath))) {
 
             br.readLine();
 
@@ -61,7 +56,9 @@ public class EmployeePhone {
 
                 String[] l = line.split(",");
 
-                Employee e = employees.get(Long.parseLong(l[0]));
+                int id = Integer.parseInt(l[0]);
+                Employee e = employees.get(id - 1);
+
                 EmployeePhone ep = new EmployeePhone();
                 e.addPhone(ep);
                 ep.setEmployeePhone(l[1]);
@@ -103,11 +100,11 @@ public class EmployeePhone {
         }
     }
 
-    public void InsertAllEmployeesPhones(EntityManagerFactory emf, String PathCsv, Map<Long, Employee> employees) {
+    public void InsertAllEmployeesPhones(EntityManagerFactory emf, String PathCsv, List<Employee> employees) {
 
         int fail = 0;
 
-        ArrayList<EmployeePhone> employeesPhones = ReadEmployeesPhonesFromCSV(PathCsv, employees);
+        List<EmployeePhone> employeesPhones = ReadEmployeesPhonesFromCSV(PathCsv, employees);
 
         for (EmployeePhone ep : employeesPhones)
             if (!InsertEmployeePhone(emf, ep))

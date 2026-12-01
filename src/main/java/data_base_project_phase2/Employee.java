@@ -1,7 +1,6 @@
 package data_base_project_phase2;
 
 import java.io.BufferedReader;
-import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
@@ -60,7 +59,7 @@ public class Employee {
 
     @ManyToOne
     @JoinColumn(name = "department_id")
-    private Departement Department;
+    private Department Department;
 
     @ManyToOne
     @JoinColumn(name = "supervisor_id")
@@ -69,8 +68,10 @@ public class Employee {
     @OneToMany(mappedBy = "employee", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<EmployeePhone> EmployeePhoneNumbers = new ArrayList<>();
 
-    public void setDepartment(Departement d) {
+    public void setDepartment(Department d) {
         this.Department = d;
+        if (d != null)
+            d.getEmployees().add(this);
     }
 
     public void setSupervisor(Employee s) {
@@ -182,7 +183,7 @@ public class Employee {
         return BranchID;
     }
 
-    public Departement getDepartement() {
+    public Department getDepartement() {
         return this.Department;
     }
 
@@ -198,11 +199,11 @@ public class Employee {
         return EventID;
     }
 
-    public ArrayList<Employee> ReadEmployeesFromCSV(String CsvPath) {
+    public static ArrayList<Employee> ReadEmployeesFromCSV(String CsvPath, List<Department> departments) {
 
         ArrayList<Employee> employees = new ArrayList<>();
 
-        try (BufferedReader br = Files.newBufferedReader(Path.of(CsvPath), StandardCharsets.UTF_8)) {
+        try (BufferedReader br = Files.newBufferedReader(Path.of(CsvPath))) {
 
             br.readLine();
             String line = br.readLine();
@@ -239,7 +240,15 @@ public class Employee {
                     employee.setLicenseNumber(f[8]);
                 }
 
+                if (!f[12].isBlank()) {
+
+                    int id = Integer.parseInt(f[12]);
+                    Department dep = departments.get(id - 1);
+                    employee.setDepartment(dep);
+                }
+
                 employees.add(employee);
+
                 line = br.readLine();
             }
 
@@ -251,51 +260,50 @@ public class Employee {
         return employees;
     }
 
-    public boolean insertEmployee(EntityManagerFactory emf, Employee employee) {
+    // boolean insertEmployee(EntityManagerFactory emf, Employee employee) {
 
-        EntityManager em = emf.createEntityManager();
-        try {
-            em.getTransaction().begin();
+    // EntityManager em = emf.createEntityManager();
+    // try {
+    // em.getTransaction().begin();
 
-            em.persist(employee);
-            em.getTransaction().commit();
-            System.out.println("Employee inserted succesfully : " + employee.Name);
-            return true;
+    // em.persist(employee);
+    // em.getTransaction().commit();
+    // System.out.println("Employee inserted succesfully : " + employee.Name);
+    // return true;
 
-        } catch (Exception ex) {
+    // } catch (Exception ex) {
 
-            System.out.println("STUPID!! you didn't ecpect : " + ex.getMessage());
+    // System.out.println("STUPID!! you didn't ecpect : " + ex.getMessage());
 
-            if (em.getTransaction().isActive()) {
-                em.getTransaction().rollback();
-            }
+    // if (em.getTransaction().isActive()) {
+    // em.getTransaction().rollback();
+    // }
 
-            return false;
+    // return false;
 
-        } finally {
-            em.close();
-        }
+    // } finally {
+    // em.close();
+    // }
 
-    }
+    // }
 
-    public ArrayList<Employee> InsertAllEmployees(EntityManagerFactory emf, String CSVPath) {
+    // public void InsertAllEmployees(EntityManagerFactory emf, String CSVPath,
+    // List<Department> departments) {
 
-        ArrayList<Employee> employees = ReadEmployeesFromCSV(CSVPath);
+    // ArrayList<Employee> employees = ReadEmployeesFromCSV(CSVPath, departments);
 
-        int failed = 0;
+    // int failed = 0;
 
-        for (Employee e : employees) {
-            if (!e.insertEmployee(emf, e)) {
-                failed++;
-            }
-        }
+    // for (Employee e : employees) {
+    // if (!e.insertEmployee(emf, e)) {
+    // failed++;
+    // }
+    // }
 
-        System.out.println(employees.size() - failed + "have been Inserted Successfully\tBUT " + failed
-                + "Insertions have failed due to ur programming skills");
+    // System.out.println(employees.size() - failed + "have been Inserted
+    // Successfully\tBUT " + failed
+    // + "Insertions have failed due to ur programming skills");
 
-        return employees;
-        // using it to map the ID to it's employee
-
-    }
+    // }
 
 }

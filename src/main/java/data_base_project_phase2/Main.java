@@ -1,23 +1,38 @@
 package data_base_project_phase2;
 
-import java.util.ArrayList;
-
-//import jakarta.persistence.EntityManagerFactory;
-//import jakarta.persistence.Persistence;
+import java.util.List;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityManagerFactory;
+import jakarta.persistence.Persistence;
 
 public class Main {
     public static void main(String[] args) {
 
         // EntityManagerFactory emf = Persistence.createEntityManagerFactory("PU");
-        // emf.close();
 
-        // Testing
-        Employee e = new Employee();
-        String EmployeeFilePath = "csv\\employee.csv";
-        ArrayList<Employee> employees = e.ReadEmployeesFromCSV(EmployeeFilePath);
+        System.out.println("Started ");
+
+        String DepartmentPath = "csv\\department.csv";
+        String EmplyeePath = "csv\\employee.csv";
+        String EmployeePhonePath = "csv\\employee_phone.csv";
+
+        List<Department> departments = Department.ReadAllDepartments(DepartmentPath);
+
+        System.out.println("dep");
+
+        List<Employee> employees = Employee.ReadEmployeesFromCSV(EmplyeePath, departments);
+
+        System.out.println("emp");
+
+        List<EmployeePhone> employeePhones = EmployeePhone.ReadEmployeesPhonesFromCSV(EmployeePhonePath, employees);
+
+        System.out.println("ephone");
+
+        Department.AssignManager(DepartmentPath, departments, employees);
+
+        System.out.println("maneg");
 
         Employee a = employees.get(0);
-
         System.out.print(a.getEmployeeID() + ",");
         System.out.print(a.getName() + "\t");
         System.out.print(a.getTotalSalary() + ",");
@@ -26,7 +41,38 @@ public class Main {
         System.out.print(a.getNationalID() + ",");
         System.out.print(a.getLicenseNumber() + ",");
         System.out.print(a.getBranchID() + ",");
-        System.out.print(a.getDepartement());
+        System.out.println(a.getDepartement().getDepartmentName());
+        System.out.println(a.getDepartement().getManager().getFirstName());
+        for (EmployeePhone s : a.getPhones()) {
+            System.out.print(s.getEmployeePhone() + ",");
+        }
         System.out.println();
+
+        // EntityManager em = emf.createEntityManager();
+
+        // try {
+        // em.getTransaction().begin();
+
+        // for (Department d : departments)
+        // em.persist(d);
+
+        // for (Employee e : employees)
+        // em.persist(e);
+
+        // for (EmployeePhone p : employeePhones)
+        // em.persist(p);
+
+        // em.getTransaction().commit();
+
+        // } catch (Exception ex) {
+
+        // System.out.println(ex.getMessage());
+
+        // if (em.getTransaction().isActive())
+        // em.getTransaction().rollback();
+
+        // } finally {
+        // em.close();
+        // }
     }
 }
