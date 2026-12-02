@@ -1,9 +1,9 @@
 package data_base_project_phase2;
 
 import java.util.List;
-// import jakarta.persistence.EntityManager;
-// import jakarta.persistence.EntityManagerFactory;
-// import jakarta.persistence.Persistence;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityManagerFactory;
+import jakarta.persistence.Persistence;
 
 public class Main {
     public static void main(String[] args) {
@@ -15,6 +15,7 @@ public class Main {
         String DepartmentPath = "csv\\department.csv";
         String EmplyeePath = "csv\\employee.csv";
         String EmployeePhonePath = "csv\\employee_phone.csv";
+        String ServicePaht = "csv\\service.csv";
 
         List<Department> departments = Department.ReadAllDepartments(DepartmentPath);
         System.out.println("dep");
@@ -25,11 +26,50 @@ public class Main {
         List<EmployeePhone> employeePhones = EmployeePhone.ReadEmployeesPhonesFromCSV(EmployeePhonePath, employees);
         System.out.println("ephone");
 
+        List<Service> services = Service.ReadServiceFromCSV(ServicePaht);
+        System.out.println("Service Read succesfully ");
+
         Department.AssignManager(DepartmentPath, departments, employees);
         System.out.println("maneg");
 
         Employee.AssignSupervisor(EmplyeePath, employees);
         System.out.println("superv");
+
+        // TestEmployee(employees);
+        // TestService(services);
+
+        // EntityManager em = emf.createEntityManager();
+
+        // try {
+        // em.getTransaction().begin();
+
+        // for (Department d : departments)
+        // em.persist(d);
+
+        // for (Employee e : employees)
+        // em.persist(e);
+
+        // for (EmployeePhone p : employeePhones)
+        // em.persist(p);
+
+        // for (Service s : services)
+        // em.persist(s);
+
+        // em.getTransaction().commit();
+
+        // } catch (Exception ex) {
+
+        // System.out.println(ex.getMessage());
+
+        // if (em.getTransaction().isActive())
+        // em.getTransaction().rollback();
+
+        // } finally {
+        // em.close();
+        // }
+    }
+
+    static void TestEmployee(List<Employee> employees) {
 
         Employee a = employees.get(100);
         System.out.print(a.getEmployeeID() + ",");
@@ -48,31 +88,18 @@ public class Main {
 
         System.out.println(a.getSupervisor().getName());
 
-        // EntityManager em = emf.createEntityManager();
+    }
 
-        // try {
-        // em.getTransaction().begin();
+    static void TestService(List<Service> services) {
 
-        // for (Department d : departments)
-        // em.persist(d);
+        Service s = services.get(0);
 
-        // for (Employee e : employees)
-        // em.persist(e);
+        System.out.print(s.getServiceId() + ",");
+        System.out.print(s.getServiceName() + ",");
+        System.out.print(s.getCategory() + ",");
+        System.out.print(s.getDeliverySpeed() + ",");
+        System.out.print(s.getDescription() + ",");
+        System.out.println(s.isInsuranceIncluded());
 
-        // for (EmployeePhone p : employeePhones)
-        // em.persist(p);
-
-        // em.getTransaction().commit();
-
-        // } catch (Exception ex) {
-
-        // System.out.println(ex.getMessage());
-
-        // if (em.getTransaction().isActive())
-        // em.getTransaction().rollback();
-
-        // } finally {
-        // em.close();
-        // }
     }
 }
