@@ -42,9 +42,9 @@ public class Main {
         Payment.AssignEmployee(PaymentPath, employees, payments);
         System.out.println("Payment has an employee assigned ");
 
-        // TestEmployee(employees);
-        // TestService(services);
-        // TestPayment(payments);
+        TestEmployee(employees);
+        TestService(services);
+        TestPayment(payments);
 
         // EntityManager em = emf.createEntityManager();
 
@@ -82,47 +82,51 @@ public class Main {
 
     static void TestEmployee(List<Employee> employees) {
 
-        Employee a = employees.get(100);
-        System.out.print(a.getEmployeeID() + ",");
-        System.out.print(a.getName() + ",");
-        System.out.print(a.getTotalSalary() + ",");
-        System.out.print(a.getEmail() + ",");
-        System.out.print(a.getDateOfBirth() + ",");
-        System.out.print(a.getNationalID() + ",");
-        System.out.print(a.getLicenseNumber() + ",");
-        System.out.println(a.getDepartement().getDepartmentName());
+        Employee a = employees.get(1);
+        System.out.println();
+        System.out.println("Employee\n");
+        System.out.println("ID\t\t" + a.getEmployeeID());
+        System.out.println("Name\t\t" + a.getName());
+        System.out.println("Salary\t\t" + a.getTotalSalary());
+        System.out.println("Email\t\t" + a.getEmail());
+        System.out.println("DateOfBirt\t" + a.getDateOfBirth());
+        System.out.println("NationalID\t" + a.getNationalID());
+        System.out.println("LicenseNumber\t" + a.getLicenseNumber());
+        System.out.println("Department\t" + a.getDepartement().getDepartmentName());
 
         for (EmployeePhone s : a.getPhones()) {
-            System.out.print(s.getEmployeePhone() + ",");
+            System.out.println("PhoneNumber\t" + s.getEmployeePhone());
         }
+        if (a.getSupervisor() != null)
+            System.out.println("Supervisor\t" + a.getSupervisor().getName());
 
-        System.out.println(a.getSupervisor().getName());
-
+        System.out.println();
     }
 
     static void TestService(List<Service> services) {
 
         Service s = services.get(0);
-
-        System.out.print(s.getServiceId() + ",");
-        System.out.print(s.getServiceName() + ",");
-        System.out.print(s.getCategory() + ",");
-        System.out.print(s.getDeliverySpeed() + ",");
-        System.out.print(s.getDescription() + ",");
-        System.out.println(s.isInsuranceIncluded());
-
+        System.out.println("Service\n");
+        System.out.println("ID\t\t\t" + s.getServiceId());
+        System.out.println("ServiceName\t\t" + s.getServiceName());
+        System.out.println("ServiceCategory\t\t" + s.getCategory());
+        System.out.println("DeliverySpeed\t\t" + s.getDeliverySpeed());
+        System.out.println("Service Description :   " + s.getDescription());
+        System.out.println("InsuranceIncluded ?     " + s.isInsuranceIncluded());
+        System.out.println();
     }
 
     static void TestPayment(List<Payment> payments) {
 
         Payment p = payments.get(0);
-
-        System.out.print(p.getPaymentId() + ",");
-        System.out.print(p.getPaymentStatus() + ",");
-        System.out.print(p.getPaymentDate() + ",");
-        System.out.print(p.getPaymentMethod() + ",");
-        System.out.print(p.getBaseAmount() + ",");
-        System.out.print(p.getDiscountAmount() + ",");
-        System.out.println(p.getEmployee().getEmployeeID());
+        System.out.println("Payment\n");
+        System.out.println("ID\t\t\t" + p.getPaymentId());
+        System.out.println("Status\t\t\t" + p.getPaymentStatus());
+        System.out.println("Date\t\t\t" + p.getPaymentDate());
+        System.out.println("Method\t\t\t" + p.getPaymentMethod());
+        System.out.println("BaseAmount\t\t" + p.getBaseAmount());
+        System.out.println("DiscountAmount\t\t" + p.getDiscountAmount());
+        System.out.println("Employee Proccessing\t" + p.getEmployee().getEmployeeID());
+        System.out.println();
     }
 }
