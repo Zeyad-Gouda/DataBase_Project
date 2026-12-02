@@ -31,7 +31,7 @@ public class Department {
     @Column(name = "branch_id")
     private Long BranchID;
 
-    @OneToMany(mappedBy = "departments", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "departments", cascade = CascadeType.PERSIST, orphanRemoval = false)
     private List<Employee> employees = new ArrayList<>();
 
     public Employee getManager() {

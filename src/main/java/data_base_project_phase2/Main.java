@@ -63,6 +63,9 @@ public class Main {
         // for (Service s : services)
         // em.persist(s);
 
+        // for (Payment p : payments)
+        // em.persist(p);
+
         // em.getTransaction().commit();
 
         // } catch (Exception ex) {

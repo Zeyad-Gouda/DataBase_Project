@@ -3,9 +3,6 @@ package data_base_project_phase2;
 import java.io.BufferedReader;
 import java.nio.file.Files;
 import java.util.List;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
 import java.util.ArrayList;
 import java.nio.file.Path;
 import jakarta.persistence.*;
@@ -78,18 +75,18 @@ public class EmployeePhone {
         return Phones;
     }
 
-    public void DeleteEmployeePhone(SessionFactory sessionFactory, Long id) {
+    public void DeleteEmployeePhone(EntityManagerFactory emf, Long id) {
 
-        Session session = sessionFactory.openSession();
+        EntityManager em = emf.createEntityManager();
 
         try {
 
-            Transaction transaction = session.beginTransaction();
-            EmployeePhone e = session.get(EmployeePhone.class, id);
+            em.getTransaction().begin();
+            EmployeePhone e = em.find(EmployeePhone.class, id);
 
             System.out.println("Deleting Employee " + e.getEmployee().getName() + "Phone");
-            session.remove(e);
-            transaction.commit();
+            em.remove(e);
+            em.getTransaction().commit();
             System.out.print(e.getEmployee().getName() + "Phone ");
             System.out.println(e.getEmployeePhone() + " Was Deleted Succesfulyy!!");
 
@@ -97,11 +94,11 @@ public class EmployeePhone {
 
             System.out.println(e.getMessage());
 
-            if (session.getTransaction().isActive())
-                session.getTransaction().rollback();
+            if (em.getTransaction().isActive())
+                em.getTransaction().rollback();
 
         } finally {
-            session.close();
+            em.close();
         }
     }
 

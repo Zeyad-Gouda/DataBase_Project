@@ -4,9 +4,6 @@ import java.io.BufferedReader;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
-import org.hibernate.Session;
-import org.hibernate.SessionFactory;
-import org.hibernate.Transaction;
 import jakarta.persistence.*;
 import java.nio.file.Path;
 import java.time.LocalDate;
@@ -291,28 +288,28 @@ public class Employee {
         System.out.println("Supervisor was Assigned Succesfulyy!!");
     }
 
-    public void DeleteEmployee(SessionFactory sessionFactory, Long id) {
+    public void DeleteEmployee(EntityManagerFactory emf, Long id) {
 
-        Session session = sessionFactory.openSession();
+        EntityManager em = emf.createEntityManager();
 
         try {
 
-            Transaction transaction = session.beginTransaction();
-            Employee e = session.get(Employee.class, id);
+            em.getTransaction().begin();
+            Employee e = em.find(Employee.class, id);
             System.out.println("Deleting Employee " + e.getName());
-            session.remove(e);
-            transaction.commit();
+            em.remove(e);
+            em.getTransaction().commit();
             System.out.println("Employee " + e.getName() + "was Deleted Succesfully");
 
         } catch (Exception e) {
 
             System.out.println(e.getMessage());
 
-            if (session.getTransaction().isActive())
-                session.getTransaction().rollback();
+            if (em.getTransaction().isActive())
+                em.getTransaction().rollback();
 
         } finally {
-            session.close();
+            em.close();
         }
     }
 
