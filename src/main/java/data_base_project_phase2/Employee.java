@@ -71,6 +71,17 @@ public class Employee {
     @OneToMany(mappedBy = "employee", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<EmployeePhone> EmployeePhoneNumbers = new ArrayList<>();
 
+    @OneToMany(mappedBy = "employee", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Payment> Payments = new ArrayList<>();
+
+    public List<Payment> getPayments() {
+        return Payments;
+    }
+
+    public void setPayments(Payment payment) {
+        this.Payments.add(payment);
+    }
+
     public void setDepartment(Department d) {
         this.Department = d;
         if (d != null)
