@@ -45,20 +45,23 @@ public class Employee {
 
     // ========= Passed From another Class =================
 
-    @Column(name = "vehicle_id", unique = true)
-    private Long VehicleID;
+    // @OneToMany(mappedBy = "employees", cascade = CascadeType.ALL, orphanRemoval =
+    // true)
+    // private Vehicle VehicleID;
 
-    @Column(name = "branch_id")
-    private Long BranchID;
+    // @OneToMany(mappedBy = "employees", cascade = CascadeType.ALL, orphanRemoval =
+    // true)
+    // private Branch BranchID;
 
-    @Column(name = "payment_id", unique = true)
-    private Long PaymentID;
+    // @OneToMany(mappedBy = "employees", cascade = CascadeType.ALL, orphanRemoval =
+    // true)
+    // private Package PackageID;
 
-    @Column(name = "package_id", unique = true)
-    private Long PackageID;
+    // @OneToMany(mappedBy = "employees", cascade = CascadeType.ALL, orphanRemoval =
+    // true)
+    // private Event EventID;
 
-    @Column(name = "event_id", unique = true)
-    private Long EventID;
+    // TODO : ADD {Vehicle,Branch,Package,Event} after creating their classes
 
     @ManyToOne
     @JoinColumn(name = "department_id")
@@ -68,10 +71,10 @@ public class Employee {
     @JoinColumn(name = "supervisor_id")
     private Employee Supervisor;
 
-    @OneToMany(mappedBy = "employee", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "employees", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<EmployeePhone> EmployeePhoneNumbers = new ArrayList<>();
 
-    @OneToMany(mappedBy = "employee", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "employees", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Payment> Payments = new ArrayList<>();
 
     public List<Payment> getPayments() {
@@ -189,28 +192,8 @@ public class Employee {
         LicenseNumber = licenseNumber;
     }
 
-    public Long getVehicleID() {
-        return VehicleID;
-    }
-
-    public Long getBranchID() {
-        return BranchID;
-    }
-
     public Department getDepartement() {
         return this.Department;
-    }
-
-    public Long getPaymentID() {
-        return PaymentID;
-    }
-
-    public Long getPackageID() {
-        return PackageID;
-    }
-
-    public Long getEventID() {
-        return EventID;
     }
 
     public Employee getSupervisor() {
@@ -273,8 +256,10 @@ public class Employee {
         } catch (Exception ex) {
 
             System.out.println("You're Stupid for not expecting this: " + ex.getMessage());
+            System.out.println("I'm in Employee ReadFile btw");
         }
 
+        System.out.println("Employees Loaded Succesfulyy!!");
         return employees;
     }
 
@@ -300,8 +285,10 @@ public class Employee {
             }
 
         } catch (Exception e) {
-            System.out.println(e.getMessage());
+            System.out.println("I'm waiting for u in Employee.AssignSupervisor " + e.getMessage());
         }
+
+        System.out.println("Supervisor was Assigned Succesfulyy!!");
     }
 
     public void DeleteEmployee(SessionFactory sessionFactory, Long id) {
@@ -315,6 +302,7 @@ public class Employee {
             System.out.println("Deleting Employee " + e.getName());
             session.remove(e);
             transaction.commit();
+            System.out.println("Employee " + e.getName() + "was Deleted Succesfully");
 
         } catch (Exception e) {
 
@@ -327,6 +315,8 @@ public class Employee {
             session.close();
         }
     }
+
+    // Previous Approach
 
     // boolean insertEmployee(EntityManagerFactory emf, Employee employee) {
 

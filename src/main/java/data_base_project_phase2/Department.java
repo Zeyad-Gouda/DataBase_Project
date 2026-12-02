@@ -24,13 +24,14 @@ public class Department {
 
     // ============= Passed from another Class ==========
 
+    @ManyToOne
     @JoinColumn(name = "manager_id")
     private Employee Manager;
 
     @Column(name = "branch_id")
     private Long BranchID;
 
-    @OneToMany(mappedBy = "department", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "departments", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Employee> employees = new ArrayList<>();
 
     public Employee getManager() {
@@ -104,9 +105,10 @@ public class Department {
             }
 
         } catch (Exception ex) {
-            System.out.println(ex.getMessage());
+            System.out.println("I can't Read Departments ToT SOS : " + ex.getMessage());
         }
 
+        System.out.println("Departments Loaded Succesfulyy!!");
         return departements;
     }
 
@@ -133,51 +135,8 @@ public class Department {
             }
 
         } catch (Exception e) {
-            System.out.println(e.getMessage());
+            System.out.println("I'm in Department Assign Manager !! " + e.getMessage());
 
         }
     }
-
-    // boolean InsertDepartment(EntityManagerFactory emf, String PathCsv, Department
-    // departement) {
-
-    // EntityManager em = emf.createEntityManager();
-
-    // try {
-
-    // em.getTransaction().begin();
-    // em.persist(departement);
-    // em.getTransaction().commit();
-
-    // System.out.println(departement.getDepartmentName() + " inserted");
-    // return true;
-
-    // } catch (Exception e) {
-
-    // System.out.println(e.getMessage());
-
-    // if (em.getTransaction().isActive())
-    // em.getTransaction().rollback();
-
-    // return false;
-
-    // } finally {
-    // em.close();
-    // }
-    // }
-
-    // public void InsertAllDepartments(EntityManagerFactory emf, String PathCsv) {
-
-    // List<Department> departements = ReadAllDepartments(PathCsv);
-
-    // int failed = 0;
-
-    // for (Department d : departements)
-    // if (!InsertDepartment(emf, PathCsv, d))
-    // failed++;
-
-    // System.out.println("this many failed ==> " + failed);
-
-    // }
-
 }

@@ -72,48 +72,10 @@ public class EmployeePhone {
             }
 
         } catch (Exception ex) {
-            System.out.println("You didn't See that Coming huh! " + ex.getMessage());
+            System.out.println("I Can't READ your phone Number ToT : " + ex.getMessage());
         }
-
+        System.out.println("Employees Phones were Loaded Succesfulyy!!");
         return Phones;
-    }
-
-    public boolean InsertEmployeePhone(EntityManagerFactory emf, EmployeePhone ep) {
-
-        EntityManager em = emf.createEntityManager();
-
-        try {
-
-            em.getTransaction().begin();
-            em.persist(ep);
-            em.getTransaction().commit();
-
-            System.out.println("Employee : " + ep.getEmployee().getEmployeeID() + " Has thier Phone Inserted");
-
-            return true;
-        } catch (Exception exception) {
-            System.out.println("STOOPIDD " + exception.getMessage());
-
-            if (em.getTransaction().isActive()) {
-                em.getTransaction().rollback();
-            }
-            return false;
-        } finally {
-            em.close();
-        }
-    }
-
-    public void InsertAllEmployeesPhones(EntityManagerFactory emf, String PathCsv, List<Employee> employees) {
-
-        int fail = 0;
-
-        List<EmployeePhone> employeesPhones = ReadEmployeesPhonesFromCSV(PathCsv, employees);
-
-        for (EmployeePhone ep : employeesPhones)
-            if (!InsertEmployeePhone(emf, ep))
-                fail++;
-
-        System.out.println(fail + " Insertions Failed Succesfully ");
     }
 
     public void DeleteEmployeePhone(SessionFactory sessionFactory, Long id) {
@@ -128,6 +90,8 @@ public class EmployeePhone {
             System.out.println("Deleting Employee " + e.getEmployee().getName() + "Phone");
             session.remove(e);
             transaction.commit();
+            System.out.print(e.getEmployee().getName() + "Phone ");
+            System.out.println(e.getEmployeePhone() + " Was Deleted Succesfulyy!!");
 
         } catch (Exception e) {
 

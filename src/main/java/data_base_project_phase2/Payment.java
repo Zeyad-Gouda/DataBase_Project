@@ -108,7 +108,7 @@ public class Payment {
         return totalAmount;
     }
 
-    // TODO Uncomment when Class Customer is Created
+    // TODO : Uncomment when Class Customer is Created
 
     // public customer getCustomer() { return Customer; }
     // public void setCustomer(customer Customer) { this.Customer = Customer; }
@@ -148,7 +148,7 @@ public class Payment {
 
                 p.setDiscountAmount(Double.parseDouble(l[5]));
 
-                // TODO ==> set {Customer , Package} in a diff function after Loading them,
+                // TODO : Set {Customer , Package} in a diff function after Loading them,
                 // Waiting for the classes to be created
 
                 payments.add(p);
@@ -158,9 +158,10 @@ public class Payment {
             }
 
         } catch (Exception ex) {
-            System.out.println("You didn't See that Coming huh! " + ex.getMessage());
+            System.out.println("I'm in Payment ReadFromFile, come find me ;) " + ex.getMessage());
         }
 
+        System.out.println("Payments Loaded Succesfulyy!!");
         return payments;
     }
 
@@ -185,9 +186,10 @@ public class Payment {
 
         } catch (Exception e) {
 
-            System.out.println(e.getMessage());
-
+            System.out.println("I'm in payment => Assign Employye, come find me :D " + e.getMessage());
         }
+
+        System.out.println("an Employee was Assigned for a Payment Loaded Succesfulyy!!");
 
     }
 

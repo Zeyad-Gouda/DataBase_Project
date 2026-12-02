@@ -44,8 +44,7 @@ public class Main {
 
         // TestEmployee(employees);
         // TestService(services);
-
-        TestPayment(payments);
+        // TestPayment(payments);
 
         // EntityManager em = emf.createEntityManager();
 
@@ -88,7 +87,6 @@ public class Main {
         System.out.print(a.getDateOfBirth() + ",");
         System.out.print(a.getNationalID() + ",");
         System.out.print(a.getLicenseNumber() + ",");
-        System.out.print(a.getBranchID() + ",");
         System.out.println(a.getDepartement().getDepartmentName());
 
         for (EmployeePhone s : a.getPhones()) {
