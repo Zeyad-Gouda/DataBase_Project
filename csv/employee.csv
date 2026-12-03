@@ -1,5 +1,5 @@
 employee_id,first_name,last_name,base_salary,bonus,email,date_of_birth,national_id,license_number,supervisor_id,vehicle_id,branch_id,department_id,payment_id,package_id,event_id
-1,Zeyad,Gouda,95000,24000,zeyad.gouda1@nile-express.example,7/8/2007,30707080452348,,,,1,25,,,
+1,Zeyad,Gouda,95000,24000,zeyad.gouda1@nile-express.example,8/7/2007,30707080452348,,,,1,25,,,
 2,Essam,Nabil,52100,4170,essam.nabil2@nile-express.example,4/21/1977,27704212416813,,1,,1,2,,,
 3,Tarek,Sobhy,46650,2330,tarek.sobhy3@nile-express.example,1/8/1976,27601082791186,,1,,2,4,,,
 4,Nesma,El-Masry,40650,3250,nesma.elmasry4@nile-express.example,11/14/1974,27411143493808,,1,,3,6,,,

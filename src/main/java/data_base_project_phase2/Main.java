@@ -19,6 +19,7 @@ public class Main {
         String PaymentPath = "csv\\payment.csv";
         String BranchPath = "csv\\branch.csv";
         String BranchPhonePath = "csv\\branch_phone.csv";
+        String TrackingEventPath = "csv\\tracking_event.csv";
 
         List<Department> departments = Department.ReadAllDepartments(DepartmentPath);
         System.out.println("dep");
@@ -41,6 +42,9 @@ public class Main {
         List<BranchPhone> branchPhones = BranchPhone.ReadBranchsPhonesFromCSV(BranchPhonePath, branchs);
         System.out.println("PHONE No. of branchs were Imported");
 
+        List<TrackingEvent> trackingEvents = TrackingEvent.ReadBranchFromFile(TrackingEventPath);
+        System.out.println("Tracking events are loaded");
+
         Employee.AssignBranchs(EmplyeePath, employees, branchs);
         System.out.println("All Employees now work in a branch");
 
@@ -62,10 +66,18 @@ public class Main {
         Branch.AssignManagers(BranchPath, branchs, employees);
         System.out.println("Manager is Assigned to Branch ");
 
+        TrackingEvent.AssignEmployees(TrackingEventPath, employees, trackingEvents);
+        System.out.println("Employees assigned for events");
+
+        TrackingEvent.AssignBranches(TrackingEventPath, branchs, trackingEvents);
+        System.out.println("Branchs are assigned to track events");
+
         TestEmployee(employees);
         TestService(services);
         TestPayment(payments);
         TestBranch(branchs);
+        TestTrackingEvent(trackingEvents);
+        TestDepartment(departments);
 
         // EntityManager em = emf.createEntityManager();
 
@@ -103,7 +115,7 @@ public class Main {
 
     static void TestEmployee(List<Employee> employees) {
 
-        Employee a = employees.get(0);
+        Employee a = employees.get(398);
         System.out.println();
         System.out.println("Employee\n");
         System.out.println("ID\t\t" + a.getEmployeeID());
@@ -121,21 +133,30 @@ public class Main {
         System.out.println("Branch\t\t" + a.getBranch().getBranchName());
         System.out.println("Department\t" + a.getDepartement().getDepartmentName());
 
-        System.out.println("Payments : ");
+        System.out.print("Payments :");
         for (Payment p : a.getPayments()) {
             System.out.print(p.getPaymentId() + "\t");
         }
         System.out.println();
 
-        System.out.println("Phone Numbers");
+        System.out.print("Phone Numbers :  ");
         for (EmployeePhone s : a.getPhones()) {
-            System.out.println(s.getEmployeePhone() + "\t");
+            System.out.print(s.getEmployeePhone() + "\t");
         }
+        System.out.println();
 
         // packages
-        // events
+        System.out.print("Events :\t\t");
+
+        if (a.getTrackingEvents() != null && !(a.getTrackingEvents().isEmpty())) {
+            for (TrackingEvent te : a.getTrackingEvents()) {
+                System.out.print(te.getEventId() + "  ");
+            }
+        }
 
         System.out.println();
+        System.out.println();
+
     }
 
     static void TestService(List<Service> services) {
@@ -180,10 +201,48 @@ public class Main {
         System.out.println("Postal Code\t\t" + b.getPostalCode());
         System.out.println("email\t\t\t" + b.getBranchEmail());
         System.out.println("Manager\t\t\t" + b.getManager().getName());
-        System.out.println("Branch Phones");
+        System.out.print("Branch Phones :\t\t");
         for (BranchPhone bp : b.getBranchPhoneNumbers()) {
             System.out.print(bp.getPhoneNumber() + "\t");
         }
         System.out.println();
+        System.out.println();
+    }
+
+    static void TestTrackingEvent(List<TrackingEvent> trackingEvents) {
+
+        TrackingEvent trackingEvent = trackingEvents.get(0);
+
+        System.out.println("Tracking Event");
+        System.out.println();
+        System.out.println("ID\t\t" + trackingEvent.getEventId());
+        System.out.println("Employee\t" + trackingEvent.getEmployee().getName());
+        System.out.println("Branch\t\t" + trackingEvent.getBranch().getBranchName());
+        System.out.println("Status\t\t" + trackingEvent.getEventstatus());
+        System.out.println("Location\t" + trackingEvent.getLocation());
+        System.out.println("Date\t\t" + trackingEvent.getEventdate());
+        System.out.println("From\t\t" + trackingEvent.getStartTime());
+        System.out.println("TO\t\t" + trackingEvent.getEndTime());
+        System.out.println("NOTES\t\t" + trackingEvent.getNotes());
+        System.out.println();
+        System.out.println();
+    }
+
+    static void TestDepartment(List<Department> departments) {
+
+        Department d = departments.get(0);
+        System.out.println("Departments");
+        System.out.println();
+        System.out.println("ID\t\t" + d.getDepartmentID());
+        System.out.println("Name\t\t" + d.getDepartmentName());
+        System.out.println("Manager\t\t" + d.getManager().getName());
+        System.out.println("Branch\t\t" + d.getBranch().getBranchName());
+        System.out.println("Employees in Department :");
+        for (Employee e : d.getEmployees()) {
+            System.out.print(e.getName() + "\t");
+        }
+        System.out.println();
+        System.out.println();
+
     }
 }

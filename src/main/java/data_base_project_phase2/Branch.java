@@ -45,6 +45,9 @@ public class Branch {
     @OneToMany(mappedBy = "branch", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<BranchPhone> BranchPhoneNumbers = new ArrayList<>();
 
+    @OneToMany(mappedBy = "branch")
+    private List<BranchService> services = new ArrayList<>();
+
     // ======================= Getters & Setters =====================
 
     public Long getBranchID() {

@@ -32,7 +32,10 @@ public class Service {
     private boolean insuranceIncluded;
 
     @OneToMany(mappedBy = "service")
-    private List<Package> packages = new ArrayList<>(); // 1:N relation
+    private List<Package> packages = new ArrayList<>();
+
+    @OneToMany(mappedBy = "service")
+    private List<BranchService> branches = new ArrayList<>();
 
     // TODO : Make Sure the right Package is created after Crating the Package file
     // This Package is taken from java libraries , not OUR Package ==> YET

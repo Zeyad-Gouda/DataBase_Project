@@ -12,10 +12,7 @@ import jakarta.persistence.*;
 
 public class Department {
 
-    // ================ Generated Here ===================
-
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "department_id")
     private Long DepartmentID;
 

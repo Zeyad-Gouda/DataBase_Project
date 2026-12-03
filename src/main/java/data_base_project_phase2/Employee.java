@@ -51,11 +51,7 @@ public class Employee {
     // true)
     // private Package PackageID;
 
-    // @OneToMany(mappedBy = "employees", cascade = CascadeType.ALL, orphanRemoval =
-    // true)
-    // private Event EventID;
-
-    // TODO : ADD {Vehicle,Package,Event} after creating their classes
+    // TODO : ADD {Vehicle,Package} after creating their classes
 
     @ManyToOne
     @JoinColumn(name = "department_id")
@@ -70,6 +66,17 @@ public class Employee {
 
     @OneToMany(mappedBy = "employees", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Payment> Payments = new ArrayList<>();
+
+    @OneToMany(mappedBy = "employees", cascade = CascadeType.ALL, orphanRemoval = false)
+    private List<TrackingEvent> trackingEvents = new ArrayList<>();
+
+    public List<TrackingEvent> getTrackingEvents() {
+        return trackingEvents;
+    }
+
+    public void addTrackingEvent(TrackingEvent trackingEvent) {
+        this.trackingEvents.add(trackingEvent);
+    }
 
     public List<Payment> getPayments() {
         return Payments;
