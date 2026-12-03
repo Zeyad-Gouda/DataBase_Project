@@ -56,6 +56,14 @@ public class Service {
     // pkg.setService(this); // the package knows the service
     // }
 
+    public List<BranchService> getBranches() {
+        return branches;
+    }
+
+    public void addBranche(BranchService branch) {
+        this.branches.add(branch);
+    }
+
     public List<Package> getPackages() {
         return packages;
     }
@@ -131,12 +139,12 @@ public class Service {
                 line = br.readLine();
 
             }
+            System.out.println("Services Loaded Succesfulyy!!");
 
         } catch (Exception ex) {
             System.out.println("You didn't See that Coming huh! " + ex.getMessage());
         }
 
-        System.out.println("Services Loaded Succesfulyy!!");
         return services;
     }
 

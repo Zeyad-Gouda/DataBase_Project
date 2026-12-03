@@ -123,6 +123,14 @@ public class Branch {
         phone.setBranch(this);
     }
 
+    public List<BranchService> getServices() {
+        return services;
+    }
+
+    public void addService(BranchService service) {
+        this.services.add(service);
+    }
+
     public static List<Branch> ReadBranchFromFile(String PathCSV) {
 
         List<Branch> branchs = new ArrayList<>();

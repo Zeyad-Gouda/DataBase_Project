@@ -266,13 +266,13 @@ public class Employee {
                 line = br.readLine();
             }
 
+            System.out.println("Employees Loaded Succesfulyy!!");
         } catch (Exception ex) {
 
             System.out.println("You're Stupid for not expecting this: " + ex.getMessage());
             System.out.println("I'm in Employee ReadFile btw");
         }
 
-        System.out.println("Employees Loaded Succesfulyy!!");
         return employees;
     }
 
@@ -297,11 +297,11 @@ public class Employee {
                 line = br.readLine();
             }
 
+            System.out.println("Supervisor was Assigned Succesfulyy!!");
         } catch (Exception e) {
             System.out.println("I'm waiting for u in Employee.AssignSupervisor " + e.getMessage());
         }
 
-        System.out.println("Supervisor was Assigned Succesfulyy!!");
     }
 
     public void DeleteEmployee(EntityManagerFactory emf, Long id) {

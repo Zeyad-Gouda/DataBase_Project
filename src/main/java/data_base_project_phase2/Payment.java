@@ -158,12 +158,12 @@ public class Payment {
                 line = br.readLine();
 
             }
+            System.out.println("Payments Loaded Succesfulyy!!");
 
         } catch (Exception ex) {
             System.out.println("I'm in Payment ReadFromFile, come find me ;) " + ex.getMessage());
         }
 
-        System.out.println("Payments Loaded Succesfulyy!!");
         return payments;
     }
 
@@ -185,13 +185,12 @@ public class Payment {
 
                 line = br.readLine();
             }
+            System.out.println("an Employee was Assigned for a Payment Loaded Succesfulyy!!");
 
         } catch (Exception e) {
 
             System.out.println("I'm in payment => Assign Employye, come find me :D " + e.getMessage());
         }
-
-        System.out.println("an Employee was Assigned for a Payment Loaded Succesfulyy!!");
 
     }
 

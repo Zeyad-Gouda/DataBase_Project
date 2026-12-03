@@ -68,10 +68,10 @@ class BranchPhone {
 
             }
 
+            System.out.println("Branchs Phones were Loaded Succesfulyy!!");
         } catch (Exception ex) {
             System.out.println("I Can't READ Branchs phone Number ToT : " + ex.getMessage());
         }
-        System.out.println("Branchs Phones were Loaded Succesfulyy!!");
 
         return Phones;
     }

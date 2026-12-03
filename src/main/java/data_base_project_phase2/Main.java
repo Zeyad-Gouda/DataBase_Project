@@ -20,6 +20,7 @@ public class Main {
         String BranchPath = "csv\\branch.csv";
         String BranchPhonePath = "csv\\branch_phone.csv";
         String TrackingEventPath = "csv\\tracking_event.csv";
+        String BranchServicePath = "csv\\offered_at.csv";
 
         List<Department> departments = Department.ReadAllDepartments(DepartmentPath);
         System.out.println("dep");
@@ -44,6 +45,9 @@ public class Main {
 
         List<TrackingEvent> trackingEvents = TrackingEvent.ReadBranchFromFile(TrackingEventPath);
         System.out.println("Tracking events are loaded");
+
+        List<BranchService> branchServices = BranchService.ReadBrancServicesFromCSV(BranchServicePath, branchs,
+                services);
 
         Employee.AssignBranchs(EmplyeePath, employees, branchs);
         System.out.println("All Employees now work in a branch");
@@ -169,6 +173,10 @@ public class Main {
         System.out.println("DeliverySpeed\t\t" + s.getDeliverySpeed());
         System.out.println("Service Description :   " + s.getDescription());
         System.out.println("InsuranceIncluded ?     " + s.isInsuranceIncluded());
+        System.out.print("Branches : \t\t");
+        for (BranchService branch : s.getBranches()) {
+            System.out.print(branch.getBranch().getBranchName() + "\t");
+        }
         System.out.println();
     }
 
@@ -204,6 +212,11 @@ public class Main {
         System.out.print("Branch Phones :\t\t");
         for (BranchPhone bp : b.getBranchPhoneNumbers()) {
             System.out.print(bp.getPhoneNumber() + "\t");
+        }
+        System.out.println();
+        System.out.println("Services : \t\t");
+        for (BranchService service : b.getServices()) {
+            System.out.print(service.getService().getServiceName() + "\t");
         }
         System.out.println();
         System.out.println();

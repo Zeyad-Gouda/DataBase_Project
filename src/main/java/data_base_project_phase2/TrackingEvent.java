@@ -234,13 +234,12 @@ public class TrackingEvent {
 
                 line = br.readLine();
             }
+            System.out.println("an Employee was Assigned to track an event Succesfulyy!!");
 
         } catch (Exception e) {
 
             System.out.println("I'm in tracking Events => Assign Employye, come find me :D " + e.getMessage());
         }
-
-        System.out.println("an Employee was Assigned to track an event Succesfulyy!!");
 
     }
 
@@ -262,13 +261,12 @@ public class TrackingEvent {
 
                 line = br.readLine();
             }
+            System.out.println("a Tracking event Now happens in a branch !!");
 
         } catch (Exception e) {
 
             System.out.println("I'm in tracking Events => Assign Branch, come find me :D " + e.getMessage());
         }
-
-        System.out.println("a Tracking event Now happens in a branch !!");
 
     }
 

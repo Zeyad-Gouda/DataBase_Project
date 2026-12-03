@@ -67,11 +67,11 @@ public class EmployeePhone {
                 line = br.readLine();
 
             }
+            System.out.println("Employees Phones were Loaded Succesfulyy!!");
 
         } catch (Exception ex) {
             System.out.println("I Can't READ your phone Number ToT : " + ex.getMessage());
         }
-        System.out.println("Employees Phones were Loaded Succesfulyy!!");
         return Phones;
     }
 
