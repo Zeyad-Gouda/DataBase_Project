@@ -29,7 +29,7 @@ public class Department {
     private Employee Manager;
 
     @Column(name = "branch_id")
-    private Long BranchID;
+    private Branch branch;
 
     @OneToMany(mappedBy = "departments", cascade = CascadeType.PERSIST, orphanRemoval = false)
     private List<Employee> employees = new ArrayList<>();
@@ -38,8 +38,8 @@ public class Department {
         return Manager;
     }
 
-    public Long getBranchID() {
-        return BranchID;
+    public Branch getBranch() {
+        return this.branch;
     }
 
     public Long getDepartmentID() {
@@ -54,8 +54,8 @@ public class Department {
         return DepartmentName;
     }
 
-    public void setBranchID(Long ID) {
-        this.BranchID = ID;
+    public void setBranchID(Branch branch) {
+        this.branch = branch;
     }
 
     public void setDepartmentName(String departmentName) {
@@ -89,15 +89,10 @@ public class Department {
 
                 Long id = Long.parseLong(s[0]);
                 String name = s[1];
-                Long BranchID = Long.parseLong(s[3]);
 
                 Department d = new Department();
                 d.setDepartmentID(id);
                 d.setDepartmentName(name);
-                d.setBranchID(BranchID);
-
-                // Manager will be assigned after Reading the file of employees to point at the
-                // whole object
 
                 departements.add(d);
 
@@ -112,7 +107,7 @@ public class Department {
         return departements;
     }
 
-    public static void AssignManager(String PathCsv, List<Department> departments,
+    public static void AssignManagers(String PathCsv, List<Department> departments,
             List<Employee> employees) {
 
         try (BufferedReader br = Files.newBufferedReader(Path.of(PathCsv))) {
@@ -139,4 +134,32 @@ public class Department {
 
         }
     }
+
+    public static void AssignBranchs(String PathCsv, List<Department> departments,
+            List<Branch> branchs) {
+
+        try (BufferedReader br = Files.newBufferedReader(Path.of(PathCsv))) {
+
+            br.readLine();
+            String line = br.readLine();
+
+            while (line != null) {
+
+                String arr[] = line.split(",");
+
+                if (!arr[3].isBlank()) {
+
+                    int deptartmentId = Integer.parseInt(arr[0]);
+                    int branchId = Integer.parseInt(arr[3]);
+
+                    departments.get(deptartmentId - 1).setBranchID(branchs.get(branchId - 1));
+                }
+                line = br.readLine();
+            }
+
+        } catch (Exception e) {
+            System.out.println(" Department.AssignBranch has fialed :( " + e.getMessage());
+        }
+    }
+
 }

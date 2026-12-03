@@ -17,6 +17,8 @@ public class Main {
         String EmployeePhonePath = "csv\\employee_phone.csv";
         String ServicePath = "csv\\service.csv";
         String PaymentPath = "csv\\payment.csv";
+        String BranchPath = "csv\\branch.csv";
+        String BranchPhonePath = "csv\\branch_phone.csv";
 
         List<Department> departments = Department.ReadAllDepartments(DepartmentPath);
         System.out.println("dep");
@@ -33,18 +35,37 @@ public class Main {
         List<Payment> payments = Payment.ReadPaymentFromCSV(PaymentPath);
         System.out.println("Payments Loaded !!! ");
 
-        Department.AssignManager(DepartmentPath, departments, employees);
-        System.out.println("Department now has Manager");
+        List<Branch> branchs = Branch.ReadBranchFromFile(BranchPath);
+        System.out.println("Branch is loaded <3 ");
 
-        Employee.AssignSupervisor(EmplyeePath, employees);
+        List<BranchPhone> branchPhones = BranchPhone.ReadBranchsPhonesFromCSV(BranchPhonePath, branchs);
+        System.out.println("PHONE No. of branchs were Imported");
+
+        Employee.AssignBranchs(EmplyeePath, employees, branchs);
+        System.out.println("All Employees now work in a branch");
+
+        Employee.AssignSupervisors(EmplyeePath, employees);
         System.out.println("Employee now has supervisor");
 
-        Payment.AssignEmployee(PaymentPath, employees, payments);
+        Employee.AssignPayments(PaymentPath, employees, payments);
+        System.out.println("All payments are added to an EMployee");
+
+        Department.AssignManagers(DepartmentPath, departments, employees);
+        System.out.println("Department now has Manager");
+
+        Department.AssignBranchs(DepartmentPath, departments, branchs);
+        System.out.println("Departments now have Branches ");
+
+        Payment.AssignEmployees(PaymentPath, employees, payments);
         System.out.println("Payment has an employee assigned ");
+
+        Branch.AssignManagers(BranchPath, branchs, employees);
+        System.out.println("Manager is Assigned to Branch ");
 
         TestEmployee(employees);
         TestService(services);
         TestPayment(payments);
+        TestBranch(branchs);
 
         // EntityManager em = emf.createEntityManager();
 
@@ -82,7 +103,7 @@ public class Main {
 
     static void TestEmployee(List<Employee> employees) {
 
-        Employee a = employees.get(1);
+        Employee a = employees.get(0);
         System.out.println();
         System.out.println("Employee\n");
         System.out.println("ID\t\t" + a.getEmployeeID());
@@ -92,13 +113,27 @@ public class Main {
         System.out.println("DateOfBirt\t" + a.getDateOfBirth());
         System.out.println("NationalID\t" + a.getNationalID());
         System.out.println("LicenseNumber\t" + a.getLicenseNumber());
-        System.out.println("Department\t" + a.getDepartement().getDepartmentName());
-
-        for (EmployeePhone s : a.getPhones()) {
-            System.out.println("PhoneNumber\t" + s.getEmployeePhone());
-        }
         if (a.getSupervisor() != null)
             System.out.println("Supervisor\t" + a.getSupervisor().getName());
+
+        // vehicle
+
+        System.out.println("Branch\t\t" + a.getBranch().getBranchName());
+        System.out.println("Department\t" + a.getDepartement().getDepartmentName());
+
+        System.out.println("Payments : ");
+        for (Payment p : a.getPayments()) {
+            System.out.print(p.getPaymentId() + "\t");
+        }
+        System.out.println();
+
+        System.out.println("Phone Numbers");
+        for (EmployeePhone s : a.getPhones()) {
+            System.out.println(s.getEmployeePhone() + "\t");
+        }
+
+        // packages
+        // events
 
         System.out.println();
     }
@@ -126,7 +161,29 @@ public class Main {
         System.out.println("Method\t\t\t" + p.getPaymentMethod());
         System.out.println("BaseAmount\t\t" + p.getBaseAmount());
         System.out.println("DiscountAmount\t\t" + p.getDiscountAmount());
+        // Customer
+        // Package
         System.out.println("Employee Proccessing\t" + p.getEmployee().getEmployeeID());
+        System.out.println();
+    }
+
+    static void TestBranch(List<Branch> branchs) {
+
+        Branch b = branchs.get(0);
+
+        System.out.println("Branch\n");
+        System.out.println("ID\t\t\t" + b.getBranchID());
+        System.out.println("Name\t\t\t" + b.getBranchName());
+        System.out.println("Opening Hours\t\t" + b.getOpeningHours());
+        System.out.println("Street\t\t\t" + b.getBranchStreet());
+        System.out.println("City\t\t\t" + b.getBranchCity());
+        System.out.println("Postal Code\t\t" + b.getPostalCode());
+        System.out.println("email\t\t\t" + b.getBranchEmail());
+        System.out.println("Manager\t\t\t" + b.getManager().getName());
+        System.out.println("Branch Phones");
+        for (BranchPhone bp : b.getBranchPhoneNumbers()) {
+            System.out.print(bp.getPhoneNumber() + "\t");
+        }
         System.out.println();
     }
 }

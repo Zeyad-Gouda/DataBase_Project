@@ -2,8 +2,8 @@ package data_base_project_phase2;
 
 import jakarta.persistence.*;
 import java.nio.file.Path;
-import java.io.BufferedReader;
 import java.nio.file.Files;
+import java.io.BufferedReader;
 import java.util.ArrayList;
 import java.time.LocalDate;
 import java.util.List;
@@ -49,7 +49,6 @@ public class Payment {
 
     public void setEmployee(Employee employee) {
         this.employee = employee;
-        employee.setPayments(this);
     }
 
     public Employee getEmployee() {
@@ -135,18 +134,21 @@ public class Payment {
                 String paymentStatus = l[1];
                 p.setPaymentStatus(paymentStatus);
 
-                String[] d = l[2].split("/");
-                int month = Integer.parseInt(d[0]);
-                int day = Integer.parseInt(d[1]);
-                int year = Integer.parseInt(d[2]);
-                p.setPaymentDate(day, month, year);
+                if (!l[2].isBlank()) {
+                    String[] d = l[2].split("/");
+                    int month = Integer.parseInt(d[0]);
+                    int day = Integer.parseInt(d[1]);
+                    int year = Integer.parseInt(d[2]);
+                    p.setPaymentDate(day, month, year);
+                }
 
                 String paymentMethod = l[3];
                 p.setPaymentMethod(paymentMethod);
 
-                p.setBaseAmount(Double.parseDouble(l[4]));
-
-                p.setDiscountAmount(Double.parseDouble(l[5]));
+                if (!l[4].isBlank())
+                    p.setBaseAmount(Double.parseDouble(l[4]));
+                if (!l[5].isBlank())
+                    p.setDiscountAmount(Double.parseDouble(l[5]));
 
                 // TODO : Set {Customer , Package} in a diff function after Loading them,
                 // Waiting for the classes to be created
@@ -165,7 +167,7 @@ public class Payment {
         return payments;
     }
 
-    public static void AssignEmployee(String PahtCsv, List<Employee> employees, List<Payment> payments) {
+    public static void AssignEmployees(String PahtCsv, List<Employee> employees, List<Payment> payments) {
 
         try (BufferedReader br = Files.newBufferedReader(Path.of(PahtCsv))) {
 

@@ -13,7 +13,6 @@ import java.time.LocalDate;
 
 public class Employee {
 
-    // ======================= Generated Here =====================
     @Id
     @Column(name = "employee_id", nullable = false)
     private Long EmployeeID;
@@ -40,15 +39,13 @@ public class Employee {
     @Column(name = "date_of_birth", nullable = false)
     private LocalDate DateOfBirth;
 
-    // ========= Passed From another Class =================
+    // @OneToMany(mappedBy = "employees", cascade = CascadeType.ALL, orphanRemoval =
+    // true)
+    // private Vehicle vehicle;
 
     // @OneToMany(mappedBy = "employees", cascade = CascadeType.ALL, orphanRemoval =
     // true)
-    // private Vehicle VehicleID;
-
-    // @OneToMany(mappedBy = "employees", cascade = CascadeType.ALL, orphanRemoval =
-    // true)
-    // private Branch BranchID;
+    // private Branch branch;
 
     // @OneToMany(mappedBy = "employees", cascade = CascadeType.ALL, orphanRemoval =
     // true)
@@ -58,7 +55,7 @@ public class Employee {
     // true)
     // private Event EventID;
 
-    // TODO : ADD {Vehicle,Branch,Package,Event} after creating their classes
+    // TODO : ADD {Vehicle,Package,Event} after creating their classes
 
     @ManyToOne
     @JoinColumn(name = "department_id")
@@ -76,6 +73,18 @@ public class Employee {
 
     public List<Payment> getPayments() {
         return Payments;
+    }
+
+    @ManyToOne
+    @JoinColumn(name = "branch_id")
+    private Branch branch;
+
+    public Branch getBranch() {
+        return branch;
+    }
+
+    public void setBranch(Branch branch) {
+        this.branch = branch;
     }
 
     public void setPayments(Payment payment) {
@@ -260,7 +269,7 @@ public class Employee {
         return employees;
     }
 
-    public static void AssignSupervisor(String PathCsv, List<Employee> employees) {
+    public static void AssignSupervisors(String PathCsv, List<Employee> employees) {
 
         try (BufferedReader br = Files.newBufferedReader(Path.of(PathCsv))) {
 
@@ -310,6 +319,59 @@ public class Employee {
 
         } finally {
             em.close();
+        }
+    }
+
+    public static void AssignBranchs(String PathCsv, List<Employee> employees, List<Branch> branchs) {
+
+        try (BufferedReader br = Files.newBufferedReader(Path.of(PathCsv))) {
+
+            br.readLine();
+            String line = br.readLine();
+
+            while (line != null) {
+
+                String arr[] = line.split(",");
+
+                if (!arr[11].isBlank()) {
+
+                    int employeeId = Integer.parseInt(arr[0]);
+                    int branchId = Integer.parseInt(arr[11]);
+
+                    employees.get(employeeId - 1).setBranch(branchs.get(branchId - 1));
+                }
+                line = br.readLine();
+            }
+
+        } catch (Exception e) {
+            System.out.println("Employee.Assisgn branch has failed miserably : " + e.getMessage());
+        }
+    }
+
+    public static void AssignPayments(String PathCSV, List<Employee> employees, List<Payment> payments) {
+
+        try (BufferedReader br = Files.newBufferedReader(Path.of(PathCSV))) {
+
+            br.readLine();
+            String line = br.readLine();
+
+            while (line != null) {
+
+                String arr[] = line.split(",");
+
+                if (!arr[8].isBlank()) {
+
+                    int employeeId = Integer.parseInt(arr[8]);
+                    int paymentId = Integer.parseInt(arr[0]);
+
+                    employees.get(employeeId - 1).setPayments(payments.get(paymentId - 1));
+                }
+
+                line = br.readLine();
+            }
+
+        } catch (Exception e) {
+            System.out.println("I cant find another insult so come in Employee.assignPayments " + e.getMessage());
         }
     }
 
