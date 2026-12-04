@@ -39,6 +39,18 @@ public class Vehicle {
     @JoinColumn(name = "employee_id", nullable = true, foreignKey = @ForeignKey(name = "fk_vehicle_employee"))
     private Employee driver;
 
+    @OneToMany(mappedBy = "vehicle_id", cascade = CascadeType.ALL, orphanRemoval = false)
+    private List<Package> packages = new ArrayList<>();
+
+    public List<Package> getPackages() {
+        return this.packages;
+    }
+
+    public void addPackage(Package package1) {
+        this.packages.add(package1);
+        package1.setVehicle(this);
+    }
+
     public Long getVehicleId() {
         return vehicleId;
     }
@@ -103,7 +115,7 @@ public class Vehicle {
         this.driver = employee;
     }
 
-    public static List<Vehicle> ReadPaymentFromCSV(String CSVPath) {
+    public static List<Vehicle> ReadVehicleFromCSV(String CSVPath) {
 
         List<Vehicle> vehicles = new ArrayList<>();
 
@@ -161,12 +173,13 @@ public class Vehicle {
 
                 String[] s = line.split(",");
 
-                if (!s[7].isBlank()) {
+                if (7 < s.length && !s[7].isBlank()) {
 
                     int employeeid = Integer.parseInt(s[7]);
                     int vehicleid = Integer.parseInt(s[0]);
 
                     vehicles.get(vehicleid - 1).setEmployee(employees.get(employeeid - 1));
+                    employees.get(employeeid - 1).setVehicle(vehicles.get(vehicleid - 1));
                 }
 
                 line = br.readLine();

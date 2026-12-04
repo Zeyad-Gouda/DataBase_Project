@@ -22,6 +22,7 @@ public class Main {
         String TrackingEventPath = "csv\\tracking_event.csv";
         String BranchServicePath = "csv\\offered_at.csv";
         String VehiclePath = "csv\\vehicle.csv";
+        String Packagepath = "csv\\package.csv";
 
         List<Department> departments = Department.ReadAllDepartments(DepartmentPath);
 
@@ -39,7 +40,9 @@ public class Main {
         List<BranchService> branchServices = BranchService.ReadBrancServicesFromCSV(BranchServicePath, branchs,
                 services);
 
-        List<Vehicle> vehicles = Vehicle.ReadPaymentFromCSV(VehiclePath);
+        List<Vehicle> vehicles = Vehicle.ReadVehicleFromCSV(VehiclePath);
+
+        List<Package> packages = Package.ReadPackageFromCSV(Packagepath);
 
         Employee.AssignBranchs(EmplyeePath, employees, branchs);
         Employee.AssignSupervisors(EmplyeePath, employees);
@@ -58,6 +61,10 @@ public class Main {
         Vehicle.AssignDrivers(VehiclePath, employees, vehicles);
         Vehicle.AssignBranch(VehiclePath, branchs, vehicles);
 
+        TrackingEvent.AddPackage(TrackingEventPath, packages, trackingEvents);
+
+        Package.AssignEveryThingCauseIamTiered(employees, vehicles, branchs, services, packages, Packagepath);
+
         TestEmployee(employees);
         TestService(services);
         TestPayment(payments);
@@ -65,6 +72,7 @@ public class Main {
         TestTrackingEvent(trackingEvents);
         TestDepartment(departments);
         TetsVehivles(vehicles);
+        Testpackage(packages);
 
         // EntityManager em = emf.createEntityManager();
 
@@ -112,33 +120,60 @@ public class Main {
         System.out.println("DateOfBirt\t" + a.getDateOfBirth());
         System.out.println("NationalID\t" + a.getNationalID());
         System.out.println("LicenseNumber\t" + a.getLicenseNumber());
-        if (a.getSupervisor() != null)
+
+        if (a.getSupervisor() != null) {
             System.out.println("Supervisor\t" + a.getSupervisor().getName());
-
-        // vehicle
-
-        System.out.println("Branch\t\t" + a.getBranch().getBranchName());
-        System.out.println("Department\t" + a.getDepartement().getDepartmentName());
-
-        System.out.print("Payments :");
-        for (Payment p : a.getPayments()) {
-            System.out.print(p.getPaymentId() + "\t");
         }
-        System.out.println();
 
-        System.out.print("Phone Numbers :  ");
-        for (EmployeePhone s : a.getPhones()) {
-            System.out.print(s.getEmployeePhone() + "\t");
+        if (a.getBranch() != null) {
+            System.out.println("Branch\t\t" + a.getBranch().getBranchName());
         }
-        System.out.println();
 
-        // packages
-        System.out.print("Events :\t\t");
+        if (a.getDepartement() != null) {
+            System.out.println("Department\t" + a.getDepartement().getDepartmentName());
+        }
+        if (a.getPayments() != null) {
 
-        if (a.getTrackingEvents() != null && !(a.getTrackingEvents().isEmpty())) {
-            for (TrackingEvent te : a.getTrackingEvents()) {
-                System.out.print(te.getEventId() + "  ");
+            System.out.print("Payments :");
+
+            for (Payment p : a.getPayments()) {
+                System.out.print(p.getPaymentId() + "\t");
             }
+            System.out.println();
+        }
+
+        if (a.getPhones() != null) {
+
+            System.out.print("Phone Numbers :  ");
+
+            for (EmployeePhone s : a.getPhones()) {
+                System.out.print(s.getEmployeePhone() + "\t");
+            }
+
+            System.out.println();
+        }
+
+        if (a.getPackages() != null) {
+
+            System.out.print("Packages : \t\t");
+
+            for (Package p : a.getPackages()) {
+                System.out.print(p.getPackage_id() + "  ");
+            }
+
+            System.out.println();
+        }
+
+        if (a.getTrackingEvents() != null) {
+
+            System.out.print("Events :\t\t");
+
+            if (a.getTrackingEvents() != null && !(a.getTrackingEvents().isEmpty())) {
+                for (TrackingEvent te : a.getTrackingEvents()) {
+                    System.out.print(te.getEventId() + "  ");
+                }
+            }
+
         }
 
         System.out.println();
@@ -156,10 +191,24 @@ public class Main {
         System.out.println("DeliverySpeed\t\t" + s.getDeliverySpeed());
         System.out.println("Service Description :   " + s.getDescription());
         System.out.println("InsuranceIncluded ?     " + s.isInsuranceIncluded());
-        System.out.print("Branches : \t\t");
-        for (BranchService branch : s.getBranches()) {
-            System.out.print(branch.getBranch().getBranchName() + "\t");
+
+        if (s.getBranches() != null) {
+            System.out.print("Branches : \t\t");
+            for (BranchService branch : s.getBranches()) {
+                System.out.print(branch.getBranch().getBranchName() + "\t");
+            }
+            System.out.println();
         }
+
+        if (s.getPackages() != null) {
+            System.out.print("Packages : \t\t");
+
+            for (Package p : s.getPackages()) {
+                System.out.print(p.getPackage_id() + "  ");
+            }
+            System.out.println();
+        }
+
         System.out.println();
     }
 
@@ -174,8 +223,10 @@ public class Main {
         System.out.println("BaseAmount\t\t" + p.getBaseAmount());
         System.out.println("DiscountAmount\t\t" + p.getDiscountAmount());
         // Customer
-        // Package
-        System.out.println("Employee Proccessing\t" + p.getEmployee().getEmployeeID());
+        if (p.getPackage() != null)
+            System.out.print("Package\t\t" + p.getPackage());
+        if (p.getEmployee() != null)
+            System.out.println("Employee Proccessing\t" + p.getEmployee().getEmployeeID());
         System.out.println();
     }
 
@@ -193,15 +244,29 @@ public class Main {
         System.out.println("email\t\t\t" + b.getBranchEmail());
         System.out.println("Manager\t\t\t" + b.getManager().getName());
         System.out.print("Branch Phones :\t\t");
-        for (BranchPhone bp : b.getBranchPhoneNumbers()) {
-            System.out.print(bp.getPhoneNumber() + "\t");
+        if (b.getBranchPhoneNumbers() != null) {
+            for (BranchPhone bp : b.getBranchPhoneNumbers()) {
+                System.out.print(bp.getPhoneNumber() + "\t");
+            }
+            System.out.println();
+        }
+        if (b.getServices() != null) {
+            System.out.println("Services : \t\t");
+            for (BranchService service : b.getServices()) {
+                System.out.print(service.getService().getServiceName() + "\t");
+            }
         }
         System.out.println();
-        System.out.println("Services : \t\t");
-        for (BranchService service : b.getServices()) {
-            System.out.print(service.getService().getServiceName() + "\t");
+        if (b.getPackages() != null) {
+
+            System.out.print("Packages : \t");
+
+            for (Package p : b.getPackages()) {
+                System.out.print(p.getPackage_id() + "  ");
+            }
+
+            System.out.println();
         }
-        System.out.println();
         System.out.println();
     }
 
@@ -212,14 +277,18 @@ public class Main {
         System.out.println("Tracking Event");
         System.out.println();
         System.out.println("ID\t\t" + trackingEvent.getEventId());
-        System.out.println("Employee\t" + trackingEvent.getEmployee().getName());
-        System.out.println("Branch\t\t" + trackingEvent.getBranch().getBranchName());
+        if (trackingEvent.getEmployee() != null)
+            System.out.println("Employee\t" + trackingEvent.getEmployee().getName());
+        if (trackingEvent.getBranch() != null)
+            System.out.println("Branch\t\t" + trackingEvent.getBranch().getBranchName());
         System.out.println("Status\t\t" + trackingEvent.getEventstatus());
         System.out.println("Location\t" + trackingEvent.getLocation());
         System.out.println("Date\t\t" + trackingEvent.getEventdate());
         System.out.println("From\t\t" + trackingEvent.getStartTime());
         System.out.println("TO\t\t" + trackingEvent.getEndTime());
         System.out.println("NOTES\t\t" + trackingEvent.getNotes());
+        if (trackingEvent.getPackage() != null)
+            System.out.print("Packages\t\t" + trackingEvent.getPackage().getPackage_id());
         System.out.println();
         System.out.println();
     }
@@ -231,20 +300,23 @@ public class Main {
         System.out.println();
         System.out.println("ID\t\t" + d.getDepartmentID());
         System.out.println("Name\t\t" + d.getDepartmentName());
-        System.out.println("Manager\t\t" + d.getManager().getName());
-        System.out.println("Branch\t\t" + d.getBranch().getBranchName());
-        System.out.println("Employees in Department :");
-        for (Employee e : d.getEmployees()) {
-            System.out.print(e.getName() + "\t");
+        if (d.getManager() != null)
+            System.out.println("Manager\t\t" + d.getManager().getName());
+        if (d.getBranch() != null)
+            System.out.println("Branch\t\t" + d.getBranch().getBranchName());
+        if (d.getEmployees() != null) {
+            System.out.println("Employees in Department :");
+            for (Employee e : d.getEmployees()) {
+                System.out.print(e.getName() + "\t");
+            }
+            System.out.println();
         }
         System.out.println();
-        System.out.println();
-
     }
 
     static void TetsVehivles(List<Vehicle> vehicles) {
 
-        Vehicle vehicle = vehicles.get(0);
+        Vehicle vehicle = vehicles.get(119);
 
         System.out.println("Cars");
         System.out.println();
@@ -254,8 +326,44 @@ public class Main {
         System.out.println("Model\t\t" + vehicle.getVehicleType());
         System.out.println("status\t\t" + vehicle.getVehicleStatus());
         System.out.println("Capacity\t" + vehicle.getCapacityWeight());
-        System.out.println("Branch\t\t" + vehicle.getBranch().getBranchName());
-        System.out.println("curDriver\t" + vehicle.getEmployee().getName());
+
+        if (vehicle.getBranch() != null)
+            System.out.println("Branch\t\t" + vehicle.getBranch().getBranchName());
+        if (vehicle.getEmployee() != null)
+            System.out.println("curDriver\t" + vehicle.getEmployee().getName());
+        if (vehicle.getPackages() != null) {
+            System.out.print("Packages : \t\t");
+            for (Package p : vehicle.getPackages()) {
+                System.out.print(p.getPackage_id() + "  ");
+            }
+            System.out.println();
+        }
+        System.out.println();
+    }
+
+    static void Testpackage(List<Package> packages) {
+
+        System.out.println("Package");
+        System.out.println();
+
+        Package p = packages.get(0);
+
+        System.out.println("ID\t\t" + p.getPackage_id());
+        System.out.println("Tracking No.\t" + p.getPackage_tracking_number());
+        System.out.println("weight\t\t" + p.getPackage_weight());
+        System.out.println("type\t\t" + p.getPackage_type());
+        System.out.println("Price\t\t" + p.getPackage_price());
+        System.out.println("status\t\t" + p.getPackage_status());
+        System.out.println("shipping date\t" + p.getPackage_shipping_date());
+        System.out.println("arrival date\t" + p.getPackage_estimated_date());
+        if (p.getService() != null)
+            System.out.println("service\t\t" + p.getService().getServiceName());
+        if (p.getEmployee() != null)
+            System.out.println("employee\t" + p.getEmployee().getName());
+        if (p.getVehicle() != null)
+            System.out.println("Vehicle\t\t" + p.getVehicle().getVehicleType());
+        if (p.getBranch() != null)
+            System.out.println("Bracnh\t\t" + p.getBranch().getBranchName());
         System.out.println();
         System.out.println();
     }

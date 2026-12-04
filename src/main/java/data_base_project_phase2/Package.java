@@ -10,19 +10,18 @@ import java.util.List;
 
 @Entity
 @Table(name = "package")
-  
+
 public class Package {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     @Column(name = "package_id")
     private Integer package_id;
 
     @Column(name = "package_tracking_number", nullable = false, unique = true)
-    private Integer package_tracking_number;
+    private Long package_tracking_number;
 
     @Column(name = "package_weight", precision = 10, scale = 2, nullable = false)
-    private BigDecimal package_weight;
+    private Double package_weight;
 
     @Column(name = "package_dimensions", length = 50)
     private String package_dimensions;
@@ -31,7 +30,7 @@ public class Package {
     private String package_type;
 
     @Column(name = "package_price", precision = 10, scale = 2)
-    private BigDecimal package_price;
+    private Double package_price;
 
     @Column(name = "package_status", length = 50, nullable = false)
     private String package_status = "Created";
@@ -42,38 +41,35 @@ public class Package {
     @Column(name = "package_estimated_date")
     private LocalDate package_estimated_date;
 
-  ///package relations 
+    /// package relations
 
-    @ManyToOne
-    @JoinColumn(name = "customer_id" , nullable = false )
-    private Customer customer_id;
+    // @ManyToOne
+    // @JoinColumn(name = "customer_id" , nullable = false )
+    // private Customer customer_id;
 
     @ManyToOne
     @JoinColumn(name = "employee_id")
-    private Employee employee_id;
+    private Employee employee;
 
     @ManyToOne
     @JoinColumn(name = "vehicle_id")
-    private Vehicle vehicle_id;
+    private Vehicle vehicle;
 
     @ManyToOne
     @JoinColumn(name = "branch_id")
-    private Branch branch_id;
+    private Branch branch;
 
     @ManyToOne
-    @JoinColumn(name = "service_id" , nullable = false)
-    private Service service_id;
+    @JoinColumn(name = "service_id", nullable = false)
+    private Service service;
 
     @OneToMany(mappedBy = "package_id", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<Tracking_event> trackingEvents = new ArrayList<>();
+    private List<TrackingEvent> trackingEvents = new ArrayList<>();
 
     @OneToOne(mappedBy = "package_id", cascade = CascadeType.ALL, orphanRemoval = true)
     private Payment payment;
 
-  ////getter and setter
-
-    public Package() {
-    }
+    //// getter and setter
 
     public Integer getPackage_id() {
         return package_id;
@@ -83,19 +79,19 @@ public class Package {
         this.package_id = package_id;
     }
 
-    public Integer getPackage_tracking_number() {
+    public Long getPackage_tracking_number() {
         return package_tracking_number;
     }
 
-    public void setPackage_tracking_number(Integer package_tracking_number) {
+    public void setPackage_tracking_number(Long package_tracking_number) {
         this.package_tracking_number = package_tracking_number;
     }
 
-    public BigDecimal getPackage_weight() {
+    public Double getPackage_weight() {
         return package_weight;
     }
 
-    public void setPackage_weight(BigDecimal package_weight) {
+    public void setPackage_weight(Double package_weight) {
         this.package_weight = package_weight;
     }
 
@@ -115,11 +111,11 @@ public class Package {
         this.package_type = package_type;
     }
 
-    public BigDecimal getPackage_price() {
+    public Double getPackage_price() {
         return package_price;
     }
 
-    public void setPackage_price(BigDecimal package_price) {
+    public void setPackage_price(Double package_price) {
         this.package_price = package_price;
     }
 
@@ -135,64 +131,65 @@ public class Package {
         return package_shipping_date;
     }
 
-    public void setPackage_shipping_date(LocalDate package_shipping_date) {
-        this.package_shipping_date = package_shipping_date;
+    public void setPackage_shipping_date(int year, int month, int day) {
+        this.package_shipping_date = LocalDate.of(year, month, day);
     }
 
     public LocalDate getPackage_estimated_date() {
         return package_estimated_date;
     }
 
-    public void setPackage_estimated_date(LocalDate package_estimated_date) {
-        this.package_estimated_date = package_estimated_date;
+    public void setPackage_estimated_date(int year, int month, int day) {
+        this.package_estimated_date = LocalDate.of(year, month, day);
     }
 
-    public Customer getCustomer_id() {
-        return customer_id;
+    // public Customer getCustomer() {
+    // return customer;
+    // }
+
+    // public void setCustomer(Customer customer) {
+    // this.customer = customer;
+    // }
+    // TODO : UnComment when Customer Created
+
+    public Employee getEmployee() {
+        return employee;
     }
 
-    public void setCustomer_id(Customer customer_id) {
-        this.customer_id = customer_id;
+    public void setEmployee(Employee employee) {
+        this.employee = employee;
     }
 
-    public Employee getEmployee_id() {
-        return employee_id;
+    public Vehicle getVehicle() {
+        return vehicle;
     }
 
-    public void setEmployee_id(Employee employee_id) {
-        this.employee_id = employee_id;
+    public void setVehicle(Vehicle vehicle) {
+        this.vehicle = vehicle;
     }
 
-    public Vehicle getVehicle_id() {
-        return vehicle_id;
+    public Branch getBranch() {
+        return branch;
     }
 
-    public void setVehicle_id(Vehicle vehicle_id) {
-        this.vehicle_id = vehicle_id;
+    public void setBranch(Branch branch) {
+        this.branch = branch;
     }
 
-    public Branch getBranch_id() {
-        return branch_id;
+    public Service getService() {
+        return service;
     }
 
-    public void setBranch_id(Branch branch_id) {
-        this.branch_id = branch_id;
+    public void setService(Service service) {
+        this.service = service;
     }
 
-    public Service getService_id() {
-        return service_id;
-    }
-
-    public void setService_id(Service service_id) {
-        this.service_id = service_id;
-    }
-
-    public List<Tracking_event> getTrackingEvents() {
+    public List<TrackingEvent> getTrackingEvents() {
         return trackingEvents;
     }
 
-    public void setTrackingEvents(List<Tracking_event> trackingEvents) {
-        this.trackingEvents = trackingEvents;
+    public void addTrackingEvent(TrackingEvent trackingEvent) {
+        this.trackingEvents.add(trackingEvent);
     }
 
     public Payment getPayment() {
@@ -202,20 +199,119 @@ public class Package {
     public void setPayment(Payment payment) {
         this.payment = payment;
     }
+
+    public static List<Package> ReadPackageFromCSV(String CSVPath) {
+
+        List<Package> packages = new ArrayList<>();
+
+        try (BufferedReader br = Files.newBufferedReader(Path.of(CSVPath))) {
+
+            br.readLine();
+
+            String line = br.readLine();
+
+            while (line != null) {
+
+                Package package1 = new Package();
+
+                String[] s = line.split(",");
+
+                int id = Integer.parseInt(s[0]);
+                package1.setPackage_id(id);
+
+                Long trackingNumber = Long.parseLong(s[1]);
+                package1.setPackage_tracking_number(trackingNumber);
+
+                Double weight = Double.parseDouble(s[2]);
+                package1.setPackage_weight(weight);
+
+                String dimentions = s[3];
+                package1.setPackage_dimensions(dimentions);
+
+                String type = s[4];
+                package1.setPackage_type(type);
+
+                Double price = Double.parseDouble(s[5]);
+                package1.setPackage_price(price);
+
+                String status = s[6];
+                package1.setPackage_status(status);
+
+                String[] d = s[7].split("/");
+                int year = Integer.parseInt(d[2]);
+                int month = Integer.parseInt(d[0]);
+                int day = Integer.parseInt(d[1]);
+                package1.setPackage_shipping_date(year, month, day);
+
+                String[] d2 = s[8].split("/");
+                int year2 = Integer.parseInt(d2[2]);
+                int month2 = Integer.parseInt(d2[0]);
+                int day2 = Integer.parseInt(d2[1]);
+                package1.setPackage_estimated_date(year2, month2, day2);
+
+                // TODO : Customer
+
+                packages.add(package1);
+
+                line = br.readLine();
+            }
+            System.out.println("Got some packages to load off");
+
+        } catch (Exception ex) {
+            System.out.println("Packages were lost AKA we're broke " + ex.getMessage());
+        }
+
+        return packages;
+    }
+
+    public static void AssignEveryThingCauseIamTiered(List<Employee> employees, List<Vehicle> vehicles,
+            List<Branch> branchs, List<Service> services, List<Package> packages, String PathCsv) {
+
+        try (BufferedReader br = Files.newBufferedReader(Path.of(PathCsv))) {
+
+            br.readLine();
+            String line = br.readLine();
+
+            while (line != null) {
+
+                String[] s = line.split(",");
+
+                int packageid = Integer.parseInt(s[0]);
+
+                // TODO : Add Customer
+                if (11 < s.length && !s[11].isBlank()) {
+                    int employeeID = Integer.parseInt(s[11]);
+                    employees.get(employeeID - 1).addPackage(packages.get(packageid - 1));
+                    packages.get(packageid - 1).setEmployee(employees.get(employeeID - 1));
+                }
+                if (12 < s.length && !s[12].isBlank()) {
+                    int vehicleid = Integer.parseInt(s[12]);
+                    packages.get(packageid - 1).setVehicle(vehicles.get(vehicleid - 1));
+                    vehicles.get(vehicleid - 1).addPackage(packages.get(packageid - 1));
+                }
+                if (9 < s.length && !s[9].isBlank()) {
+                    int serviceId = Integer.parseInt(s[9]);
+                    packages.get(packageid - 1).setService(services.get(serviceId - 1));
+                    services.get(serviceId - 1).addPackage(packages.get(packageid - 1));
+                }
+
+                if (13 < s.length && !s[13].isBlank()) {
+                    int branchid = Integer.parseInt(s[13]);
+                    branchs.get(branchid - 1).addPackage(packages.get(packageid - 1));
+                    packages.get(packageid - 1).setBranch(branchs.get(branchid - 1));
+                }
+
+                line = br.readLine();
+            }
+
+            System.out.println("Every thing is Assigned to package and vice vesca barca");
+
+        } catch (Exception e) {
+
+            System.out.println(
+                    "something failed in package cause of (sleep issues InstanceOf ZeyadGouda)" + e.getMessage());
+        }
+
+    }
+
 }
-
-////relations in other classes 
-
- 
-/// in Tracking event class
-//@ManyToOne
-//@JoinColumn(name = "package_id")
-//private Package package_id;
-
-//in Payment class 
-//@OneToOne
-//@JoinColumn(name = "package_id")
-//private package package_id;
-
-
-

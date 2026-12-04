@@ -39,19 +39,8 @@ public class Employee {
     @Column(name = "date_of_birth", nullable = false)
     private LocalDate DateOfBirth;
 
-    // @OneToMany(mappedBy = "employees", cascade = CascadeType.ALL, orphanRemoval =
-    // true)
-    // private Vehicle vehicle;
-
-    // @OneToMany(mappedBy = "employees", cascade = CascadeType.ALL, orphanRemoval =
-    // true)
-    // private Branch branch;
-
-    // @OneToMany(mappedBy = "employees", cascade = CascadeType.ALL, orphanRemoval =
-    // true)
-    // private Package PackageID;
-
-    // TODO : ADD {Vehicle,Package} after creating their classes
+    @OneToMany(mappedBy = "employees", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Vehicle vehicle;
 
     @ManyToOne
     @JoinColumn(name = "department_id")
@@ -70,6 +59,30 @@ public class Employee {
     @OneToMany(mappedBy = "employees", cascade = CascadeType.ALL, orphanRemoval = false)
     private List<TrackingEvent> trackingEvents = new ArrayList<>();
 
+    @OneToMany(mappedBy = "employees", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<Package> packages = new ArrayList<>();
+
+    @ManyToOne
+    @JoinColumn(name = "branch_id")
+    private Branch branch;
+
+    public Vehicle getVehicle() {
+        return vehicle;
+    }
+
+    public void setVehicle(Vehicle vehicle) {
+        this.vehicle = vehicle;
+    }
+
+    public List<Package> getPackages() {
+        return packages;
+    }
+
+    public void addPackage(Package package1) {
+        this.packages.add(package1);
+        package1.setEmployee(this);
+    }
+
     public List<TrackingEvent> getTrackingEvents() {
         return trackingEvents;
     }
@@ -81,10 +94,6 @@ public class Employee {
     public List<Payment> getPayments() {
         return Payments;
     }
-
-    @ManyToOne
-    @JoinColumn(name = "branch_id")
-    private Branch branch;
 
     public Branch getBranch() {
         return branch;
@@ -383,52 +392,51 @@ public class Employee {
         }
     }
 
-    // Previous Approach
-
-    // boolean insertEmployee(EntityManagerFactory emf, Employee employee) {
-
-    // EntityManager em = emf.createEntityManager();
-    // try {
-    // em.getTransaction().begin();
-
-    // em.persist(employee);
-    // em.getTransaction().commit();
-    // System.out.println("Employee inserted succesfully : " + employee.Name);
-    // return true;
-
-    // } catch (Exception ex) {
-
-    // System.out.println("STUPID!! you didn't ecpect : " + ex.getMessage());
-
-    // if (em.getTransaction().isActive()) {
-    // em.getTransaction().rollback();
-    // }
-
-    // return false;
-
-    // } finally {
-    // em.close();
-    // }
-
-    // }
-
-    // public void InsertAllEmployees(EntityManagerFactory emf, String CSVPath,
-    // List<Department> departments) {
-
-    // ArrayList<Employee> employees = ReadEmployeesFromCSV(CSVPath, departments);
-
-    // int failed = 0;
-
-    // for (Employee e : employees) {
-    // if (!e.insertEmployee(emf, e)) {
-    // failed++;
-    // }
-    // }
-
-    // System.out.println(employees.size() - failed + "have been Inserted
-    // Successfully\tBUT " + failed
-    // + "Insertions have failed due to ur programming skills");
-
-    // }
-
 }
+// Previous Approach
+
+// boolean insertEmployee(EntityManagerFactory emf, Employee employee) {
+
+// EntityManager em = emf.createEntityManager();
+// try {
+// em.getTransaction().begin();
+
+// em.persist(employee);
+// em.getTransaction().commit();
+// System.out.println("Employee inserted succesfully : " + employee.Name);
+// return true;
+
+// } catch (Exception ex) {
+
+// System.out.println("STUPID!! you didn't ecpect : " + ex.getMessage());
+
+// if (em.getTransaction().isActive()) {
+// em.getTransaction().rollback();
+// }
+
+// return false;
+
+// } finally {
+// em.close();
+// }
+
+// }
+
+// public void InsertAllEmployees(EntityManagerFactory emf, String CSVPath,
+// List<Department> departments) {
+
+// ArrayList<Employee> employees = ReadEmployeesFromCSV(CSVPath, departments);
+
+// int failed = 0;
+
+// for (Employee e : employees) {
+// if (!e.insertEmployee(emf, e)) {
+// failed++;
+// }
+// }
+
+// System.out.println(employees.size() - failed + "have been Inserted
+// Successfully\tBUT " + failed
+// + "Insertions have failed due to ur programming skills");
+
+// }

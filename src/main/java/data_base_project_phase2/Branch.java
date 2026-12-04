@@ -12,8 +12,6 @@ import java.nio.file.Files;
 
 public class Branch {
 
-    // ======================= Attributes =====================
-
     @Id
     @Column(name = "branch_id", nullable = false)
     private Long BranchID;
@@ -36,19 +34,27 @@ public class Branch {
     @Column(name = "branch_email")
     private String BranchEmail;
 
-    // ======================= Relationships =====================
-
     @OneToOne
     @JoinColumn(name = "manager_id", unique = true)
     private Employee Manager;
 
-    @OneToMany(mappedBy = "branch", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "branch_id", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<BranchPhone> BranchPhoneNumbers = new ArrayList<>();
 
-    @OneToMany(mappedBy = "branch")
+    @OneToMany(mappedBy = "branch_id")
     private List<BranchService> services = new ArrayList<>();
 
-    // ======================= Getters & Setters =====================
+    @OneToMany(mappedBy = "branch_id", cascade = CascadeType.ALL, orphanRemoval = false)
+    private List<Package> packages = new ArrayList<>();
+
+    public List<Package> getPackages() {
+        return this.packages;
+    }
+
+    public void addPackage(Package package1) {
+        this.packages.add(package1);
+        package1.setBranch(this);
+    }
 
     public Long getBranchID() {
         return BranchID;

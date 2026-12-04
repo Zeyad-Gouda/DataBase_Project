@@ -50,11 +50,10 @@ public class Service {
         this.insuranceIncluded = insuranceIncluded;
     }
 
-    // For a new package
-    // public void addPackage(Package pkg) {
-    // packages.add(pkg); // the service knows the package
-    // pkg.setService(this); // the package knows the service
-    // }
+    public void addPackage(Package pkg) {
+        packages.add(pkg);
+        pkg.setService(this);
+    }
 
     public List<BranchService> getBranches() {
         return branches;

@@ -35,11 +35,6 @@ public class TrackingEvent {
     @Column(name = "notes", length = 400)
     private String notes;
 
-    // @ManyToOne
-    // @JoinColumn(name = "package_id")
-    // private Package package_id;
-    // TODO : UncOmment after adding package
-
     @ManyToOne
     @JoinColumn(name = "branch_id")
     private Branch branch;
@@ -48,30 +43,9 @@ public class TrackingEvent {
     @JoinColumn(name = "employee_id")
     private Employee employee;
 
-    // public Tracking_Event(
-    // Long eventId ,
-    // String eventstatus,
-    // String location,
-    // LocalDate eventdate,
-    // LocalDate startdate,
-    // LocalDate enddate,
-    // String notes,
-    // Package package_id,
-    // Branch branch_id,
-    // Employee employee_id)
-    // {
-    // this.eventId = eventId ;
-    // this.eventstatus = eventstatus;
-    // this.location = location ;
-    // this.eventdate = eventdate;
-    // this.startdate = startdate ;
-    // this.enddate = enddate ;
-    // this.notes = notes ;
-    // this.package_id = package_id ;
-    // this.branch_id = branch_id ;
-    // this.employee_id = employee_id;
-
-    // };
+    @ManyToOne
+    @JoinColumn(name = "package_id")
+    private Package package1;
 
     public Long getEventId() {
         return eventId;
@@ -129,14 +103,14 @@ public class TrackingEvent {
         this.notes = notes;
     }
 
-    // public Package getPackage_id() {
-    // return package_id;
-    // }
+    public Package getPackage() {
+        return package1;
+    }
 
-    // public void setPackage_id(Package package_id) {
-    // this.package_id = package_id;
-    // }
-    // TODO : UnComment after adding Package
+    public void setPackage(Package package1) {
+        this.package1 = package1;
+        package1.addTrackingEvent(this);
+    }
 
     public Branch getBranch() {
         return branch;
@@ -270,4 +244,30 @@ public class TrackingEvent {
 
     }
 
+    public static void AddPackage(String PahtCsv, List<Package> packages, List<TrackingEvent> trackingEvents) {
+
+        try (BufferedReader br = Files.newBufferedReader(Path.of(PahtCsv))) {
+
+            br.readLine();
+            String line = br.readLine();
+
+            while (line != null) {
+
+                String[] s = line.split(",");
+
+                int packageid = Integer.parseInt(s[1]);
+                int trackingEventid = Integer.parseInt(s[0]);
+
+                trackingEvents.get(trackingEventid - 1).setPackage(packages.get(packageid - 1));
+                packages.get(packageid - 1).addTrackingEvent(trackingEvents.get(trackingEventid - 1));
+
+                line = br.readLine();
+            }
+            System.out.println("all Packages are being tracked");
+
+        } catch (Exception e) {
+
+            System.out.println("I have no Idea where are the packages --> cannot track them " + e.getMessage());
+        }
+    }
 }

@@ -33,6 +33,9 @@ public class Payment {
     @Column(name = "total_amount", precision = 10, scale = 2, insertable = false, updatable = false)
     private double totalAmount;
 
+    @OneToOne(mappedBy = "package_id", cascade = CascadeType.ALL, orphanRemoval = true)
+    private Package package1;
+
     // relations
 
     // TODO : uncomment when Class Customer is Created
@@ -111,6 +114,14 @@ public class Payment {
 
     // public customer getCustomer() { return Customer; }
     // public void setCustomer(customer Customer) { this.Customer = Customer; }
+
+    public Package getPackage() {
+        return package1;
+    }
+
+    public void setPackage1(Package package1) {
+        this.package1 = package1;
+    }
 
     public static List<Payment> ReadPaymentFromCSV(String CSVPath) {
 
