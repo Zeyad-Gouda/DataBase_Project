@@ -139,7 +139,7 @@ public class Service {
                 line = br.readLine();
 
             }
-            System.out.println("Services Loaded Succesfulyy!!");
+            System.out.println("Service Read succesfully ");
 
         } catch (Exception ex) {
             System.out.println("You didn't See that Coming huh! " + ex.getMessage());

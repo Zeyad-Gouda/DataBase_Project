@@ -95,12 +95,12 @@ public class Department {
 
                 line = br.readLine();
             }
+            System.out.println("Departments Loaded Succesfulyy!!");
 
         } catch (Exception ex) {
             System.out.println("I can't Read Departments ToT SOS : " + ex.getMessage());
         }
 
-        System.out.println("Departments Loaded Succesfulyy!!");
         return departements;
     }
 
@@ -125,6 +125,7 @@ public class Department {
                 }
                 line = br.readLine();
             }
+            System.out.println("Department now has Manager");
 
         } catch (Exception e) {
             System.out.println("I'm in Department Assign Manager !! " + e.getMessage());
@@ -153,6 +154,7 @@ public class Department {
                 }
                 line = br.readLine();
             }
+            System.out.println("Departments now have Branches ");
 
         } catch (Exception e) {
             System.out.println(" Department.AssignBranch has fialed :( " + e.getMessage());

@@ -174,7 +174,7 @@ public class TrackingEvent {
                 Long id = Long.parseLong(arr[0]);
                 trackingEvent.setEventId(id);
 
-                // package, employee,branch
+                // package
 
                 String eventStatus = arr[4];
                 trackingEvent.setEventstatus(eventStatus);
@@ -208,7 +208,7 @@ public class TrackingEvent {
                 line = br.readLine();
 
             }
-
+            System.out.println("Tracking events are loaded");
         } catch (Exception e) {
             System.out.println("I cant read ur tracking events \"stupid\" : " + e.getMessage());
         }

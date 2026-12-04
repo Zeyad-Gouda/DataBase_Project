@@ -68,7 +68,7 @@ class BranchPhone {
 
             }
 
-            System.out.println("Branchs Phones were Loaded Succesfulyy!!");
+            System.out.println("PHONE No. of branchs were Imported");
         } catch (Exception ex) {
             System.out.println("I Can't READ Branchs phone Number ToT : " + ex.getMessage());
         }

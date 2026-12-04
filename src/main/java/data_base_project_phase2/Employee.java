@@ -349,7 +349,7 @@ public class Employee {
                 }
                 line = br.readLine();
             }
-
+            System.out.println("All Employees now work in a branch");
         } catch (Exception e) {
             System.out.println("Employee.Assisgn branch has failed miserably : " + e.getMessage());
         }
@@ -377,6 +377,7 @@ public class Employee {
                 line = br.readLine();
             }
 
+            System.out.println("All payments are added to an EMployee");
         } catch (Exception e) {
             System.out.println("I cant find another insult so come in Employee.assignPayments " + e.getMessage());
         }

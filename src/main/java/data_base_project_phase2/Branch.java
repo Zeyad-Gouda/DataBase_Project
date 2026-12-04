@@ -174,6 +174,7 @@ public class Branch {
 
             }
 
+            System.out.println("Branch is loaded <3 ");
         } catch (Exception e) {
             System.out.println("I'm in Branch.ReadFromFile : " + e.getMessage());
         }
@@ -202,6 +203,8 @@ public class Branch {
                 }
                 line = br.readLine();
             }
+
+            System.out.println("Manager is Assigned to Branch ");
 
         } catch (Exception e) {
             System.out.println("Come fimd me in branch.AssignManager ToT : " + e.getMessage());

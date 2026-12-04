@@ -21,60 +21,42 @@ public class Main {
         String BranchPhonePath = "csv\\branch_phone.csv";
         String TrackingEventPath = "csv\\tracking_event.csv";
         String BranchServicePath = "csv\\offered_at.csv";
+        String VehiclePath = "csv\\vehicle.csv";
 
         List<Department> departments = Department.ReadAllDepartments(DepartmentPath);
-        System.out.println("dep");
 
         List<Employee> employees = Employee.ReadEmployeesFromCSV(EmplyeePath, departments);
-        System.out.println("emp");
-
         List<EmployeePhone> employeePhones = EmployeePhone.ReadEmployeesPhonesFromCSV(EmployeePhonePath, employees);
-        System.out.println("ephone");
 
         List<Service> services = Service.ReadServiceFromCSV(ServicePath);
-        System.out.println("Service Read succesfully ");
 
         List<Payment> payments = Payment.ReadPaymentFromCSV(PaymentPath);
-        System.out.println("Payments Loaded !!! ");
 
         List<Branch> branchs = Branch.ReadBranchFromFile(BranchPath);
-        System.out.println("Branch is loaded <3 ");
-
         List<BranchPhone> branchPhones = BranchPhone.ReadBranchsPhonesFromCSV(BranchPhonePath, branchs);
-        System.out.println("PHONE No. of branchs were Imported");
 
         List<TrackingEvent> trackingEvents = TrackingEvent.ReadBranchFromFile(TrackingEventPath);
-        System.out.println("Tracking events are loaded");
-
         List<BranchService> branchServices = BranchService.ReadBrancServicesFromCSV(BranchServicePath, branchs,
                 services);
 
+        List<Vehicle> vehicles = Vehicle.ReadPaymentFromCSV(VehiclePath);
+
         Employee.AssignBranchs(EmplyeePath, employees, branchs);
-        System.out.println("All Employees now work in a branch");
-
         Employee.AssignSupervisors(EmplyeePath, employees);
-        System.out.println("Employee now has supervisor");
-
         Employee.AssignPayments(PaymentPath, employees, payments);
-        System.out.println("All payments are added to an EMployee");
 
         Department.AssignManagers(DepartmentPath, departments, employees);
-        System.out.println("Department now has Manager");
-
         Department.AssignBranchs(DepartmentPath, departments, branchs);
-        System.out.println("Departments now have Branches ");
 
         Payment.AssignEmployees(PaymentPath, employees, payments);
-        System.out.println("Payment has an employee assigned ");
 
         Branch.AssignManagers(BranchPath, branchs, employees);
-        System.out.println("Manager is Assigned to Branch ");
 
         TrackingEvent.AssignEmployees(TrackingEventPath, employees, trackingEvents);
-        System.out.println("Employees assigned for events");
-
         TrackingEvent.AssignBranches(TrackingEventPath, branchs, trackingEvents);
-        System.out.println("Branchs are assigned to track events");
+
+        Vehicle.AssignDrivers(VehiclePath, employees, vehicles);
+        Vehicle.AssignBranch(VehiclePath, branchs, vehicles);
 
         TestEmployee(employees);
         TestService(services);
@@ -82,6 +64,7 @@ public class Main {
         TestBranch(branchs);
         TestTrackingEvent(trackingEvents);
         TestDepartment(departments);
+        TetsVehivles(vehicles);
 
         // EntityManager em = emf.createEntityManager();
 
@@ -257,5 +240,23 @@ public class Main {
         System.out.println();
         System.out.println();
 
+    }
+
+    static void TetsVehivles(List<Vehicle> vehicles) {
+
+        Vehicle vehicle = vehicles.get(0);
+
+        System.out.println("Cars");
+        System.out.println();
+        System.out.println("ID\t\t" + vehicle.getVehicleId());
+        System.out.println("plate\t\t" + vehicle.getPlateNumber());
+        System.out.println("tyoe\t\t" + vehicle.getVehicleType());
+        System.out.println("Model\t\t" + vehicle.getVehicleType());
+        System.out.println("status\t\t" + vehicle.getVehicleStatus());
+        System.out.println("Capacity\t" + vehicle.getCapacityWeight());
+        System.out.println("Branch\t\t" + vehicle.getBranch().getBranchName());
+        System.out.println("curDriver\t" + vehicle.getEmployee().getName());
+        System.out.println();
+        System.out.println();
     }
 }
