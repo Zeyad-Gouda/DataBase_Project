@@ -119,7 +119,7 @@ public class Payment {
         return package1;
     }
 
-    public void setPackage1(Package package1) {
+    public void setPackage(Package package1) {
         this.package1 = package1;
     }
 
@@ -201,6 +201,33 @@ public class Payment {
         } catch (Exception e) {
 
             System.out.println("I'm in payment => Assign Employye, come find me :D " + e.getMessage());
+        }
+
+    }
+
+    public static void AddPackage(String PahtCsv, List<Package> packages, List<Payment> payments) {
+
+        try (BufferedReader br = Files.newBufferedReader(Path.of(PahtCsv))) {
+
+            br.readLine();
+            String line = br.readLine();
+
+            while (line != null) {
+
+                String[] s = line.split(",");
+
+                int packageid = Integer.parseInt(s[7]);
+                int paymentid = Integer.parseInt(s[0]);
+
+                payments.get(paymentid - 1).setPackage(packages.get(packageid - 1));
+
+                line = br.readLine();
+            }
+            System.out.println("a Payment was paid for Package");
+
+        } catch (Exception e) {
+
+            System.out.println("I'm in payment => Assign Package , ur welcome " + e.getMessage());
         }
 
     }

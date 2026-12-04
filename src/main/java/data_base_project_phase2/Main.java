@@ -52,6 +52,7 @@ public class Main {
         Department.AssignBranchs(DepartmentPath, departments, branchs);
 
         Payment.AssignEmployees(PaymentPath, employees, payments);
+        Payment.AddPackage(PaymentPath, packages, payments);
 
         Branch.AssignManagers(BranchPath, branchs, employees);
 
@@ -224,7 +225,7 @@ public class Main {
         System.out.println("DiscountAmount\t\t" + p.getDiscountAmount());
         // Customer
         if (p.getPackage() != null)
-            System.out.print("Package\t\t" + p.getPackage());
+            System.out.println("Package\t\t\t" + p.getPackage().getPackage_id());
         if (p.getEmployee() != null)
             System.out.println("Employee Proccessing\t" + p.getEmployee().getEmployeeID());
         System.out.println();
