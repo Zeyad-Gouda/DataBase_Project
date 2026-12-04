@@ -8,7 +8,7 @@ import java.nio.file.Path;
 import java.nio.file.Files;
 
 @Entity
-@Table(name = "branch")
+@Table(name = "branch", indexes = { @Index(name = "idx_branch_employee", columnList = "manager_id") })
 
 public class Branch {
 
@@ -38,13 +38,13 @@ public class Branch {
     @JoinColumn(name = "manager_id", unique = true)
     private Employee Manager;
 
-    @OneToMany(mappedBy = "branch_id", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "branch", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<BranchPhone> BranchPhoneNumbers = new ArrayList<>();
 
-    @OneToMany(mappedBy = "branch_id")
+    @OneToMany(mappedBy = "branch")
     private List<BranchService> services = new ArrayList<>();
 
-    @OneToMany(mappedBy = "branch_id", cascade = CascadeType.ALL, orphanRemoval = false)
+    @OneToMany(mappedBy = "branch", cascade = CascadeType.ALL, orphanRemoval = false)
     private List<Package> packages = new ArrayList<>();
 
     public List<Package> getPackages() {

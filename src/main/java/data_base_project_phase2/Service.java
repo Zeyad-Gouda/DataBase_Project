@@ -37,9 +37,6 @@ public class Service {
     @OneToMany(mappedBy = "service")
     private List<BranchService> branches = new ArrayList<>();
 
-    // TODO : Make Sure the right Package is created after Crating the Package file
-    // This Package is taken from java libraries , not OUR Package ==> YET
-
     public Service(Long id, String serviceName, String category, String deliverySpeed,
             String description, boolean insuranceIncluded) {
         this.serviceId = id;

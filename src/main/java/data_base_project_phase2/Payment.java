@@ -9,7 +9,9 @@ import java.time.LocalDate;
 import java.util.List;
 
 @Entity
-@Table(name = "payment")
+@Table(name = "payment", indexes = { @Index(name = "idx_payment_employee", columnList = "employee_id"),
+        @Index(name = "idx_payment_package", columnList = "package_id")
+})
 
 public class Payment {
     @Id
@@ -33,7 +35,7 @@ public class Payment {
     @Column(name = "total_amount", precision = 10, scale = 2, insertable = false, updatable = false)
     private double totalAmount;
 
-    @OneToOne(mappedBy = "package_id", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToOne(mappedBy = "package", cascade = CascadeType.ALL, orphanRemoval = true)
     private Package package1;
 
     // relations
@@ -161,7 +163,7 @@ public class Payment {
                 if (!l[5].isBlank())
                     p.setDiscountAmount(Double.parseDouble(l[5]));
 
-                // TODO : Set {Customer , Package} in a diff function after Loading them,
+                // TODO : Set Customer in a diff function after Loading them,
                 // Waiting for the classes to be created
 
                 payments.add(p);

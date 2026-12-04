@@ -8,7 +8,10 @@ import java.util.List;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "vehicle")
+@Table(name = "vehicle", indexes = {
+        @Index(name = "idx_vehicle_employee", columnList = "employee_id"),
+        @Index(name = "idx_vehicle_branch", columnList = "branch_id")
+})
 
 public class Vehicle {
 
@@ -35,11 +38,11 @@ public class Vehicle {
     @JoinColumn(name = "branch_id", nullable = true, foreignKey = @ForeignKey(name = "fk_vehicle_branch"))
     private Branch branch;
 
-    @ManyToOne
+    @OneToOne
     @JoinColumn(name = "employee_id", nullable = true, foreignKey = @ForeignKey(name = "fk_vehicle_employee"))
     private Employee driver;
 
-    @OneToMany(mappedBy = "vehicle_id", cascade = CascadeType.ALL, orphanRemoval = false)
+    @OneToMany(mappedBy = "vehicle", cascade = CascadeType.ALL, orphanRemoval = false)
     private List<Package> packages = new ArrayList<>();
 
     public List<Package> getPackages() {

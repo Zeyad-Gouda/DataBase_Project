@@ -111,7 +111,7 @@ public class Main {
 
     static void TestEmployee(List<Employee> employees) {
 
-        Employee a = employees.get(398);
+        Employee a = employees.get(415);
         System.out.println();
         System.out.println("Employee\n");
         System.out.println("ID\t\t" + a.getEmployeeID());
@@ -135,7 +135,7 @@ public class Main {
         }
         if (a.getPayments() != null) {
 
-            System.out.print("Payments :");
+            System.out.print("Payments :\t");
 
             for (Payment p : a.getPayments()) {
                 System.out.print(p.getPaymentId() + "\t");
@@ -227,7 +227,7 @@ public class Main {
         if (p.getPackage() != null)
             System.out.println("Package\t\t\t" + p.getPackage().getPackage_id());
         if (p.getEmployee() != null)
-            System.out.println("Employee Proccessing\t" + p.getEmployee().getEmployeeID());
+            System.out.println("Employee Proccessing\t" + p.getEmployee().getName());
         System.out.println();
     }
 

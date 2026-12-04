@@ -10,7 +10,12 @@ import java.util.ArrayList;
 import java.nio.file.Path;
 
 @Entity
-@Table(name = "Tracking_Event")
+@Table(name = "Tracking_Event", indexes = {
+        @Index(name = "idx_tracking_event_employee", columnList = "employee_id"),
+        @Index(name = "idx_tracking_event_branch", columnList = "branch_id"),
+        @Index(name = "idx_tracking_event_package", columnList = "package_id")
+})
+
 public class TrackingEvent {
 
     @Id
@@ -147,8 +152,6 @@ public class TrackingEvent {
 
                 Long id = Long.parseLong(arr[0]);
                 trackingEvent.setEventId(id);
-
-                // package
 
                 String eventStatus = arr[4];
                 trackingEvent.setEventstatus(eventStatus);

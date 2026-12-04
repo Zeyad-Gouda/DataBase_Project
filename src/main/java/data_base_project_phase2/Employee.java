@@ -9,7 +9,12 @@ import java.nio.file.Path;
 import java.time.LocalDate;
 
 @Entity
-@Table(name = "employees")
+@Table(name = "employees", indexes = {
+        @Index(name = "idx_employee_department", columnList = "department_id"),
+        @Index(name = "idx_employee_payment", columnList = "payment_id"),
+        @Index(name = "idx_employee_branch", columnList = "branch_id")
+
+})
 
 public class Employee {
 
@@ -39,9 +44,6 @@ public class Employee {
     @Column(name = "date_of_birth", nullable = false)
     private LocalDate DateOfBirth;
 
-    @OneToMany(mappedBy = "employees", cascade = CascadeType.ALL, orphanRemoval = true)
-    private Vehicle vehicle;
-
     @ManyToOne
     @JoinColumn(name = "department_id")
     private Department Department;
@@ -61,6 +63,9 @@ public class Employee {
 
     @OneToMany(mappedBy = "employees", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Package> packages = new ArrayList<>();
+
+    @OneToOne
+    private Vehicle vehicle;
 
     @ManyToOne
     @JoinColumn(name = "branch_id")

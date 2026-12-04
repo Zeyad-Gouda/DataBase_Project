@@ -9,7 +9,13 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Entity
-@Table(name = "package")
+@Table(name = "package", indexes = {
+        @Index(name = "idx_package_employee", columnList = "employee_id"),
+        @Index(name = "idx_package_vehicle", columnList = "vehicle_id"),
+        @Index(name = "idx_package_branch", columnList = "branch_id"),
+        @Index(name = "idx_package_service", columnList = "service_id"),
+        @Index(name = "idx_package_customer", columnList = "customer_id")
+})
 
 public class Package {
 
@@ -63,10 +69,10 @@ public class Package {
     @JoinColumn(name = "service_id", nullable = false)
     private Service service;
 
-    @OneToMany(mappedBy = "package_id", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "package", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<TrackingEvent> trackingEvents = new ArrayList<>();
 
-    @OneToOne(mappedBy = "package_id", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToOne(mappedBy = "package", cascade = CascadeType.ALL, orphanRemoval = true)
     private Payment payment;
 
     //// getter and setter
