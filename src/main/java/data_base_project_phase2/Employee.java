@@ -4,6 +4,8 @@ import java.io.BufferedReader;
 import java.nio.file.Files;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Scanner;
+
 import jakarta.persistence.*;
 import java.nio.file.Path;
 import java.time.LocalDate;
@@ -108,14 +110,30 @@ public class Employee {
         this.branch = branch;
     }
 
-    public void setPayments(Payment payment) {
+    public void addPayment(Payment payment) {
         this.Payments.add(payment);
+    }
+
+    public void setAllPayments(List<Payment> payments) {
+        this.Payments = payments;
+    }
+
+    public void setAllEvents(List<TrackingEvent> events) {
+        this.trackingEvents = events;
+    }
+
+    public void setAllPackages(List<Package> packages) {
+        this.packages = packages;
     }
 
     public void setDepartment(Department d) {
         this.Department = d;
         if (d != null)
             d.getEmployees().add(this);
+    }
+
+    public void setAllPhones(List<EmployeePhone> epPhones) {
+        this.EmployeePhoneNumbers = epPhones;
     }
 
     public void setSupervisor(Employee s) {
@@ -318,31 +336,6 @@ public class Employee {
 
     }
 
-    public void DeleteEmployee(EntityManagerFactory emf, Long id) {
-
-        EntityManager em = emf.createEntityManager();
-
-        try {
-
-            em.getTransaction().begin();
-            Employee e = em.find(Employee.class, id);
-            System.out.println("Deleting Employee " + e.getName());
-            em.remove(e);
-            em.getTransaction().commit();
-            System.out.println("Employee " + e.getName() + "was Deleted Succesfully");
-
-        } catch (Exception e) {
-
-            System.out.println(e.getMessage());
-
-            if (em.getTransaction().isActive())
-                em.getTransaction().rollback();
-
-        } finally {
-            em.close();
-        }
-    }
-
     public static void AssignBranchs(String PathCsv, List<Employee> employees, List<Branch> branchs) {
 
         try (BufferedReader br = Files.newBufferedReader(Path.of(PathCsv))) {
@@ -385,7 +378,7 @@ public class Employee {
                     int employeeId = Integer.parseInt(arr[8]);
                     int paymentId = Integer.parseInt(arr[0]);
 
-                    employees.get(employeeId - 1).setPayments(payments.get(paymentId - 1));
+                    employees.get(employeeId - 1).addPayment(payments.get(paymentId - 1));
                 }
 
                 line = br.readLine();
@@ -394,6 +387,789 @@ public class Employee {
             System.out.println("All payments are added to an EMployee");
         } catch (Exception e) {
             System.out.println("I cant find another insult so come in Employee.assignPayments " + e.getMessage());
+        }
+    }
+
+    public void DeleteEmployee(EntityManagerFactory emf, Long id) {
+
+        EntityManager em = emf.createEntityManager();
+
+        try {
+
+            em.getTransaction().begin();
+            Employee e = em.find(Employee.class, id);
+            System.out.println("Deleting Employee " + e.getName());
+            em.remove(e);
+            em.getTransaction().commit();
+            System.out.println("Employee " + e.getName() + "was Deleted Succesfully");
+
+        } catch (Exception e) {
+
+            System.out.println(e.getMessage());
+
+            if (em.getTransaction().isActive())
+                em.getTransaction().rollback();
+
+        } finally {
+            em.close();
+        }
+    }
+
+    public void DeleteEmployeePhone(EntityManagerFactory emf, Long id) {
+
+        EntityManager em = emf.createEntityManager();
+
+        try {
+
+            em.getTransaction().begin();
+            EmployeePhone ep = em.find(EmployeePhone.class, id);
+            System.out.println("Deleting Employee " + ep.getEmployeePhone());
+            Employee e = ep.getEmployee();
+
+            List<EmployeePhone> ephones = e.getPhones();
+
+            for (EmployeePhone p : ephones) {
+                if (p.equals(ep)) {
+                    ephones.remove(p);
+                    break;
+                }
+            }
+            e.setAllPhones(ephones);
+            em.remove(ep);
+            em.getTransaction().commit();
+            System.out.println("Employee " + ep.getEmployeePhone() + "was Deleted Succesfully");
+
+        } catch (Exception e) {
+
+            if (em.getTransaction().isActive())
+                em.getTransaction().rollback();
+            throw e;
+
+        } finally {
+            em.close();
+        }
+    }
+
+    public void DeletePayment(EntityManagerFactory emf, int id) {
+
+        EntityManager em = emf.createEntityManager();
+
+        try {
+
+            em.getTransaction().begin();
+            Payment p = em.find(Payment.class, id);
+            System.out.println("Deleting Payment " + p.getPaymentId());
+            Employee e = p.getEmployee();
+
+            List<Payment> pays = e.getPayments();
+
+            for (Payment a : pays) {
+                if (a.equals(p)) {
+                    pays.remove(a);
+                    break;
+                }
+            }
+            e.setAllPayments(pays);
+            em.remove(p);
+            em.getTransaction().commit();
+            System.out.println("Payment " + p.getPaymentId() + "was Deleted Succesfully");
+
+        } catch (Exception e) {
+            if (em.getTransaction().isActive())
+                em.getTransaction().rollback();
+
+            throw e;
+
+        } finally {
+            em.close();
+        }
+    }
+
+    public void DeleteEvent(EntityManagerFactory emf, Long id) {
+
+        EntityManager em = emf.createEntityManager();
+
+        try {
+
+            em.getTransaction().begin();
+            TrackingEvent p = em.find(TrackingEvent.class, id);
+            System.out.println("Deleting Event " + p.getEventId());
+            Employee e = p.getEmployee();
+
+            List<TrackingEvent> events = e.getTrackingEvents();
+
+            for (TrackingEvent a : events) {
+                if (a.equals(p)) {
+                    events.remove(a);
+                    break;
+                }
+            }
+            e.setAllEvents(events);
+            em.remove(p);
+            em.getTransaction().commit();
+            System.out.println("Payment " + p.getEventId() + "was Deleted Succesfully");
+
+        } catch (Exception e) {
+            if (em.getTransaction().isActive())
+                em.getTransaction().rollback();
+
+            throw e;
+
+        } finally {
+            em.close();
+        }
+    }
+
+    public void DeletePackage(EntityManagerFactory emf, int id) {
+
+        EntityManager em = emf.createEntityManager();
+
+        try {
+
+            em.getTransaction().begin();
+            Package p = em.find(Package.class, id);
+            System.out.println("Deleting Package " + p.getPackage_id());
+            Employee e = p.getEmployee();
+
+            List<Package> packages = e.getPackages();
+
+            for (Package a : packages) {
+                if (a.equals(p)) {
+                    packages.remove(a);
+                    break;
+                }
+            }
+            e.setAllPackages(packages);
+            em.remove(p);
+            em.getTransaction().commit();
+            System.out.println("Package " + p.getPackage_id() + "was Deleted Succesfully");
+
+        } catch (Exception e) {
+            if (em.getTransaction().isActive())
+                em.getTransaction().rollback();
+
+            throw e;
+
+        } finally {
+            em.close();
+        }
+    }
+
+    public void DeleteVehicle(EntityManagerFactory emf, Long id) {
+
+        EntityManager em = emf.createEntityManager();
+
+        try {
+
+            em.getTransaction().begin();
+            Vehicle p = em.find(Vehicle.class, id);
+            System.out.println("Deleting Vehicle " + p.getVehicleId());
+            Employee e = p.getEmployee();
+
+            Vehicle vehicel = e.getVehicle();
+            if (vehicel.getVehicleId().equals(id)) {
+                e.setVehicle(null);
+            }
+            em.remove(p);
+            em.getTransaction().commit();
+            System.out.println("Vehicle " + p.getVehicleId() + "was Deleted Succesfully");
+
+        } catch (Exception e) {
+            if (em.getTransaction().isActive())
+                em.getTransaction().rollback();
+
+            throw e;
+
+        } finally {
+            em.close();
+        }
+    }
+
+    public void UpdateEmployee(EntityManagerFactory emf, Long id, String attribute) {
+
+        Scanner input = new Scanner(System.in);
+
+        EntityManager em = emf.createEntityManager();
+
+        try {
+
+            em.getTransaction().begin();
+            Employee e = em.find(Employee.class, id);
+
+            if (attribute.toLowerCase().equals("first name")) {
+
+                System.out.println("Current first name : " + e.getFirstName());
+
+                while (true) {
+
+                    System.out.println("Do you wish to update it? (yes/no)");
+
+                    String agree = input.next();
+
+                    if (agree.toLowerCase().equals("no")) {
+                        {
+                            em.close();
+                            em.getTransaction().rollback();
+                            return;
+                        }
+                    } else if (agree.toLowerCase().equals("yes")) {
+                        System.out.print(
+                                "What's the first name you want the Employee " + e.getEmployeeID() + " to have : ");
+                        String name = input.next();
+                        e.setFirstName(name);
+                        e.setName(name, e.getLastName());
+                        break;
+                    } else {
+                        System.out.println("UnKnown Input!!");
+                    }
+                }
+
+            } else if (attribute.toLowerCase().equals("last name")) {
+
+                System.out.println("Current last name : " + e.getLastName());
+                while (true) {
+
+                    System.out.println("Do you wish to update it? (yes/no)");
+
+                    String agree = input.next();
+
+                    if (agree.toLowerCase().equals("no")) {
+                        {
+                            em.close();
+                            em.getTransaction().rollback();
+                            return;
+                        }
+                    } else if (agree.toLowerCase().equals("yes")) {
+                        System.out.print(
+                                "What's the last name you want the Employee " + e.getEmployeeID() + " to have : ");
+                        String name = input.next();
+                        e.setLastName(name);
+                        e.setName(e.getFirstName(), name);
+                        break;
+                    } else {
+                        System.out.println("UnKnown Input!!");
+                    }
+                }
+
+            } else if (attribute.toLowerCase().equals("base salary")) {
+
+                System.out.println("Current base salary : " + e.getBaseSalary());
+
+                while (true) {
+
+                    System.out.println("Do you wish to update it? (yes/no)");
+
+                    String agree = input.next();
+
+                    if (agree.toLowerCase().equals("no")) {
+                        {
+                            em.close();
+                            em.getTransaction().rollback();
+                            return;
+                        }
+                    } else if (agree.toLowerCase().equals("yes")) {
+                        System.out.print(
+                                "What's the base salary you want the Employee " + e.getEmployeeID() + " to have : ");
+                        Double base = input.nextDouble();
+                        e.setBaseSalary(base);
+                        e.setTotalSalary(base, e.getBonus());
+                        break;
+                    } else {
+                        System.out.println("UnKnown Input!!");
+                    }
+                }
+
+            } else if (attribute.toLowerCase().equals("bonus")) {
+
+                System.out.println("Current bonus : " + e.getBonus());
+
+                while (true) {
+
+                    System.out.println("Do you wish to update it? (yes/no)");
+
+                    String agree = input.next();
+
+                    if (agree.toLowerCase().equals("no")) {
+                        {
+                            em.close();
+                            em.getTransaction().rollback();
+                            return;
+                        }
+                    } else if (agree.toLowerCase().equals("yes")) {
+                        System.out.print(
+                                "How Much Bonus  do you want the Employee " + e.getEmployeeID() + " to have : ");
+                        Double base = input.nextDouble();
+                        e.setBonus(base);
+                        e.setTotalSalary(e.getBaseSalary(), base);
+                        break;
+                    } else {
+                        System.out.println("UnKnown Input!!");
+                    }
+                }
+
+            } else if (attribute.toLowerCase().equals("email")) {
+
+                System.out.println("Current email : " + e.getEmail());
+
+                while (true) {
+
+                    System.out.println("Do you wish to update it? (yes/no)");
+
+                    String agree = input.next();
+
+                    if (agree.toLowerCase().equals("no")) {
+                        {
+                            em.close();
+                            em.getTransaction().rollback();
+                            return;
+                        }
+                    } else if (agree.toLowerCase().equals("yes")) {
+                        System.out.print(
+                                "Enter the new email you want the Employee " + e.getEmployeeID() + " to have : ");
+                        String base = input.next();
+                        e.setEmail(base);
+                        break;
+                    } else {
+                        System.out.println("UnKnown Input!!");
+                    }
+                }
+
+            } else if (attribute.toLowerCase().equals("license number")) {
+                System.out.println("Current license number : " + e.getFirstName());
+
+                while (true) {
+
+                    System.out.println("Do you wish to update it? (yes/no)");
+
+                    String agree = input.next();
+
+                    if (agree.toLowerCase().equals("no")) {
+
+                        em.close();
+                        em.getTransaction().rollback();
+                        return;
+
+                    } else if (agree.toLowerCase().equals("yes")) {
+                        System.out.print(
+                                "Enter new License No. you want the Employee " + e.getEmployeeID() + " to have : ");
+                        String base = input.next();
+                        e.setLicenseNumber(base);
+                        break;
+                    } else {
+                        System.out.println("UnKnown Input!!");
+                    }
+                }
+            } else if (attribute.toLowerCase().equals("date of birth")) {
+
+                System.out.println("Current date of Birth : " + e.getDateOfBirth());
+
+                while (true) {
+
+                    System.out.println("Do you wish to update it? (yes/no)");
+
+                    String agree = input.next();
+
+                    if (agree.toLowerCase().equals("no")) {
+
+                        em.close();
+                        em.getTransaction().rollback();
+                        return;
+
+                    } else if (agree.toLowerCase().equals("yes")) {
+                        System.out.print(
+                                "What's the new Birth Date you want the Employee " + e.getEmployeeID()
+                                        + " to have \"DD MM YYYY\" : ");
+                        int day = input.nextInt();
+                        int month = input.nextInt();
+                        int year = input.nextInt();
+                        e.setDateOfBirth(day, month, year);
+
+                        break;
+                    } else {
+                        System.out.println("UnKnown Input!!");
+                    }
+                }
+
+            } else if (attribute.toLowerCase().equals("department")) {
+
+                System.out.println("Current department : " + e.getDepartement().getDepartmentName());
+
+                while (true) {
+
+                    System.out.println("Do you wish to update it? (yes/no)");
+
+                    String agree = input.next();
+
+                    if (agree.toLowerCase().equals("no")) {
+
+                        em.close();
+                        em.getTransaction().rollback();
+                        return;
+
+                    } else if (agree.toLowerCase().equals("yes")) {
+                        System.out.print(
+                                "What's the new Department you want the Employee " + e.getEmployeeID()
+                                        + " to work in : \"ID of Department\" ");
+                        Long depId = input.nextLong();
+
+                        try {
+                            Department d = em.find(Department.class, depId);
+                            if (d != null) {
+                                e.setDepartment(d);
+                                System.out.println("Department of employee got updated with no skill issues this time");
+                            } else
+                                System.out.println("NO Such Dep. Exists");
+                        } catch (Exception ex) {
+                            throw ex;
+                        }
+
+                        break;
+
+                    } else {
+                        System.out.println("UnKnown Input!!");
+                    }
+                }
+
+            } else if (attribute.toLowerCase().equals("supervisor")) {
+
+                if (e.getSupervisor() == null) {
+                    System.out.println("Employee " + e.getName() + "Does not have a Supervisor");
+                    em.close();
+                    em.getTransaction().rollback();
+                    return;
+                }
+                System.out.println("Current manager : " + e.getSupervisor().getName());
+
+                while (true) {
+
+                    System.out.println("Do you wish to update it? (yes/no)");
+
+                    String agree = input.next();
+
+                    if (agree.toLowerCase().equals("no")) {
+                        em.close();
+                        em.getTransaction().rollback();
+                        return;
+                    } else if (agree.toLowerCase().equals("yes")) {
+                        System.out.print(
+                                "Who is the new Supervisor " + e.getEmployeeID()
+                                        + " to work in : \"ID of new Manager\" ");
+                        Long depId = input.nextLong();
+                        try {
+                            Employee d = em.find(Employee.class, depId);
+                            if (d != null) {
+                                e.setSupervisor(d);
+                                System.out.println("Manager of employee got updated with no skill issues this time");
+                            } else
+                                System.out.println("No Manager has this ID");
+                        } catch (Exception ex) {
+                            throw ex;
+                        }
+
+                        break;
+
+                    } else {
+                        System.out.println("UnKnown Input!!");
+                    }
+                }
+
+            } else if (attribute.toLowerCase().equals("phone number")) {
+
+                System.out.println("Current Phone Numbers : ");
+                for (EmployeePhone ep : e.getPhones()) {
+                    System.out.println(ep.getEmployeePhone());
+                }
+
+                while (true) {
+
+                    System.out.println("1  : update an existing phone Number ");
+                    System.out.println("2  : delete an existing phone Number");
+                    System.out.println("3  : Add a new Phone Number");
+                    System.out.println("-1 : Exit");
+
+                    int choice = input.nextInt();
+
+                    if (choice == -1) {
+                        em.close();
+                        em.getTransaction().rollback();
+                        return;
+                    }
+                    if (choice == 1) {
+                        while (true) {
+
+                            System.out.print("Enter the phone Number of " + e.getName() + "That you wanna change : ");
+                            String phone = input.next();
+                            Long phoneId = Long.parseLong("0");
+
+                            // nihahahahha => phoneid = 0 didn't work
+                            // and I don't remember how to do *1LL in java
+
+                            boolean isFound = false;
+                            for (EmployeePhone p : e.getPhones()) {
+                                if (p.getEmployeePhone().equals(phone)) {
+                                    phoneId = p.getPhoneId();
+                                    isFound = true;
+                                }
+                            }
+                            if (isFound) {
+                                try {
+                                    e.DeleteEmployeePhone(emf, phoneId);
+                                    String newPhone = input.next();
+                                    EmployeePhone adding = new EmployeePhone();
+                                    adding.setEmployee(e);
+                                    adding.setEmployeePhone(newPhone);
+                                    e.addPhone(adding);
+
+                                } catch (Exception ex) {
+                                    throw ex;
+                                }
+                                break;
+                            } else {
+                                System.out.println("Unknown Number");
+                            }
+                        }
+                        break;
+                    } else if (choice == 2) {
+
+                        System.out.print("Enter the phone Number of " + e.getName() + "That you wanna Delete : ");
+                        System.out.println("if you wanna exit Enter -1");
+                        String phone = input.next();
+                        if (phone.equals("-1")) {
+                            em.close();
+                            em.getTransaction().rollback();
+                            return;
+                        }
+                        Long phoneId = Long.parseLong("0");
+
+                        // nihahahahha => phoneid = 0 didn't work
+                        // and I don't remember how to do *1LL in java
+
+                        boolean isFound = false;
+                        for (EmployeePhone p : e.getPhones()) {
+                            if (p.getEmployeePhone().equals(phone)) {
+                                phoneId = p.getPhoneId();
+                                isFound = true;
+                            }
+                        }
+                        if (isFound) {
+                            try {
+                                e.DeleteEmployeePhone(emf, phoneId);
+                            } catch (Exception ex) {
+                                throw ex;
+                            }
+                            break;
+                        } else {
+                            System.out.println("Unknown Number");
+                        }
+                        break;
+
+                    } else if (choice == 3) {
+
+                        System.out.print("Enter the phone Number of " + e.getName() + "That you wanna change : ");
+                        System.out.println("To exit Enter -1");
+                        String phone = input.next();
+                        if (phone.equals("-1")) {
+                            em.close();
+                            em.getTransaction().rollback();
+                            return;
+                        }
+                        try {
+                            EmployeePhone adding = new EmployeePhone();
+                            adding.setEmployee(e);
+                            adding.setEmployeePhone(phone);
+                            e.addPhone(adding);
+
+                        } catch (Exception ex) {
+                            throw ex;
+                        }
+                        break;
+                    } else {
+                        System.out.println("UnKnown Input!!");
+                    }
+                }
+
+            } else if (attribute.toLowerCase().equals("payment")) {
+
+                System.out.println("Current payments that Employee : " + e.getName() + "is Respnsable for are : ");
+                for (Payment p : e.getPayments()) {
+                    System.out.println(p.getPaymentId());
+                }
+
+                while (true) {
+
+                    System.out.println("1 : delete a payment");
+                    System.out.println("I won't let update or add a payment cause this is a lot of work");
+                    System.out.println("to exit enter -1");
+                    int agree = input.nextInt();
+                    if (agree == -1) {
+                        em.close();
+                        em.getTransaction().rollback();
+                        return;
+                    }
+                    if (agree == 1) {
+                        System.out.print("Enter payment ID to delete : ");
+                        int num = input.nextInt();
+                        for (Payment x : e.getPayments()) {
+                            if (x.getPaymentId().equals(num)) {
+                                e.DeletePayment(emf, num);
+                                break;
+                            }
+                        }
+                        break;
+                    } else {
+                        System.out.println("UnKnown Input!!");
+                    }
+                }
+
+            } else if (attribute.toLowerCase().equals("tracking event")) {
+
+                System.out.println("Current events that Employee : " + e.getName() + "is Respnsable for are : ");
+                for (TrackingEvent p : e.getTrackingEvents()) {
+                    System.out.println(p.getEventId());
+                }
+
+                while (true) {
+
+                    System.out.println("1 : delete an Event");
+                    System.out.println("I won't let update or add the event cause this is a lot of work");
+                    System.out.println("to exit enter -1");
+                    int agree = input.nextInt();
+                    if (agree == -1) {
+                        em.close();
+                        em.getTransaction().rollback();
+                        return;
+                    }
+                    if (agree == 1) {
+                        System.out.print("Enter Event ID to delete : ");
+                        Long num = input.nextLong();
+                        for (TrackingEvent t : e.getTrackingEvents()) {
+                            if (t.getEventId().equals(num)) {
+                                e.DeleteEvent(emf, num);
+                                break;
+                            }
+                        }
+                        break;
+                    } else {
+                        System.out.println("UnKnown Input!!");
+                    }
+                }
+
+            } else if (attribute.toLowerCase().equals("package")) {
+
+                System.out.println("Current packages that Employee : " + e.getName() + "is Respnsable for are : ");
+                for (Package p : e.getPackages()) {
+                    System.out.println(p.getPackage_id());
+                }
+
+                while (true) {
+
+                    System.out.println("1 : delete an Package");
+                    System.out.println("I won't let update or add a package cause this is a lot of work");
+                    System.out.println("to exit enter -1");
+                    int agree = input.nextInt();
+                    if (agree == -1) {
+                        em.close();
+                        em.getTransaction().rollback();
+                        return;
+                    }
+                    if (agree == 1) {
+                        System.out.print("Enter Package ID to delete : ");
+                        int num = input.nextInt();
+                        for (Package x : e.getPackages()) {
+                            if (x.getPackage_id().equals(num))
+                                e.DeletePackage(emf, num);
+                        }
+                        break;
+                    } else {
+                        System.out.println("UnKnown Input!!");
+                    }
+                }
+
+            } else if (attribute.toLowerCase().equals("vehicle")) {
+
+                System.out.println("Current Vehicle that Employee : " + e.getName() + "is Respnsable for is : ");
+                System.out.println(e.getVehicle().getVehicleId());
+
+                while (true) {
+
+                    System.out.println("1 : delete an Vehicle");
+                    System.out.println("I won't let update or add a Vehicle cause this is a lot of work");
+                    System.out.println("to exit enter -1");
+                    int agree = input.nextInt();
+                    if (agree == -1) {
+                        em.close();
+                        em.getTransaction().rollback();
+                        return;
+                    }
+                    if (agree == 1) {
+                        System.out.print("Enter Vehicle ID to delete : ");
+                        Long num = input.nextLong();
+                        e.DeleteVehicle(emf, num);
+                        break;
+                    } else {
+                        System.out.println("UnKnown Input!!");
+                    }
+                }
+
+            } else if (attribute.toLowerCase().equals("branch")) {
+                System.out.println("Current branch : " + e.getBranch().getBranchName());
+
+                while (true) {
+
+                    System.out.println("Do you wish to update it? (yes/no)");
+
+                    String agree = input.next();
+
+                    if (agree.toLowerCase().equals("no")) {
+                        {
+                            em.close();
+                            em.getTransaction().rollback();
+                            return;
+                        }
+                    } else if (agree.toLowerCase().equals("yes")) {
+                        System.out.print(
+                                "What's the new Branch you want the Employee " + e.getEmployeeID()
+                                        + " to work in : \"ID of Department\" ");
+                        Long depId = input.nextLong();
+
+                        try {
+                            Branch d = em.find(Branch.class, depId);
+                            if (d != null) {
+                                e.setBranch(d);
+                                System.out.println("Branch of employee got updated with no skill issues this time");
+                            } else
+                                System.out.println("NO such Branch exists");
+                        } catch (Exception ex) {
+                            throw ex;
+                        }
+                        break;
+
+                    } else {
+                        System.out.println("UnKnown Input!!");
+                    }
+                }
+            } else {
+                System.out.println("Unknown attribute of Employee");
+            }
+
+            em.getTransaction().commit();
+            System.out.println("Employee " + e.getName() + " got his " + attribute + " Updated");
+
+        } catch (
+
+        Exception e) {
+
+            System.out.println("I'm A single exception inside the Delete Employee Function");
+            System.out.println(e.getMessage());
+            System.out.println(e.getCause());
+            System.out.println(e.getStackTrace());
+            System.out.println("Exception all info has been laid to Zeyad ==> Good Luck Debbuging :)");
+
+            if (em.getTransaction().isActive())
+                em.getTransaction().rollback();
+
+        } finally {
+            em.close();
         }
     }
 

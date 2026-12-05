@@ -87,7 +87,20 @@ public class Main {
         // EntityManager em = emf.createEntityManager();
 
         // try {
+
         // em.getTransaction().begin();
+
+        // for (Branch b : branchs)
+        // em.persist(b);
+
+        // for (BranchPhone bp : branchPhones)
+        // em.persist(bp);
+
+        // for (BranchService bs : branchServices)
+        // em.persist(bs);
+
+        // for (Customer c : customers)
+        // em.persist(c);
 
         // for (Department d : departments)
         // em.persist(d);
@@ -95,20 +108,29 @@ public class Main {
         // for (Employee e : employees)
         // em.persist(e);
 
-        // for (EmployeePhone p : employeePhones)
+        // for (EmployeePhone ep : employeePhones)
+        // em.persist(ep);
+
+        // for (Package p : packages)
+        // em.persist(p);
+
+        // for (Payment p : payments)
         // em.persist(p);
 
         // for (Service s : services)
         // em.persist(s);
 
-        // for (Payment p : payments)
-        // em.persist(p);
+        // for (TrackingEvent t : trackingEvents)
+        // em.persist(t);
+
+        // for (Vehicle v : vehicles)
+        // em.persist(v);
 
         // em.getTransaction().commit();
 
         // } catch (Exception ex) {
 
-        // System.out.println(ex.getMessage());
+        // System.out.println("Skill Issues :x " + ex.getMessage());
 
         // if (em.getTransaction().isActive())
         // em.getTransaction().rollback();
@@ -116,6 +138,7 @@ public class Main {
         // } finally {
         // em.close();
         // }
+        // emf.close();
     }
 
     static void TestEmployee(List<Employee> employees) {

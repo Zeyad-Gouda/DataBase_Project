@@ -42,6 +42,10 @@ public class EmployeePhone {
         this.employee = e;
     }
 
+    public Long getPhoneId() {
+        return this.phoneID;
+    }
+
     public static List<EmployeePhone> ReadEmployeesPhonesFromCSV(String CSVPath, List<Employee> employees) {
 
         List<EmployeePhone> Phones = new ArrayList<>();
