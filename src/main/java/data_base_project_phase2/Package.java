@@ -26,7 +26,7 @@ public class Package {
     @Column(name = "package_tracking_number", nullable = false, unique = true)
     private Long package_tracking_number;
 
-    @Column(name = "package_weight", precision = 10, scale = 2, nullable = false)
+    @Column(name = "package_weight", nullable = false)
     private Double package_weight;
 
     @Column(name = "package_dimensions", length = 50)
@@ -35,7 +35,7 @@ public class Package {
     @Column(name = "package_type", length = 50, nullable = false)
     private String package_type;
 
-    @Column(name = "package_price", precision = 10, scale = 2)
+    @Column(name = "package_price")
     private Double package_price;
 
     @Column(name = "package_status", length = 50, nullable = false)

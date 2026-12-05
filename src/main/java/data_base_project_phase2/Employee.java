@@ -1170,6 +1170,7 @@ public class Employee {
 
         } finally {
             em.close();
+            input.close();
         }
     }
 

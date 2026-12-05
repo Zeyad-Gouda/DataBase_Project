@@ -31,7 +31,7 @@ public class Vehicle {
     @Column(name = "vehicle_status", nullable = false, length = 500)
     private String vehicleStatus;
 
-    @Column(name = "capacity_weight", precision = 10, scale = 2)
+    @Column(name = "capacity_weight")
     private Double capacityWeight;
 
     @ManyToOne

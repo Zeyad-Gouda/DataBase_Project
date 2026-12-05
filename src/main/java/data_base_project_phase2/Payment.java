@@ -27,12 +27,12 @@ public class Payment {
     @Column(name = "payment_method", length = 50)
     private String paymentMethod;
 
-    @Column(name = "base_amount", precision = 10, scale = 2, nullable = false)
+    @Column(name = "base_amount", nullable = false)
     private double baseAmount;
-    @Column(name = "discount_amount", precision = 10, scale = 2, nullable = false)
+    @Column(name = "discount_amount", nullable = false)
     private double discountAmount;
 
-    @Column(name = "total_amount", precision = 10, scale = 2, insertable = false, updatable = false)
+    @Column(name = "total_amount", insertable = false, updatable = false)
     private double totalAmount;
 
     @OneToOne

@@ -1,14 +1,14 @@
 package data_base_project_phase2;
 
 import java.util.List;
-// import jakarta.persistence.EntityManager;
-// import jakarta.persistence.EntityManagerFactory;
-// import jakarta.persistence.Persistence;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.EntityManagerFactory;
+import jakarta.persistence.Persistence;
 
 public class Main {
     public static void main(String[] args) {
 
-        // EntityManagerFactory emf = Persistence.createEntityManagerFactory("PU");
+        EntityManagerFactory emf = Persistence.createEntityManagerFactory("PU");
 
         System.out.println("Started ");
 
@@ -74,71 +74,71 @@ public class Main {
 
         Package.AssignEveryThingCauseIamTiered(employees, vehicles, branchs, services, packages, Packagepath);
 
-        TestEmployee(employees);
-        TestService(services);
-        TestPayment(payments);
-        TestBranch(branchs);
-        TestTrackingEvent(trackingEvents);
-        TestDepartment(departments);
-        TetsVehivles(vehicles);
-        Testpackage(packages);
-        TetsCustomer(customers);
+        // TestEmployee(employees);
+        // TestService(services);
+        // TestPayment(payments);
+        // TestBranch(branchs);
+        // TestTrackingEvent(trackingEvents);
+        // TestDepartment(departments);
+        // TetsVehivles(vehicles);
+        // Testpackage(packages);
+        // TetsCustomer(customers);
 
-        // EntityManager em = emf.createEntityManager();
+        EntityManager em = emf.createEntityManager();
 
-        // try {
+        try {
 
-        // em.getTransaction().begin();
+            em.getTransaction().begin();
 
-        // for (Branch b : branchs)
-        // em.persist(b);
+            for (Service s : services)
+                em.persist(s);
 
-        // for (BranchPhone bp : branchPhones)
-        // em.persist(bp);
+            for (Branch b : branchs)
+                em.persist(b);
 
-        // for (BranchService bs : branchServices)
-        // em.persist(bs);
+            for (Department d : departments)
+                em.persist(d);
 
-        // for (Customer c : customers)
-        // em.persist(c);
+            for (Employee e : employees)
+                em.persist(e);
 
-        // for (Department d : departments)
-        // em.persist(d);
+            for (EmployeePhone ep : employeePhones)
+                em.persist(ep);
 
-        // for (Employee e : employees)
-        // em.persist(e);
+            for (Vehicle v : vehicles)
+                em.persist(v);
 
-        // for (EmployeePhone ep : employeePhones)
-        // em.persist(ep);
+            for (Customer c : customers)
+                em.persist(c);
 
-        // for (Package p : packages)
-        // em.persist(p);
+            for (BranchService bs : branchServices)
+                em.persist(bs);
 
-        // for (Payment p : payments)
-        // em.persist(p);
+            for (BranchPhone bp : branchPhones)
+                em.persist(bp);
 
-        // for (Service s : services)
-        // em.persist(s);
+            for (Package p : packages)
+                em.persist(p);
 
-        // for (TrackingEvent t : trackingEvents)
-        // em.persist(t);
+            for (Payment p : payments)
+                em.persist(p);
 
-        // for (Vehicle v : vehicles)
-        // em.persist(v);
+            for (TrackingEvent t : trackingEvents)
+                em.persist(t);
 
-        // em.getTransaction().commit();
+            em.getTransaction().commit();
 
-        // } catch (Exception ex) {
+        } catch (Exception ex) {
 
-        // System.out.println("Skill Issues :x " + ex.getMessage());
+            System.out.println("Skill Issues :x " + ex.getMessage());
 
-        // if (em.getTransaction().isActive())
-        // em.getTransaction().rollback();
+            if (em.getTransaction().isActive())
+                em.getTransaction().rollback();
 
-        // } finally {
-        // em.close();
-        // }
-        // emf.close();
+        } finally {
+            em.close();
+        }
+        emf.close();
     }
 
     static void TestEmployee(List<Employee> employees) {
