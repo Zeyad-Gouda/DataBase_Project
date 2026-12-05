@@ -585,9 +585,7 @@ public class Employee {
         }
     }
 
-    public void UpdateEmployee(EntityManagerFactory emf, Long id, String attribute) {
-
-        Scanner input = new Scanner(System.in);
+    public static void UpdateEmployee(EntityManagerFactory emf, Long id, String attribute, Scanner input) {
 
         EntityManager em = emf.createEntityManager();
 
@@ -1170,7 +1168,6 @@ public class Employee {
 
         } finally {
             em.close();
-            input.close();
         }
     }
 
