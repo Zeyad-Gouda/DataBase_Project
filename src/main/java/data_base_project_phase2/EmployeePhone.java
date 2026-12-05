@@ -19,7 +19,7 @@ public class EmployeePhone {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long phoneID;
 
-    @ManyToOne(optional = false)
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = "employee_id", nullable = false)
     private Employee employee;
 

@@ -34,7 +34,7 @@ public class Branch {
     @Column(name = "branch_email")
     private String BranchEmail;
 
-    @OneToOne
+    @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "manager_id", unique = true)
     private Employee Manager;
 

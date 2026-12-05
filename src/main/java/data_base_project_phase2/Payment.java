@@ -35,17 +35,17 @@ public class Payment {
     @Column(name = "total_amount", insertable = false, updatable = false)
     private double totalAmount;
 
-    @OneToOne
+    @OneToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "package_id", unique = true)
     private Package package1;
 
     // relations
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "customer_id", nullable = false)
     private Customer customer;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "employee_id", nullable = false)
     private Employee employee;
 
@@ -111,6 +111,10 @@ public class Payment {
         return totalAmount;
     }
 
+    public void setTotalAmount() {
+        this.totalAmount = this.getBaseAmount() - this.getDiscountAmount();
+    }
+
     public Customer getCustomer() {
         return customer;
     }
@@ -165,6 +169,8 @@ public class Payment {
                     p.setBaseAmount(Double.parseDouble(l[4]));
                 if (!l[5].isBlank())
                     p.setDiscountAmount(Double.parseDouble(l[5]));
+                if (!l[4].isBlank() && !l[5].isBlank())
+                    p.setTotalAmount();
 
                 payments.add(p);
 

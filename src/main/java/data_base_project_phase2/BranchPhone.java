@@ -19,7 +19,7 @@ public class BranchPhone {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long phoneID;
 
-    @ManyToOne(optional = false)
+    @ManyToOne(optional = false, fetch = FetchType.LAZY)
     @JoinColumn(name = "branch_id", nullable = false)
     private Branch branch;
 
