@@ -390,7 +390,7 @@ public class Employee {
         }
     }
 
-    public void DeleteEmployee(EntityManagerFactory emf, Long id) {
+    public static void DeleteEmployee(EntityManagerFactory emf, Long id) {
 
         EntityManager em = emf.createEntityManager();
 
