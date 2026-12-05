@@ -35,16 +35,15 @@ public class Payment {
     @Column(name = "total_amount", precision = 10, scale = 2, insertable = false, updatable = false)
     private double totalAmount;
 
-    @OneToOne(mappedBy = "package", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToOne
+    @JoinColumn(name = "package_id", unique = true)
     private Package package1;
 
     // relations
 
-    // TODO : uncomment when Class Customer is Created
-
-    // @ManyToOne
-    // @JoinColumn(name = "customer_id", nullable = false)
-    // private Customer customer;
+    @ManyToOne
+    @JoinColumn(name = "customer_id", nullable = false)
+    private Customer customer;
 
     @ManyToOne
     @JoinColumn(name = "employee_id", nullable = false)
@@ -112,10 +111,13 @@ public class Payment {
         return totalAmount;
     }
 
-    // TODO : Uncomment when Class Customer is Created
+    public Customer getCustomer() {
+        return customer;
+    }
 
-    // public customer getCustomer() { return Customer; }
-    // public void setCustomer(customer Customer) { this.Customer = Customer; }
+    public void setCustomer(Customer customer) {
+        this.customer = customer;
+    }
 
     public Package getPackage() {
         return package1;
@@ -123,6 +125,7 @@ public class Payment {
 
     public void setPackage(Package package1) {
         this.package1 = package1;
+        package1.setPayment(this);
     }
 
     public static List<Payment> ReadPaymentFromCSV(String CSVPath) {
@@ -162,9 +165,6 @@ public class Payment {
                     p.setBaseAmount(Double.parseDouble(l[4]));
                 if (!l[5].isBlank())
                     p.setDiscountAmount(Double.parseDouble(l[5]));
-
-                // TODO : Set Customer in a diff function after Loading them,
-                // Waiting for the classes to be created
 
                 payments.add(p);
 

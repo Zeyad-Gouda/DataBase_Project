@@ -8,7 +8,7 @@ import java.nio.file.Path;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "departements")
+@Table(name = "departments")
 
 public class Department {
 
@@ -25,10 +25,11 @@ public class Department {
     @JoinColumn(name = "manager_id")
     private Employee Manager;
 
-    @Column(name = "branch_id")
+    @ManyToOne
+    @JoinColumn(name = "branch_id")
     private Branch branch;
 
-    @OneToMany(mappedBy = "departments", cascade = CascadeType.PERSIST, orphanRemoval = false)
+    @OneToMany(mappedBy = "Department", cascade = CascadeType.PERSIST, orphanRemoval = false)
     private List<Employee> employees = new ArrayList<>();
 
     public Employee getManager() {

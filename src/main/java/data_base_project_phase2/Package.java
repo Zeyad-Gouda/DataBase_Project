@@ -49,9 +49,9 @@ public class Package {
 
     /// package relations
 
-    // @ManyToOne
-    // @JoinColumn(name = "customer_id" , nullable = false )
-    // private Customer customer_id;
+    @ManyToOne
+    @JoinColumn(name = "customer_id", nullable = false)
+    private Customer customer;
 
     @ManyToOne
     @JoinColumn(name = "employee_id")
@@ -69,10 +69,10 @@ public class Package {
     @JoinColumn(name = "service_id", nullable = false)
     private Service service;
 
-    @OneToMany(mappedBy = "package", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "package1", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<TrackingEvent> trackingEvents = new ArrayList<>();
 
-    @OneToOne(mappedBy = "package", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToOne(mappedBy = "package1", cascade = CascadeType.ALL, orphanRemoval = true)
     private Payment payment;
 
     //// getter and setter
@@ -149,14 +149,13 @@ public class Package {
         this.package_estimated_date = LocalDate.of(year, month, day);
     }
 
-    // public Customer getCustomer() {
-    // return customer;
-    // }
+    public Customer getCustomer() {
+        return customer;
+    }
 
-    // public void setCustomer(Customer customer) {
-    // this.customer = customer;
-    // }
-    // TODO : UnComment when Customer Created
+    public void setCustomer(Customer customer) {
+        this.customer = customer;
+    }
 
     public Employee getEmployee() {
         return employee;
@@ -255,8 +254,6 @@ public class Package {
                 int day2 = Integer.parseInt(d2[1]);
                 package1.setPackage_estimated_date(year2, month2, day2);
 
-                // TODO : Customer
-
                 packages.add(package1);
 
                 line = br.readLine();
@@ -284,7 +281,6 @@ public class Package {
 
                 int packageid = Integer.parseInt(s[0]);
 
-                // TODO : Add Customer
                 if (11 < s.length && !s[11].isBlank()) {
                     int employeeID = Integer.parseInt(s[11]);
                     employees.get(employeeID - 1).addPackage(packages.get(packageid - 1));

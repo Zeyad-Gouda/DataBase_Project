@@ -47,6 +47,10 @@ public class Service {
         this.insuranceIncluded = insuranceIncluded;
     }
 
+    public Service() {
+
+    }
+
     public void addPackage(Package pkg) {
         packages.add(pkg);
         pkg.setService(this);

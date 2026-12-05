@@ -12,7 +12,7 @@ import jakarta.persistence.*;
         @UniqueConstraint(columnNames = { "branch_id", "branch_phone" })
 })
 
-class BranchPhone {
+public class BranchPhone {
 
     @Id
     @Column(name = "ID")

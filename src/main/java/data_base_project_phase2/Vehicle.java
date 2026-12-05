@@ -39,10 +39,10 @@ public class Vehicle {
     private Branch branch;
 
     @OneToOne
-    @JoinColumn(name = "employee_id", nullable = true, foreignKey = @ForeignKey(name = "fk_vehicle_employee"))
+    @JoinColumn(name = "employee_id", nullable = true, unique = true, foreignKey = @ForeignKey(name = "fk_vehicle_employee"))
     private Employee driver;
 
-    @OneToMany(mappedBy = "vehicle", cascade = CascadeType.ALL, orphanRemoval = false)
+    @OneToMany(mappedBy = "vehicle")
     private List<Package> packages = new ArrayList<>();
 
     public List<Package> getPackages() {

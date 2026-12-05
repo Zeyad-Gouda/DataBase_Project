@@ -11,7 +11,6 @@ import java.time.LocalDate;
 @Entity
 @Table(name = "employees", indexes = {
         @Index(name = "idx_employee_department", columnList = "department_id"),
-        @Index(name = "idx_employee_payment", columnList = "payment_id"),
         @Index(name = "idx_employee_branch", columnList = "branch_id")
 
 })
@@ -52,19 +51,20 @@ public class Employee {
     @JoinColumn(name = "supervisor_id")
     private Employee Supervisor;
 
-    @OneToMany(mappedBy = "employees", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "employee", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<EmployeePhone> EmployeePhoneNumbers = new ArrayList<>();
 
-    @OneToMany(mappedBy = "employees", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "employee")
     private List<Payment> Payments = new ArrayList<>();
 
-    @OneToMany(mappedBy = "employees", cascade = CascadeType.ALL, orphanRemoval = false)
+    @OneToMany(mappedBy = "employee")
     private List<TrackingEvent> trackingEvents = new ArrayList<>();
 
-    @OneToMany(mappedBy = "employees", cascade = CascadeType.ALL, orphanRemoval = true)
+    @OneToMany(mappedBy = "employee")
     private List<Package> packages = new ArrayList<>();
 
     @OneToOne
+    @JoinColumn(name = "vehicle_id", unique = true)
     private Vehicle vehicle;
 
     @ManyToOne

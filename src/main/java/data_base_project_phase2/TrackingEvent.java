@@ -28,13 +28,13 @@ public class TrackingEvent {
     @Column(nullable = false, name = "location", length = 50)
     private String location;
 
-    @Column(name = "eventdate")
+    @Column(name = "event_date")
     private LocalDate eventdate;
 
-    @Column(name = "startdate")
+    @Column(name = "start_time")
     private LocalTime startTime;
 
-    @Column(name = "enddate")
+    @Column(name = "end_time")
     private LocalTime endTime;
 
     @Column(name = "notes", length = 400)
@@ -262,7 +262,6 @@ public class TrackingEvent {
                 int trackingEventid = Integer.parseInt(s[0]);
 
                 trackingEvents.get(trackingEventid - 1).setPackage(packages.get(packageid - 1));
-                packages.get(packageid - 1).addTrackingEvent(trackingEvents.get(trackingEventid - 1));
 
                 line = br.readLine();
             }

@@ -44,7 +44,7 @@ public class Branch {
     @OneToMany(mappedBy = "branch")
     private List<BranchService> services = new ArrayList<>();
 
-    @OneToMany(mappedBy = "branch", cascade = CascadeType.ALL, orphanRemoval = false)
+    @OneToMany(mappedBy = "branch")
     private List<Package> packages = new ArrayList<>();
 
     public List<Package> getPackages() {

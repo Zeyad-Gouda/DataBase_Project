@@ -23,6 +23,8 @@ public class Main {
         String BranchServicePath = "csv\\offered_at.csv";
         String VehiclePath = "csv\\vehicle.csv";
         String Packagepath = "csv\\package.csv";
+        String CustomerPath = "csv\\customer.csv";
+        String CustomerPhonePath = "csv\\customer_phone.csv";
 
         List<Department> departments = Department.ReadAllDepartments(DepartmentPath);
 
@@ -41,6 +43,8 @@ public class Main {
                 services);
 
         List<Vehicle> vehicles = Vehicle.ReadVehicleFromCSV(VehiclePath);
+
+        List<Customer> customers = Customer.ReadPackageFromCSV(CustomerPath);
 
         List<Package> packages = Package.ReadPackageFromCSV(Packagepath);
 
@@ -64,6 +68,10 @@ public class Main {
 
         TrackingEvent.AddPackage(TrackingEventPath, packages, trackingEvents);
 
+        Customer.AssignPackage(Packagepath, customers, packages);
+        Customer.AssignPayment(PaymentPath, customers, payments);
+        Customer.ReadCustomersPhoneNo(CustomerPhonePath, customers);
+
         Package.AssignEveryThingCauseIamTiered(employees, vehicles, branchs, services, packages, Packagepath);
 
         TestEmployee(employees);
@@ -74,6 +82,7 @@ public class Main {
         TestDepartment(departments);
         TetsVehivles(vehicles);
         Testpackage(packages);
+        TetsCustomer(customers);
 
         // EntityManager em = emf.createEntityManager();
 
@@ -184,7 +193,7 @@ public class Main {
 
     static void TestService(List<Service> services) {
 
-        Service s = services.get(0);
+        Service s = services.get(4);
         System.out.println("Service\n");
         System.out.println("ID\t\t\t" + s.getServiceId());
         System.out.println("ServiceName\t\t" + s.getServiceName());
@@ -223,7 +232,10 @@ public class Main {
         System.out.println("Method\t\t\t" + p.getPaymentMethod());
         System.out.println("BaseAmount\t\t" + p.getBaseAmount());
         System.out.println("DiscountAmount\t\t" + p.getDiscountAmount());
-        // Customer
+        if (p.getCustomer() != null) {
+            String name = p.getCustomer().getFirstName() + " " + p.getCustomer().getLastName();
+            System.out.println("Customr\t\t" + name);
+        }
         if (p.getPackage() != null)
             System.out.println("Package\t\t\t" + p.getPackage().getPackage_id());
         if (p.getEmployee() != null)
@@ -366,6 +378,43 @@ public class Main {
         if (p.getBranch() != null)
             System.out.println("Bracnh\t\t" + p.getBranch().getBranchName());
         System.out.println();
+        if (p.getCustomer() != null) {
+            String name = p.getCustomer().getFirstName() + " " + p.getCustomer().getLastName();
+            System.out.println("Customer : " + name);
+        }
+        System.out.println();
         System.out.println();
     }
+
+    public static void TetsCustomer(List<Customer> customers) {
+
+        Customer c = customers.get(0);
+
+        System.out.println("Customer");
+        System.out.println();
+        System.out.println("ID\t\t" + c.getCustomerID());
+        System.out.println("Name\t\t" + c.getFirstName() + " " + c.getLastName());
+        System.out.println("Email\t\t" + c.getEmail());
+        System.out.println("Street\t\t" + c.getStreet());
+        System.out.println("city\t\t" + c.getCity());
+        System.out.println("Govenorate\t" + c.getGovernorate());
+        System.out.println("PostalCode\t" + c.getPostalCode());
+        System.out.println("Phone :");
+        for (String p : c.getPhoneNumbers()) {
+            System.out.print(p + "\t");
+        }
+        System.out.println();
+        System.out.println("Packages : ");
+        for (Package p : c.getPackages()) {
+            System.out.print(p.getPackage_id() + "\t");
+        }
+        System.out.println();
+        System.out.println("Payments : ");
+        for (Payment p : c.getPayments()) {
+            System.out.print(p.getPaymentId() + "\t");
+        }
+        System.out.println();
+        System.out.println();
+    }
+
 }

@@ -1,13 +1,13 @@
 branch_id,branch_name,opening_hours,branch_street,branch_city,postal_code,branch_email,manager_id
-1,Cairo - Nasr City HQ,Sun-Thu 08:00-20:00,"25 Abbas El Akkad St - Nasr City",Cairo,11765,nasrcity@nile-express.example,2
-2,Cairo - Maadi,Sun-Thu 08:00-20:00,"9 Road 9 - Maadi",Cairo,11431,maadi@nile-express.example,3
-3,Giza - Dokki,Sun-Thu 08:00-20:00,"34 Tahrir St - Dokki",Giza,12311,dokki@nile-express.example,4
-4,Giza - 6th of October,Sun-Thu 08:30-17:30,"Central Axis - 6th of October City",Giza,12573,october@nile-express.example,5
-5,Alexandria - Smouha,Sat-Thu 08:00-20:00,"12 Victor Emmanuel Sq - Smouha",Alexandria,21615,alex@nile-express.example,6
-6,Tanta Branch,Sat-Thu 08:00-19:00,"El Geish St - Tanta",Tanta,31511,tanta@nile-express.example,7
-7,Mansoura Branch,Sat-Thu 08:00-19:00,"El Gomhoria St - Mansoura",Mansoura,35511,mansoura@nile-express.example,8
-8,Port Said Branch,Sun-Thu 08:30-17:30,"Palestine St - Port Said",Port Said,42511,portsaid@nile-express.example,9
-9,Suez Branch,Sun-Thu 08:30-17:30,"El Geish St - Suez",Suez,43511,suez@nile-express.example,10
-10,Zagazig Branch,Sun-Thu 08:30-17:30,"Saad Zaghloul St - Zagazig",Zagazig,44511,zagazig@nile-express.example,11
-11,Asyut Branch,Sun-Thu 08:30-17:30,"El Nasr St - Asyut",Asyut,71511,asyut@nile-express.example,12
-12,Luxor Branch,Sun-Thu 08:30-17:30,"Television St - Luxor",Luxor,85511,luxor@nile-express.example,13
+1,Cairo - Nasr City HQ,Sun-Thu 08:00-20:00,25 Abbas El Akkad St - Nasr City,Cairo,11765,nasrcity@nile-express.example,2
+2,Cairo - Maadi,Sun-Thu 08:00-20:00,9 Road 9 - Maadi,Cairo,11431,maadi@nile-express.example,3
+3,Giza - Dokki,Sun-Thu 08:00-20:00,34 Tahrir St - Dokki,Giza,12311,dokki@nile-express.example,4
+4,Giza - 6th of October,Sun-Thu 08:30-17:30,Central Axis - 6th of October City,Giza,12573,october@nile-express.example,5
+5,Alexandria - Smouha,Sat-Thu 08:00-20:00,12 Victor Emmanuel Sq - Smouha,Alexandria,21615,alex@nile-express.example,6
+6,Tanta Branch,Sat-Thu 08:00-19:00,El Geish St - Tanta,Tanta,31511,tanta@nile-express.example,7
+7,Mansoura Branch,Sat-Thu 08:00-19:00,El Gomhoria St - Mansoura,Mansoura,35511,mansoura@nile-express.example,8
+8,Port Said Branch,Sun-Thu 08:30-17:30,Palestine St - Port Said,Port Said,42511,portsaid@nile-express.example,9
+9,Suez Branch,Sun-Thu 08:30-17:30,El Geish St - Suez,Suez,43511,suez@nile-express.example,10
+10,Zagazig Branch,Sun-Thu 08:30-17:30,Saad Zaghloul St - Zagazig,Zagazig,44511,zagazig@nile-express.example,11
+11,Asyut Branch,Sun-Thu 08:30-17:30,El Nasr St - Asyut,Asyut,71511,asyut@nile-express.example,12
+12,Luxor Branch,Sun-Thu 08:30-17:30,Television St - Luxor,Luxor,85511,luxor@nile-express.example,13
