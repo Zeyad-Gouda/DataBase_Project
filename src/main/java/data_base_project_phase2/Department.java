@@ -21,11 +21,11 @@ public class Department {
 
     // ============= Passed from another Class ==========
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     @JoinColumn(name = "manager_id")
     private Employee Manager;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     @JoinColumn(name = "branch_id")
     private Branch branch;
 

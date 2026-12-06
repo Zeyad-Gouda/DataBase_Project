@@ -34,11 +34,11 @@ public class Vehicle {
     @Column(name = "capacity_weight")
     private Double capacityWeight;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     @JoinColumn(name = "branch_id", nullable = true, foreignKey = @ForeignKey(name = "fk_vehicle_branch"))
     private Branch branch;
 
-    @OneToOne(fetch = FetchType.LAZY)
+    @OneToOne
     @JoinColumn(name = "employee_id", nullable = true, unique = true, foreignKey = @ForeignKey(name = "fk_vehicle_employee"))
     private Employee driver;
 

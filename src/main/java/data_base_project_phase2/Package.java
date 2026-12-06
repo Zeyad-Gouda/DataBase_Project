@@ -49,30 +49,30 @@ public class Package {
 
     /// package relations
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     @JoinColumn(name = "customer_id", nullable = false)
     private Customer customer;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     @JoinColumn(name = "employee_id")
     private Employee employee;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     @JoinColumn(name = "vehicle_id")
     private Vehicle vehicle;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     @JoinColumn(name = "branch_id")
     private Branch branch;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     @JoinColumn(name = "service_id", nullable = false)
     private Service service;
 
     @OneToMany(mappedBy = "package1", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<TrackingEvent> trackingEvents = new ArrayList<>();
 
-    @OneToOne(mappedBy = "package1", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @OneToOne(mappedBy = "package1", cascade = CascadeType.ALL, orphanRemoval = true)
     private Payment payment;
 
     //// getter and setter

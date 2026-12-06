@@ -45,11 +45,11 @@ public class Employee {
     @Column(name = "date_of_birth", nullable = false)
     private LocalDate DateOfBirth;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     @JoinColumn(name = "department_id")
     private Department Department;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     @JoinColumn(name = "supervisor_id")
     private Employee Supervisor;
 
@@ -65,11 +65,11 @@ public class Employee {
     @OneToMany(mappedBy = "employee")
     private List<Package> packages = new ArrayList<>();
 
-    @OneToOne(fetch = FetchType.LAZY)
+    @OneToOne
     @JoinColumn(name = "vehicle_id", unique = true)
     private Vehicle vehicle;
 
-    @ManyToOne(fetch = FetchType.LAZY)
+    @ManyToOne
     @JoinColumn(name = "branch_id")
     private Branch branch;
 
@@ -390,7 +390,7 @@ public class Employee {
         }
     }
 
-    public static void DeleteEmployee(EntityManagerFactory emf, Long id) {
+    public void DeleteEmployee(EntityManagerFactory emf, Long id) {
 
         EntityManager em = emf.createEntityManager();
 
@@ -594,7 +594,7 @@ public class Employee {
             em.getTransaction().begin();
             Employee e = em.find(Employee.class, id);
 
-            if (attribute.toLowerCase().equals("first_name")) {
+            if (attribute.toLowerCase().equals("first name")) {
 
                 System.out.println("Current first name : " + e.getFirstName());
 
@@ -622,7 +622,7 @@ public class Employee {
                     }
                 }
 
-            } else if (attribute.toLowerCase().equals("last_name")) {
+            } else if (attribute.toLowerCase().equals("last name")) {
 
                 System.out.println("Current last name : " + e.getLastName());
                 while (true) {
@@ -649,7 +649,7 @@ public class Employee {
                     }
                 }
 
-            } else if (attribute.toLowerCase().equals("base_salary")) {
+            } else if (attribute.toLowerCase().equals("base salary")) {
 
                 System.out.println("Current base salary : " + e.getBaseSalary());
 
@@ -732,7 +732,7 @@ public class Employee {
                     }
                 }
 
-            } else if (attribute.toLowerCase().equals("license_number")) {
+            } else if (attribute.toLowerCase().equals("license number")) {
                 System.out.println("Current license number : " + e.getFirstName());
 
                 while (true) {
@@ -757,7 +757,7 @@ public class Employee {
                         System.out.println("UnKnown Input!!");
                     }
                 }
-            } else if (attribute.toLowerCase().equals("date_of_birth")) {
+            } else if (attribute.toLowerCase().equals("date of birth")) {
 
                 System.out.println("Current date of Birth : " + e.getDateOfBirth());
 
@@ -871,7 +871,7 @@ public class Employee {
                     }
                 }
 
-            } else if (attribute.toLowerCase().equals("phone_number")) {
+            } else if (attribute.toLowerCase().equals("phone number")) {
 
                 System.out.println("Current Phone Numbers : ");
                 for (EmployeePhone ep : e.getPhones()) {
@@ -912,7 +912,6 @@ public class Employee {
                             if (isFound) {
                                 try {
                                     e.DeleteEmployeePhone(emf, phoneId);
-                                    System.out.print("Enter the New Phone Number : ");
                                     String newPhone = input.next();
                                     EmployeePhone adding = new EmployeePhone();
                                     adding.setEmployee(e);
@@ -1020,7 +1019,7 @@ public class Employee {
                     }
                 }
 
-            } else if (attribute.toLowerCase().equals("tracking_event")) {
+            } else if (attribute.toLowerCase().equals("tracking event")) {
 
                 System.out.println("Current events that Employee : " + e.getName() + "is Respnsable for are : ");
                 for (TrackingEvent p : e.getTrackingEvents()) {
@@ -1149,9 +1148,6 @@ public class Employee {
                 }
             } else {
                 System.out.println("Unknown attribute of Employee");
-                em.close();
-                em.getTransaction().rollback();
-                return;
             }
 
             em.getTransaction().commit();
