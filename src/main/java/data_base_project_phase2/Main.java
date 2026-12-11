@@ -18,12 +18,12 @@ public class Main {
         // DATABASE
         // PutDataInDB_forTheFirstTime_ONLY(input);
 
+        EntityManagerFactory emf = Persistence.createEntityManagerFactory("PU");
+        EntityManager em = emf.createEntityManager();
+
         // LOADING DATA FROM DATABASE
         // DO NOT UNCOMMENT UNLESS YOU ALREADY FILLED DB WITH DATA
         // TODO : Uncomment If you Wanna load Data From DATABASE
-
-        EntityManagerFactory emf = Persistence.createEntityManagerFactory("PU");
-        EntityManager em = emf.createEntityManager();
 
         // List<Employee> employees = em
         // .createQuery("select e from Employee e order by e.EmployeeID",
