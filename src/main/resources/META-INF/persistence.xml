@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<persistence version="3.1"
+             xmlns="https://jakarta.ee/xml/ns/persistence"
+             xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+             xsi:schemaLocation="https://jakarta.ee/xml/ns/persistence https://jakarta.ee/xml/ns/persistence/persistence_3_1.xsd">
+
+  <persistence-unit name="PU" transaction-type="RESOURCE_LOCAL">
+    <provider>org.hibernate.jpa.HibernatePersistenceProvider</provider>
+
+    <!-- One line per entity class (add yours as you create them) -->
+    <!-- <class>data_base_project_phase2.Class_name</class> -->
+    <class>data_base_project_phase2.Employee</class>
+    <class>data_base_project_phase2.Department</class>
+    <class>data_base_project_phase2.EmployeePhone</class>
+    <class>data_base_project_phase2.Payment</class>
+    <class>data_base_project_phase2.Service</class>
+    <class>data_base_project_phase2.TrackingEvent</class>
+    <class>data_base_project_phase2.Branch</class>
+    <class>data_base_project_phase2.BranchPhone</class>
+    <class>data_base_project_phase2.BranchService</class>
+    <class>data_base_project_phase2.Vehicle</class>
+    <class>data_base_project_phase2.Customer</class>
+    <class>data_base_project_phase2.Package</class>
+
+    
+
+    <properties>
+      <property name="jakarta.persistence.jdbc.url" value="jdbc:postgresql://localhost:5432/project_database_phase2"/>
+      <property name="jakarta.persistence.jdbc.user" value="postgres"/>
+      <property name="jakarta.persistence.jdbc.driver" value="org.postgresql.Driver"/>
+      <property name="jakarta.persistence.schema-generation.database.action" value="update"/>
+    </properties>
+  </persistence-unit>
+</persistence>

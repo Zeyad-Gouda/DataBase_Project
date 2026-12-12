@@ -9,8 +9,5 @@ target/
 .project
 .settings/
 
-# Persistence
-src/main/resources/META-INF/persistence.xml
-
 #Videos and Screenshots
 Proof/
