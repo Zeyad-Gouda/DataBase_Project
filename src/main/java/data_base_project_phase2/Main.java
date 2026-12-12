@@ -32,62 +32,62 @@ public class Main {
         // DO NOT UNCOMMENT UNLESS YOU ALREADY FILLED DB WITH DATA
         // TODO : Uncomment If you Wanna load Data From DATABASE
 
-        List<Employee> employees = em
-                .createQuery("select e from Employee e order by e.EmployeeID",
-                        Employee.class)
-                .getResultList();
-        List<Customer> customers = em
-                .createQuery("select c from Customer c order by c.customerID",
-                        Customer.class)
-                .getResultList();
-        List<Branch> branchs = em
-                .createQuery("select b from Branch b order by b.BranchID", Branch.class)
-                .getResultList();
-        List<Department> departments = em
-                .createQuery("select d from Department d order by d.DepartmentID",
-                        Department.class)
-                .getResultList();
-        List<Package> packages = em
-                .createQuery("select p from Package p order by p.package_id", Package.class)
-                .getResultList();
-        List<Payment> payments = em
-                .createQuery("select p from Payment p order by p.paymentId", Payment.class)
-                .getResultList();
-        List<Service> services = em
-                .createQuery("select s from Service s order by s.serviceId", Service.class)
-                .getResultList();
-        List<TrackingEvent> trackingEvents = em
-                .createQuery("select e from TrackingEvent e order by e.eventId",
-                        TrackingEvent.class)
-                .getResultList();
-        List<Vehicle> vehicles = em
-                .createQuery("select v from Vehicle v order by v.vehicleId", Vehicle.class)
-                .getResultList();
+        // List<Employee> employees = em
+        // .createQuery("select e from Employee e order by e.EmployeeID",
+        // Employee.class)
+        // .getResultList();
+        // List<Customer> customers = em
+        // .createQuery("select c from Customer c order by c.customerID",
+        // Customer.class)
+        // .getResultList();
+        // List<Branch> branchs = em
+        // .createQuery("select b from Branch b order by b.BranchID", Branch.class)
+        // .getResultList();
+        // List<Department> departments = em
+        // .createQuery("select d from Department d order by d.DepartmentID",
+        // Department.class)
+        // .getResultList();
+        // List<Package> packages = em
+        // .createQuery("select p from Package p order by p.package_id", Package.class)
+        // .getResultList();
+        // List<Payment> payments = em
+        // .createQuery("select p from Payment p order by p.paymentId", Payment.class)
+        // .getResultList();
+        // List<Service> services = em
+        // .createQuery("select s from Service s order by s.serviceId", Service.class)
+        // .getResultList();
+        // List<TrackingEvent> trackingEvents = em
+        // .createQuery("select e from TrackingEvent e order by e.eventId",
+        // TrackingEvent.class)
+        // .getResultList();
+        // List<Vehicle> vehicles = em
+        // .createQuery("select v from Vehicle v order by v.vehicleId", Vehicle.class)
+        // .getResultList();
 
-        List<BranchPhone> branchPhones = em
-                .createQuery("select bp from BranchPhone bp order by bp.phoneID",
-                        BranchPhone.class)
-                .getResultList();
+        // List<BranchPhone> branchPhones = em
+        // .createQuery("select bp from BranchPhone bp order by bp.phoneID",
+        // BranchPhone.class)
+        // .getResultList();
 
-        List<EmployeePhone> employeePhones = em
-                .createQuery("select ep from EmployeePhone ep order by ep.phoneID",
-                        EmployeePhone.class)
-                .getResultList();
+        // List<EmployeePhone> employeePhones = em
+        // .createQuery("select ep from EmployeePhone ep order by ep.phoneID",
+        // EmployeePhone.class)
+        // .getResultList();
 
-        List<BranchService> branchServices = em
-                .createQuery("select bs from BranchService bs order by bs.Id",
-                        BranchService.class)
-                .getResultList();
+        // List<BranchService> branchServices = em
+        // .createQuery("select bs from BranchService bs order by bs.Id",
+        // BranchService.class)
+        // .getResultList();
 
-        TestEmployee(employees);
-        TestService(services);
-        TestPayment(payments);
-        TestBranch(branchs);
-        TestTrackingEvent(trackingEvents);
-        TestDepartment(departments);
-        TetsVehivles(vehicles);
-        Testpackage(packages);
-        TetsCustomer(customers);
+        // TestEmployee(employees);
+        // TestService(services);
+        // TestPayment(payments);
+        // TestBranch(branchs);
+        // TestTrackingEvent(trackingEvents);
+        // TestDepartment(departments);
+        // TetsVehivles(vehicles);
+        // Testpackage(packages);
+        // TetsCustomer(customers);
 
         // Acess any thing through employee -> exept for customer
         // I won't do an edit function for customer cause this is too much work
