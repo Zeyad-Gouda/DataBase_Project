@@ -94,36 +94,29 @@ public class Main {
 
         // System.out.print("What is the ID of the Employee you wanna Access : ");
         // Long id = input.nextLong();
-        // System.out.println("Do You Wanna Update or Delete Employee " + id);
+        // System.out.println();
+        // System.out.println("to UPDATE info about employee " + id + " Enter Update");
+        // System.out.println();
+        // System.out.println("to DELETE info from employee " + id + "Enter Delete");
+        // System.out.println();
+        // System.out.print("Your Choice : ");
 
         // while (true) {
 
         // String choice = input.next();
+
         // if (choice.toLowerCase().equals("update")) {
-        // System.out.print("THE LIST OF Attributes\n {");
-        // System.out.print("first_name, ");
-        // System.out.print("last_name, ");
-        // System.out.print("base_salary, ");
-        // System.out.print("bonus, ");
-        // System.out.print("email, ");
-        // System.out.print("license_number, ");
-        // System.out.print("date_of_birth, ");
-        // System.out.print("department, ");
-        // System.out.print("suprevisor, ");
-        // System.out.print("phone_number, ");
-        // System.out.print("payment, ");
-        // System.out.print("vehicle, ");
-        // System.out.print("tracking_event, ");
-        // System.out.print("package, ");
-        // System.out.print("branch }\n");
-        // System.out.print("What Attribute will you be Accessing : ");
-        // String attribute = input.next();
-        // Employee.UpdateEmployee(emf, id, attribute, input);
+
+        // Employee.UpdateEmployee(emf, id, input);
         // break;
+
         // } else if (choice.toLowerCase().equals("delete")) {
+
         // Employee.DeleteEmployee(emf, id);
         // break;
+
         // } else {
+
         // System.out.println("Unknown Choice, Try Again");
         // }
         // }

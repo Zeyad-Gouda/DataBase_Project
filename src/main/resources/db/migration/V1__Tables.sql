@@ -136,7 +136,7 @@ ALTER TABLE public.departments OWNER TO postgres;
 CREATE TABLE public.employee_phone (
     id bigint NOT NULL,
     employee_phone character varying(255),
-    employee_id bigint NOT NULL
+    employee_id bigint
 );
 
 
@@ -172,7 +172,7 @@ ALTER SEQUENCE public.employee_phone_id_seq OWNED BY public.employee_phone.id;
 --
 
 CREATE TABLE public.employees (
-    employee_id bigint NOT NULL,
+    employee_id bigint,
     basesalary double precision,
     bonus double precision,
     date_of_birth date NOT NULL,
@@ -270,7 +270,7 @@ CREATE TABLE public.payment (
     payment_status character varying(50) NOT NULL,
     total_amount double precision,
     customer_id integer NOT NULL,
-    employee_id bigint NOT NULL,
+    employee_id bigint,
     package_id integer
 );
 
@@ -746,7 +746,7 @@ ALTER TABLE ONLY public.employees
 --
 
 ALTER TABLE ONLY public.employees
-    ADD CONSTRAINT fk2q9drrvhye5m5ivk5h6re2b4i FOREIGN KEY (supervisor_id) REFERENCES public.employees(employee_id);
+    ADD CONSTRAINT fk2q9drrvhye5m5ivk5h6re2b4i FOREIGN KEY (supervisor_id) REFERENCES public.employees(employee_id) ON DELETE SET NULL;
 
 
 --
@@ -755,7 +755,7 @@ ALTER TABLE ONLY public.employees
 --
 
 ALTER TABLE ONLY public.departments
-    ADD CONSTRAINT fk56q3esufky8u69xbmo4n63c4r FOREIGN KEY (manager_id) REFERENCES public.employees(employee_id);
+   ADD CONSTRAINT fk56q3esufky8u69xbmo4n63c4r FOREIGN KEY (manager_id) REFERENCES public.employees(employee_id) ON DELETE SET NULL;
 
 
 --
@@ -773,7 +773,7 @@ ALTER TABLE ONLY public.employees
 --
 
 ALTER TABLE ONLY public.tracking_event
-    ADD CONSTRAINT fk5luam0fl9xi81fvb7cjw4nt6f FOREIGN KEY (employee_id) REFERENCES public.employees(employee_id);
+    ADD CONSTRAINT fk5luam0fl9xi81fvb7cjw4nt6f FOREIGN KEY (employee_id) REFERENCES public.employees(employee_id) ON DELETE CASCADE;
 
 
 --
@@ -791,7 +791,7 @@ ALTER TABLE ONLY public.package
 --
 
 ALTER TABLE ONLY public.package
-    ADD CONSTRAINT fk9gevaj06j31thspsrd7ah4bkv FOREIGN KEY (employee_id) REFERENCES public.employees(employee_id);
+    ADD CONSTRAINT fk9gevaj06j31thspsrd7ah4bkv FOREIGN KEY (employee_id) REFERENCES public.employees(employee_id) ON DELETE SET NULL;
 
 
 --
@@ -809,7 +809,7 @@ ALTER TABLE ONLY public.vehicle
 --
 
 ALTER TABLE ONLY public.vehicle
-    ADD CONSTRAINT fk_vehicle_employee FOREIGN KEY (employee_id) REFERENCES public.employees(employee_id);
+    ADD CONSTRAINT fk_vehicle_employee FOREIGN KEY (employee_id) REFERENCES public.employees(employee_id) ON DELETE SET NULL;
 
 
 --
@@ -863,7 +863,7 @@ ALTER TABLE ONLY public.payment
 --
 
 ALTER TABLE ONLY public.branch
-    ADD CONSTRAINT fkcaso629pnpqpxrp9o4n14o47 FOREIGN KEY (manager_id) REFERENCES public.employees(employee_id);
+     ADD CONSTRAINT fkcaso629pnpqpxrp9o4n14o47  FOREIGN KEY (manager_id) REFERENCES public.employees(employee_id) ON DELETE SET NULL;
 
 
 --
@@ -872,7 +872,7 @@ ALTER TABLE ONLY public.branch
 --
 
 ALTER TABLE ONLY public.employee_phone
-    ADD CONSTRAINT fkfwqci2jho6164e9mg2k6iuow8 FOREIGN KEY (employee_id) REFERENCES public.employees(employee_id);
+    ADD CONSTRAINT fkfwqci2jho6164e9mg2k6iuow8 FOREIGN KEY (employee_id) REFERENCES public.employees(employee_id) ON DELETE CASCADE;
 
 
 --
@@ -899,7 +899,7 @@ ALTER TABLE ONLY public.tracking_event
 --
 
 ALTER TABLE ONLY public.payment
-    ADD CONSTRAINT fkhg50rlq0e4i257ky15tgdn5dw FOREIGN KEY (employee_id) REFERENCES public.employees(employee_id);
+    ADD CONSTRAINT fkhg50rlq0e4i257ky15tgdn5dw FOREIGN KEY (employee_id) REFERENCES public.employees(employee_id) ON DELETE SET NULL;
 
 
 --
