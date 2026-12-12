@@ -11,3 +11,6 @@ target/
 
 # Persistence
 src/main/resources/META-INF/persistence.xml
+
+#Videos and Screenshots
+Proof/
