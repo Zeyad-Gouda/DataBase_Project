@@ -23,18 +23,18 @@ public class Main {
 
         Scanner input = new Scanner(System.in);
 
-        // TODO : UNCOMMETN if this is the first time you open this to Load Data into
-        // DATABASE
-        // PutDataInDB_forTheFirstTime_ONLY(input,pass);
-
         EntityManagerFactory emf = Persistence.createEntityManagerFactory("PU",
                 Map.of("jakarta.persistence.jdbc.password", pass));
-        EntityManager em = emf.createEntityManager();
+
+        // TODO : UNCOMMETN if this is the first time you open this to Load Data into
+        // DATABASE
+        PutDataInDB_forTheFirstTime_ONLY(input, pass, emf);
 
         // LOADING DATA FROM DATABASE
         // DO NOT UNCOMMENT UNLESS YOU ALREADY FILLED DB WITH DATA
         // TODO : Uncomment If you Wanna load Data From DATABASE
 
+        // EntityManager em = emf.createEntityManager();
         // List<Employee> employees = em
         // .createQuery("select e from Employee e order by e.EmployeeID",
         // Employee.class)
@@ -131,12 +131,13 @@ public class Main {
         // }
         // }
 
+        // em.close();
         input.close();
-        em.close();
         emf.close();
+
     }
 
-    public static void PutDataInDB_forTheFirstTime_ONLY(Scanner input, String pass) {
+    public static void PutDataInDB_forTheFirstTime_ONLY(Scanner input, String pass, EntityManagerFactory emf) {
 
         String DepartmentPath = "csv\\department.csv";
         String EmplyeePath = "csv\\employee.csv";
@@ -225,11 +226,11 @@ public class Main {
             }
         }
 
-        EntityManagerFactory emf = Persistence.createEntityManagerFactory("PU",
-                Map.of("jakarta.persistence.jdbc.password", pass));
         EntityManager em = emf.createEntityManager();
 
         try {
+
+            em.getTransaction().begin();
 
             for (Service s : services)
                 em.persist(s);
@@ -256,13 +257,18 @@ public class Main {
             for (TrackingEvent t : trackingEvents)
                 em.persist(t);
 
+            em.getTransaction().commit();
             System.out.println("Data Loaded into DataBase Succesfully , Thank You Zeyad");
 
         } catch (Exception e) {
+
             System.out.println("Zeyad Doesn't Know how to code " + e.getMessage());
+            if (em.getTransaction().isActive())
+                em.getTransaction().rollback();
+
         } finally {
-            emf.close();
             em.close();
+            emf.close();
         }
     }
 

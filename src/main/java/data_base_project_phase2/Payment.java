@@ -169,8 +169,8 @@ public class Payment {
                     p.setBaseAmount(Double.parseDouble(l[4]));
                 if (!l[5].isBlank())
                     p.setDiscountAmount(Double.parseDouble(l[5]));
-                if (!l[4].isBlank() && !l[5].isBlank())
-                    p.setTotalAmount();
+
+                p.setTotalAmount();
 
                 payments.add(p);
 
