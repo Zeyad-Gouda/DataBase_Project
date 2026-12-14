@@ -32,7 +32,7 @@ public class Payment {
     @Column(name = "discount_amount", nullable = false)
     private double discountAmount;
 
-    @Column(name = "total_amount", insertable = false, updatable = false)
+    @Column(name = "total_amount", updatable = false)
     private double totalAmount;
 
     @OneToOne(fetch = FetchType.LAZY)
