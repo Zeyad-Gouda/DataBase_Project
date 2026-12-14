@@ -25,7 +25,7 @@ public class Main {
 
         // TODO : UNCOMMETN if this is the first time you open this to Load Data into
         // DATABASE
-        // PutDataInDB_forTheFirstTime_ONLY(input);
+        // PutDataInDB_forTheFirstTime_ONLY(input,pass);
 
         EntityManagerFactory emf = Persistence.createEntityManagerFactory("PU",
                 Map.of("jakarta.persistence.jdbc.password", pass));
@@ -136,7 +136,7 @@ public class Main {
         emf.close();
     }
 
-    public static void PutDataInDB_forTheFirstTime_ONLY(Scanner input) {
+    public static void PutDataInDB_forTheFirstTime_ONLY(Scanner input, String pass) {
 
         String DepartmentPath = "csv\\department.csv";
         String EmplyeePath = "csv\\employee.csv";
@@ -225,7 +225,8 @@ public class Main {
             }
         }
 
-        EntityManagerFactory emf = Persistence.createEntityManagerFactory("PU");
+        EntityManagerFactory emf = Persistence.createEntityManagerFactory("PU",
+                Map.of("jakarta.persistence.jdbc.password", pass));
         EntityManager em = emf.createEntityManager();
 
         try {
