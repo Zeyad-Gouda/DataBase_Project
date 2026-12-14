@@ -15,6 +15,9 @@ public class Main {
         String pass = System.getenv("DB_PASSWORD");
         if (pass == null) {
             System.out.println("Set the DB_PASSWORD environment variable first");
+            System.out.println(
+                    "To set DB_PASSWORD (same as Postgres password) : $env:DB_PASSWORD=\"your_password_here\"");
+            System.out.println("To set FLYWAY_PASSWORD : $env:FLYWAY_PASSWORD=\"your_password_here\"");
             return;
         }
 
