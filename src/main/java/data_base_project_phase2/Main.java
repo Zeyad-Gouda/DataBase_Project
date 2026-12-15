@@ -3,6 +3,7 @@ package data_base_project_phase2;
 import java.util.List;
 import java.util.Scanner;
 import java.util.Map;
+import java.nio.file.Path;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.EntityManagerFactory;
 import jakarta.persistence.Persistence;
@@ -13,16 +14,26 @@ public class Main {
         System.out.println("Started ");
 
         String pass = System.getenv("DB_PASSWORD");
+
         if (pass == null) {
+
             System.out.println("Set the DB_PASSWORD environment variable first");
             System.out.println();
+            System.out.println("if you wanna test hibernate");
             System.out.println(
-                    "To set DB_PASSWORD (same as Postgres password) : $env:DB_PASSWORD=\"your_password_here\"");
-            System.out.println("To set FLYWAY_PASSWORD : $env:FLYWAY_PASSWORD=\"your_password_here\"");
+                    "set DB_PASSWORD (same as Postgres password) : $env:DB_PASSWORD=\"your_password_here\"");
             System.out.println();
+            System.out.println("if you wanna test Flyway [the migration tool]");
+            System.out.println(
+                    "set FLYWAY_PASSWORD (same as Postgres password) : $env:FLYWAY_PASSWORD=\"your_password_here\"");
+            System.out.println();
+
             System.out.println(
                     "Make sure the DB you create has the same name in persistence.xml : \"project_database_phase2\"");
             System.out.println();
+            System.out.println(
+                    "Make sure the admin of Postgres is named \"postgres\" : if not the go change it in the persistence.xml");
+
             return;
         }
 
@@ -31,9 +42,7 @@ public class Main {
         EntityManagerFactory emf = Persistence.createEntityManagerFactory("PU",
                 Map.of("jakarta.persistence.jdbc.password", pass));
 
-        // TODO : UNCOMMETN if this is the first time you open this to Load Data into
-        // DATABASE
-
+        // TODO:_UNCOMMETN_if_this_is_the_first_time_you_open_this_to_Load_Data_into_DATABASE;
         // PutDataInDB_forTheFirstTime_ONLY(input, pass, emf);
 
         // LOADING DATA FROM DATABASE
@@ -72,17 +81,14 @@ public class Main {
         // List<Vehicle> vehicles = em
         // .createQuery("select v from Vehicle v order by v.vehicleId", Vehicle.class)
         // .getResultList();
-
         // List<BranchPhone> branchPhones = em
         // .createQuery("select bp from BranchPhone bp order by bp.phoneID",
         // BranchPhone.class)
         // .getResultList();
-
         // List<EmployeePhone> employeePhones = em
         // .createQuery("select ep from EmployeePhone ep order by ep.phoneID",
         // EmployeePhone.class)
         // .getResultList();
-
         // List<BranchService> branchServices = em
         // .createQuery("select bs from BranchService bs order by bs.Id",
         // BranchService.class)
@@ -100,16 +106,37 @@ public class Main {
 
         // Acess any thing through employee -> exept for customer
         // I won't do an edit function for customer cause this is too much work
-        // I probably should get Paid for this don't you think
+        // I should probably get Paid for this don't you think
 
-        // TO EVERY ONE ==> DO NOT EDIT ANY COMMENTS OR ANY PART OF THE CODE
-        // THAT'S AN ORDER
+        // The whole [dataSeeding(for every class),update,delete] was written
+        // and debugged by ZeyadGouda
+        // Copyrights :)
 
-        // TODO : UnComment if You wanna Edit or Delete Something that is Related to
-        // Employee
+        // TODO:_UnComment_if_You_wanna_Edit_or_Delete_Something_that_is_Related_to_Employee
 
-        // System.out.print("What is the ID of the Employee you wanna Access : ");
-        // Long id = input.nextLong();
+        // Long id;
+
+        // while (true) {
+
+        // System.out.print("What is the ID of the Employee you wanna Access (1 -> 600)
+        // : ");
+
+        // try {
+
+        // id = input.nextLong();
+
+        // if (id >= 1 && id <= 600)
+        // break;
+
+        // } catch (Exception e) {
+        // input.next();
+        // }
+
+        // System.out.println("You didn't enter a number between 1 and 600");
+        // System.out.println("try again!\n");
+
+        // }
+
         // System.out.println();
         // System.out.println("to UPDATE info about employee " + id + " Enter Update");
         // System.out.println();
@@ -138,27 +165,58 @@ public class Main {
         // }
 
         // em.close();
-        // emf.close();
+        // TODO: The Entity Manager is closed here
 
+        emf.close();
         input.close();
 
     }
 
     public static void PutDataInDB_forTheFirstTime_ONLY(Scanner input, String pass, EntityManagerFactory emf) {
 
-        String DepartmentPath = "csv\\department.csv";
-        String EmplyeePath = "csv\\employee.csv";
-        String EmployeePhonePath = "csv\\employee_phone.csv";
-        String ServicePath = "csv\\service.csv";
-        String PaymentPath = "csv\\payment.csv";
-        String BranchPath = "csv\\branch.csv";
-        String BranchPhonePath = "csv\\branch_phone.csv";
-        String TrackingEventPath = "csv\\tracking_event.csv";
-        String BranchServicePath = "csv\\offered_at.csv";
-        String VehiclePath = "csv\\vehicle.csv";
-        String Packagepath = "csv\\package.csv";
-        String CustomerPath = "csv\\customer.csv";
-        String CustomerPhonePath = "csv\\customer_phone.csv";
+        // found the problem of having the path hard coded after trying to run the code
+        // on macOS
+        // paths there are named with a / and in windows it's a \\
+        // so we used path of
+
+        Path a = Path.of("csv", "department.csv");
+        String DepartmentPath = a.toString();
+
+        Path a2 = Path.of("csv", "employee.csv");
+        String EmplyeePath = a2.toString();
+
+        Path a3 = Path.of("csv", "employee.csv");
+        String EmployeePhonePath = a3.toString();
+
+        Path a4 = Path.of("csv", "service.csv");
+        String ServicePath = a4.toString();
+
+        Path a5 = Path.of("csv", "payment.csv");
+        String PaymentPath = a5.toString();
+
+        Path a6 = Path.of("csv", "branch.csv");
+        String BranchPath = a6.toString();
+
+        Path a7 = Path.of("csv", "branch_phone.csv");
+        String BranchPhonePath = a7.toString();
+
+        Path a8 = Path.of("csv", "tracking_event.csv");
+        String TrackingEventPath = a8.toString();
+
+        Path a9 = Path.of("csv", "offered_at.csv");
+        String BranchServicePath = a9.toString();
+
+        Path a10 = Path.of("csv", "vehicle.csv");
+        String VehiclePath = a10.toString();
+
+        Path a11 = Path.of("csv", "package.csv");
+        String Packagepath = a11.toString();
+
+        Path a12 = Path.of("csv", "customer.csv");
+        String CustomerPath = a12.toString();
+
+        Path a13 = Path.of("csv", "customer_phone.csv");
+        String CustomerPhonePath = a13.toString();
 
         List<Department> departments = Department.ReadAllDepartments(DepartmentPath);
 
