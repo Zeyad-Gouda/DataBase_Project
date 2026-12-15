@@ -23,9 +23,10 @@ public class Main {
             System.out.println(
                     "set DB_PASSWORD (same as Postgres password) : $env:DB_PASSWORD=\"your_password_here\"");
             System.out.println();
-            System.out.println("if you wanna test Flyway [the migration tool]");
+            System.out.println("if you wanna test Flyway [a migration tool]");
             System.out.println(
-                    "set FLYWAY_PASSWORD (same as Postgres password) : $env:FLYWAY_PASSWORD=\"your_password_here\"");
+                    "1- set FLYWAY_PASSWORD (same as Postgres password) : $env:FLYWAY_PASSWORD=\"your_password_here\"");
+            System.out.println("2- Run this : mvn flyway:migrate");
             System.out.println();
 
             System.out.println(
